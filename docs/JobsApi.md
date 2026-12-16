@@ -47,7 +47,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.JobsApi(api_client)
-    job_id = 'job_id_example' # str | 
+    job_id = 'job_id_example' # str | The job's `id`, as returned when the job was started.
 
     try:
         # Cancel Job
@@ -65,7 +65,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **job_id** | **str**|  | 
+ **job_id** | **str**| The job&#39;s &#x60;id&#x60;, as returned when the job was started. | 
 
 ### Return type
 
@@ -126,7 +126,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.JobsApi(api_client)
-    job_id = 'job_id_example' # str | 
+    job_id = 'job_id_example' # str | The job's `id`, as returned when the job was started.
 
     try:
         # Get Job
@@ -144,7 +144,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **job_id** | **str**|  | 
+ **job_id** | **str**| The job&#39;s &#x60;id&#x60;, as returned when the job was started. | 
 
 ### Return type
 
@@ -205,8 +205,8 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.JobsApi(api_client)
-    limit = 50 # int |  (optional) (default to 50)
-    cursor = 'cursor_example' # str |  (optional)
+    limit = 50 # int | How many items to return in this page. Fewer come back on the last page. (optional) (default to 50)
+    cursor = 'cursor_example' # str | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional)
 
     try:
         # List Jobs
@@ -224,8 +224,8 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **int**|  | [optional] [default to 50]
- **cursor** | **str**|  | [optional] 
+ **limit** | **int**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50]
+ **cursor** | **str**| Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] 
 
 ### Return type
 
@@ -286,7 +286,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.JobsApi(api_client)
-    job_id = 'job_id_example' # str | 
+    job_id = 'job_id_example' # str | The job's `id`, as returned when the job was started.
 
     try:
         # Retry Job
@@ -304,7 +304,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **job_id** | **str**|  | 
+ **job_id** | **str**| The job&#39;s &#x60;id&#x60;, as returned when the job was started. | 
 
 ### Return type
 

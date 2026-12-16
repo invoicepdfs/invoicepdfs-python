@@ -42,7 +42,7 @@ class RendersApi:
     @validate_call
     def download_render(
         self,
-        render_id: StrictStr,
+        render_id: Annotated[StrictStr, Field(description="The render's `id`, as returned when the render was requested.")],
         token: Annotated[Optional[StrictStr], Field(description="The signature from this render's `download_url`. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally.")] = None,
         _request_timeout: Union[
             None,
@@ -61,7 +61,7 @@ class RendersApi:
 
         Fetch the PDF, by signature or by API key.  Two ways in, and the signature is checked *first* — before the row is looked up — so a forged token cannot be used to tell a real render id from an invented one. It also means the token path costs no auth work at all, which matters because this is the one endpoint a browser hits directly.
 
-        :param render_id: (required)
+        :param render_id: The render's `id`, as returned when the render was requested. (required)
         :type render_id: str
         :param token: The signature from this render's `download_url`. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally.
         :type token: str
@@ -114,7 +114,7 @@ class RendersApi:
     @validate_call
     def download_render_with_http_info(
         self,
-        render_id: StrictStr,
+        render_id: Annotated[StrictStr, Field(description="The render's `id`, as returned when the render was requested.")],
         token: Annotated[Optional[StrictStr], Field(description="The signature from this render's `download_url`. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally.")] = None,
         _request_timeout: Union[
             None,
@@ -133,7 +133,7 @@ class RendersApi:
 
         Fetch the PDF, by signature or by API key.  Two ways in, and the signature is checked *first* — before the row is looked up — so a forged token cannot be used to tell a real render id from an invented one. It also means the token path costs no auth work at all, which matters because this is the one endpoint a browser hits directly.
 
-        :param render_id: (required)
+        :param render_id: The render's `id`, as returned when the render was requested. (required)
         :type render_id: str
         :param token: The signature from this render's `download_url`. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally.
         :type token: str
@@ -186,7 +186,7 @@ class RendersApi:
     @validate_call
     def download_render_without_preload_content(
         self,
-        render_id: StrictStr,
+        render_id: Annotated[StrictStr, Field(description="The render's `id`, as returned when the render was requested.")],
         token: Annotated[Optional[StrictStr], Field(description="The signature from this render's `download_url`. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally.")] = None,
         _request_timeout: Union[
             None,
@@ -205,7 +205,7 @@ class RendersApi:
 
         Fetch the PDF, by signature or by API key.  Two ways in, and the signature is checked *first* — before the row is looked up — so a forged token cannot be used to tell a real render id from an invented one. It also means the token path costs no auth work at all, which matters because this is the one endpoint a browser hits directly.
 
-        :param render_id: (required)
+        :param render_id: The render's `id`, as returned when the render was requested. (required)
         :type render_id: str
         :param token: The signature from this render's `download_url`. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally.
         :type token: str
@@ -322,7 +322,7 @@ class RendersApi:
     @validate_call
     def get_render(
         self,
-        render_id: StrictStr,
+        render_id: Annotated[StrictStr, Field(description="The render's `id`, as returned when the render was requested.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -338,9 +338,9 @@ class RendersApi:
     ) -> RenderResponse:
         """Get Render
 
-        One render: its status, its totals, and how to download it.  `download_url` and `expires_at` are `null` until the render is `completed`, and a `failed` render carries a `failure` explaining why. Poll this after an asynchronous render.
+        Fetch one render by its id: its status, totals, and how to download it.  Use it to follow a render that was started asynchronously, or to get a fresh look at one made earlier. The `id` is the one returned when the render was requested. Poll every second or two until `status` is `completed` or `failed`.  Returns `data`, the render: `status`, `document_type`, `template_id`, `format`, the `calculation` it printed, and — once `completed` — a signed `download_url` that needs no API key, valid until `expires_at`. Both are `null` before then, and a `failed` render carries a `failure` saying why. An unknown id is a 404.
 
-        :param render_id: (required)
+        :param render_id: The render's `id`, as returned when the render was requested. (required)
         :type render_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -390,7 +390,7 @@ class RendersApi:
     @validate_call
     def get_render_with_http_info(
         self,
-        render_id: StrictStr,
+        render_id: Annotated[StrictStr, Field(description="The render's `id`, as returned when the render was requested.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -406,9 +406,9 @@ class RendersApi:
     ) -> ApiResponse[RenderResponse]:
         """Get Render
 
-        One render: its status, its totals, and how to download it.  `download_url` and `expires_at` are `null` until the render is `completed`, and a `failed` render carries a `failure` explaining why. Poll this after an asynchronous render.
+        Fetch one render by its id: its status, totals, and how to download it.  Use it to follow a render that was started asynchronously, or to get a fresh look at one made earlier. The `id` is the one returned when the render was requested. Poll every second or two until `status` is `completed` or `failed`.  Returns `data`, the render: `status`, `document_type`, `template_id`, `format`, the `calculation` it printed, and — once `completed` — a signed `download_url` that needs no API key, valid until `expires_at`. Both are `null` before then, and a `failed` render carries a `failure` saying why. An unknown id is a 404.
 
-        :param render_id: (required)
+        :param render_id: The render's `id`, as returned when the render was requested. (required)
         :type render_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -458,7 +458,7 @@ class RendersApi:
     @validate_call
     def get_render_without_preload_content(
         self,
-        render_id: StrictStr,
+        render_id: Annotated[StrictStr, Field(description="The render's `id`, as returned when the render was requested.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -474,9 +474,9 @@ class RendersApi:
     ) -> RESTResponseType:
         """Get Render
 
-        One render: its status, its totals, and how to download it.  `download_url` and `expires_at` are `null` until the render is `completed`, and a `failed` render carries a `failure` explaining why. Poll this after an asynchronous render.
+        Fetch one render by its id: its status, totals, and how to download it.  Use it to follow a render that was started asynchronously, or to get a fresh look at one made earlier. The `id` is the one returned when the render was requested. Poll every second or two until `status` is `completed` or `failed`.  Returns `data`, the render: `status`, `document_type`, `template_id`, `format`, the `calculation` it printed, and — once `completed` — a signed `download_url` that needs no API key, valid until `expires_at`. Both are `null` before then, and a `failed` render carries a `failure` saying why. An unknown id is a 404.
 
-        :param render_id: (required)
+        :param render_id: The render's `id`, as returned when the render was requested. (required)
         :type render_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

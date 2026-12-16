@@ -46,7 +46,7 @@ class RecurringInvoicesApi:
     @validate_call
     def cancel_recurring_invoice(
         self,
-        recurring_id: StrictStr,
+        recurring_id: Annotated[StrictStr, Field(description="The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -64,7 +64,7 @@ class RecurringInvoicesApi:
 
         End a schedule permanently.  Terminal: it cannot be resumed or edited afterwards, and cancelling twice is refused with 409. To stop issuing temporarily, use `pause_recurring_invoice` instead.  Invoices already issued are left alone.
 
-        :param recurring_id: (required)
+        :param recurring_id: The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed. (required)
         :type recurring_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -114,7 +114,7 @@ class RecurringInvoicesApi:
     @validate_call
     def cancel_recurring_invoice_with_http_info(
         self,
-        recurring_id: StrictStr,
+        recurring_id: Annotated[StrictStr, Field(description="The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -132,7 +132,7 @@ class RecurringInvoicesApi:
 
         End a schedule permanently.  Terminal: it cannot be resumed or edited afterwards, and cancelling twice is refused with 409. To stop issuing temporarily, use `pause_recurring_invoice` instead.  Invoices already issued are left alone.
 
-        :param recurring_id: (required)
+        :param recurring_id: The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed. (required)
         :type recurring_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -182,7 +182,7 @@ class RecurringInvoicesApi:
     @validate_call
     def cancel_recurring_invoice_without_preload_content(
         self,
-        recurring_id: StrictStr,
+        recurring_id: Annotated[StrictStr, Field(description="The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -200,7 +200,7 @@ class RecurringInvoicesApi:
 
         End a schedule permanently.  Terminal: it cannot be resumed or edited afterwards, and cancelling twice is refused with 409. To stop issuing temporarily, use `pause_recurring_invoice` instead.  Invoices already issued are left alone.
 
-        :param recurring_id: (required)
+        :param recurring_id: The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed. (required)
         :type recurring_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -324,7 +324,7 @@ class RecurringInvoicesApi:
     ) -> RecurringInvoiceResponse:
         """Create Recurring Invoice
 
-        Set up a schedule that issues invoices on its own.  Starts `active`, so the first invoice is issued when the schedule next falls due. The invoices it produces are ordinary documents — read them with `list_generated_invoices`.
+        Set up a schedule that issues an invoice on its own every period.  Use it for repeat billing — a monthly retainer, a yearly licence. It needs a `business_profile_id` and `customer_id`, and an `invoice_template` that every issued invoice copies. The schedule starts `active`: the first invoice is issued on `start_date` and then every `interval` periods of `frequency`, until `end_date` or `max_occurrences`. With `auto_finalize` each one is finalized as it is issued; otherwise it waits as a `draft`. Pause, resume or cancel it with `recurring_transition`.  Returns `data`, the schedule with its `id` (starts `rinv_`) and `next_occurrence_date`. The invoices it issues are ordinary documents; read them with `list_generated_invoices`. An unknown profile or customer is a 404.
 
         :param recurring_invoice_create_request: (required)
         :type recurring_invoice_create_request: RecurringInvoiceCreateRequest
@@ -392,7 +392,7 @@ class RecurringInvoicesApi:
     ) -> ApiResponse[RecurringInvoiceResponse]:
         """Create Recurring Invoice
 
-        Set up a schedule that issues invoices on its own.  Starts `active`, so the first invoice is issued when the schedule next falls due. The invoices it produces are ordinary documents — read them with `list_generated_invoices`.
+        Set up a schedule that issues an invoice on its own every period.  Use it for repeat billing — a monthly retainer, a yearly licence. It needs a `business_profile_id` and `customer_id`, and an `invoice_template` that every issued invoice copies. The schedule starts `active`: the first invoice is issued on `start_date` and then every `interval` periods of `frequency`, until `end_date` or `max_occurrences`. With `auto_finalize` each one is finalized as it is issued; otherwise it waits as a `draft`. Pause, resume or cancel it with `recurring_transition`.  Returns `data`, the schedule with its `id` (starts `rinv_`) and `next_occurrence_date`. The invoices it issues are ordinary documents; read them with `list_generated_invoices`. An unknown profile or customer is a 404.
 
         :param recurring_invoice_create_request: (required)
         :type recurring_invoice_create_request: RecurringInvoiceCreateRequest
@@ -460,7 +460,7 @@ class RecurringInvoicesApi:
     ) -> RESTResponseType:
         """Create Recurring Invoice
 
-        Set up a schedule that issues invoices on its own.  Starts `active`, so the first invoice is issued when the schedule next falls due. The invoices it produces are ordinary documents — read them with `list_generated_invoices`.
+        Set up a schedule that issues an invoice on its own every period.  Use it for repeat billing — a monthly retainer, a yearly licence. It needs a `business_profile_id` and `customer_id`, and an `invoice_template` that every issued invoice copies. The schedule starts `active`: the first invoice is issued on `start_date` and then every `interval` periods of `frequency`, until `end_date` or `max_occurrences`. With `auto_finalize` each one is finalized as it is issued; otherwise it waits as a `draft`. Pause, resume or cancel it with `recurring_transition`.  Returns `data`, the schedule with its `id` (starts `rinv_`) and `next_occurrence_date`. The invoices it issues are ordinary documents; read them with `list_generated_invoices`. An unknown profile or customer is a 404.
 
         :param recurring_invoice_create_request: (required)
         :type recurring_invoice_create_request: RecurringInvoiceCreateRequest
@@ -583,7 +583,7 @@ class RecurringInvoicesApi:
     @validate_call
     def get_recurring_invoice(
         self,
-        recurring_id: StrictStr,
+        recurring_id: Annotated[StrictStr, Field(description="The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -601,7 +601,7 @@ class RecurringInvoicesApi:
 
         One recurring schedule by id.
 
-        :param recurring_id: (required)
+        :param recurring_id: The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed. (required)
         :type recurring_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -651,7 +651,7 @@ class RecurringInvoicesApi:
     @validate_call
     def get_recurring_invoice_with_http_info(
         self,
-        recurring_id: StrictStr,
+        recurring_id: Annotated[StrictStr, Field(description="The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -669,7 +669,7 @@ class RecurringInvoicesApi:
 
         One recurring schedule by id.
 
-        :param recurring_id: (required)
+        :param recurring_id: The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed. (required)
         :type recurring_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -719,7 +719,7 @@ class RecurringInvoicesApi:
     @validate_call
     def get_recurring_invoice_without_preload_content(
         self,
-        recurring_id: StrictStr,
+        recurring_id: Annotated[StrictStr, Field(description="The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -737,7 +737,7 @@ class RecurringInvoicesApi:
 
         One recurring schedule by id.
 
-        :param recurring_id: (required)
+        :param recurring_id: The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed. (required)
         :type recurring_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -845,9 +845,9 @@ class RecurringInvoicesApi:
     @validate_call
     def list_generated_invoices(
         self,
-        recurring_id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        recurring_id: Annotated[StrictStr, Field(description="The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.")],
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -863,13 +863,13 @@ class RecurringInvoicesApi:
     ) -> InvoicesListResponse:
         """List Generated Invoices
 
-        The invoices one schedule has actually issued, newest first.  The documents produced by this schedule, as opposed to `list_recurring_invoices`, which lists the schedules themselves.
+        List the invoices one schedule has actually issued, newest first.  Use it to see what a schedule has billed so far. These are the documents it produced; `list_recurring_invoices` lists the schedules themselves. Each item is a full document record, the same shape `get_document` returns — number, status, dates and totals — so there is no need to fetch them one by one.  Returns `data`, a page of documents, and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page. An unknown schedule id is a 404.
 
-        :param recurring_id: (required)
+        :param recurring_id: The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed. (required)
         :type recurring_id: str
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -921,9 +921,9 @@ class RecurringInvoicesApi:
     @validate_call
     def list_generated_invoices_with_http_info(
         self,
-        recurring_id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        recurring_id: Annotated[StrictStr, Field(description="The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.")],
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -939,13 +939,13 @@ class RecurringInvoicesApi:
     ) -> ApiResponse[InvoicesListResponse]:
         """List Generated Invoices
 
-        The invoices one schedule has actually issued, newest first.  The documents produced by this schedule, as opposed to `list_recurring_invoices`, which lists the schedules themselves.
+        List the invoices one schedule has actually issued, newest first.  Use it to see what a schedule has billed so far. These are the documents it produced; `list_recurring_invoices` lists the schedules themselves. Each item is a full document record, the same shape `get_document` returns — number, status, dates and totals — so there is no need to fetch them one by one.  Returns `data`, a page of documents, and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page. An unknown schedule id is a 404.
 
-        :param recurring_id: (required)
+        :param recurring_id: The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed. (required)
         :type recurring_id: str
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -997,9 +997,9 @@ class RecurringInvoicesApi:
     @validate_call
     def list_generated_invoices_without_preload_content(
         self,
-        recurring_id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        recurring_id: Annotated[StrictStr, Field(description="The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.")],
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1015,13 +1015,13 @@ class RecurringInvoicesApi:
     ) -> RESTResponseType:
         """List Generated Invoices
 
-        The invoices one schedule has actually issued, newest first.  The documents produced by this schedule, as opposed to `list_recurring_invoices`, which lists the schedules themselves.
+        List the invoices one schedule has actually issued, newest first.  Use it to see what a schedule has billed so far. These are the documents it produced; `list_recurring_invoices` lists the schedules themselves. Each item is a full document record, the same shape `get_document` returns — number, status, dates and totals — so there is no need to fetch them one by one.  Returns `data`, a page of documents, and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page. An unknown schedule id is a 404.
 
-        :param recurring_id: (required)
+        :param recurring_id: The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed. (required)
         :type recurring_id: str
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1141,9 +1141,9 @@ class RecurringInvoicesApi:
     @validate_call
     def list_recurring_invoices(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
-        status: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Only schedules in this state: `active`, `paused`, `cancelled` or `completed`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1159,13 +1159,13 @@ class RecurringInvoicesApi:
     ) -> RecurringInvoicesListResponse:
         """List Recurring Invoices
 
-        The schedules on this account, newest first.  These are the recurring definitions, not the invoices they produce; for those, use `list_generated_invoices`. Narrow with `status`.
+        List the recurring schedules on this account, newest first.  Use it to find a schedule's `id`, or to see which are `active`, `paused`, `cancelled` or `completed` (filter with `status`). These are the schedules, not the invoices they produce; for those, use `list_generated_invoices`.  Returns `data`, a page of schedules — each with its `frequency`, `next_occurrence_date`, `occurrences_created` and status — and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
-        :param status:
+        :param status: Only schedules in this state: `active`, `paused`, `cancelled` or `completed`.
         :type status: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1217,9 +1217,9 @@ class RecurringInvoicesApi:
     @validate_call
     def list_recurring_invoices_with_http_info(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
-        status: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Only schedules in this state: `active`, `paused`, `cancelled` or `completed`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1235,13 +1235,13 @@ class RecurringInvoicesApi:
     ) -> ApiResponse[RecurringInvoicesListResponse]:
         """List Recurring Invoices
 
-        The schedules on this account, newest first.  These are the recurring definitions, not the invoices they produce; for those, use `list_generated_invoices`. Narrow with `status`.
+        List the recurring schedules on this account, newest first.  Use it to find a schedule's `id`, or to see which are `active`, `paused`, `cancelled` or `completed` (filter with `status`). These are the schedules, not the invoices they produce; for those, use `list_generated_invoices`.  Returns `data`, a page of schedules — each with its `frequency`, `next_occurrence_date`, `occurrences_created` and status — and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
-        :param status:
+        :param status: Only schedules in this state: `active`, `paused`, `cancelled` or `completed`.
         :type status: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1293,9 +1293,9 @@ class RecurringInvoicesApi:
     @validate_call
     def list_recurring_invoices_without_preload_content(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
-        status: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Only schedules in this state: `active`, `paused`, `cancelled` or `completed`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1311,13 +1311,13 @@ class RecurringInvoicesApi:
     ) -> RESTResponseType:
         """List Recurring Invoices
 
-        The schedules on this account, newest first.  These are the recurring definitions, not the invoices they produce; for those, use `list_generated_invoices`. Narrow with `status`.
+        List the recurring schedules on this account, newest first.  Use it to find a schedule's `id`, or to see which are `active`, `paused`, `cancelled` or `completed` (filter with `status`). These are the schedules, not the invoices they produce; for those, use `list_generated_invoices`.  Returns `data`, a page of schedules — each with its `frequency`, `next_occurrence_date`, `occurrences_created` and status — and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
-        :param status:
+        :param status: Only schedules in this state: `active`, `paused`, `cancelled` or `completed`.
         :type status: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1439,7 +1439,7 @@ class RecurringInvoicesApi:
     @validate_call
     def pause_recurring_invoice(
         self,
-        recurring_id: StrictStr,
+        recurring_id: Annotated[StrictStr, Field(description="The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1457,7 +1457,7 @@ class RecurringInvoicesApi:
 
         Stop a schedule issuing invoices, for now.  Only an `active` schedule can be paused; anything else is refused with 409. Nothing already issued changes. Restart it with `resume_recurring_invoice`.
 
-        :param recurring_id: (required)
+        :param recurring_id: The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed. (required)
         :type recurring_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1507,7 +1507,7 @@ class RecurringInvoicesApi:
     @validate_call
     def pause_recurring_invoice_with_http_info(
         self,
-        recurring_id: StrictStr,
+        recurring_id: Annotated[StrictStr, Field(description="The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1525,7 +1525,7 @@ class RecurringInvoicesApi:
 
         Stop a schedule issuing invoices, for now.  Only an `active` schedule can be paused; anything else is refused with 409. Nothing already issued changes. Restart it with `resume_recurring_invoice`.
 
-        :param recurring_id: (required)
+        :param recurring_id: The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed. (required)
         :type recurring_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1575,7 +1575,7 @@ class RecurringInvoicesApi:
     @validate_call
     def pause_recurring_invoice_without_preload_content(
         self,
-        recurring_id: StrictStr,
+        recurring_id: Annotated[StrictStr, Field(description="The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1593,7 +1593,7 @@ class RecurringInvoicesApi:
 
         Stop a schedule issuing invoices, for now.  Only an `active` schedule can be paused; anything else is refused with 409. Nothing already issued changes. Restart it with `resume_recurring_invoice`.
 
-        :param recurring_id: (required)
+        :param recurring_id: The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed. (required)
         :type recurring_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1701,7 +1701,7 @@ class RecurringInvoicesApi:
     @validate_call
     def resume_recurring_invoice(
         self,
-        recurring_id: StrictStr,
+        recurring_id: Annotated[StrictStr, Field(description="The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1719,7 +1719,7 @@ class RecurringInvoicesApi:
 
         Start a paused schedule issuing again.  Only a `paused` schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one.
 
-        :param recurring_id: (required)
+        :param recurring_id: The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed. (required)
         :type recurring_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1769,7 +1769,7 @@ class RecurringInvoicesApi:
     @validate_call
     def resume_recurring_invoice_with_http_info(
         self,
-        recurring_id: StrictStr,
+        recurring_id: Annotated[StrictStr, Field(description="The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1787,7 +1787,7 @@ class RecurringInvoicesApi:
 
         Start a paused schedule issuing again.  Only a `paused` schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one.
 
-        :param recurring_id: (required)
+        :param recurring_id: The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed. (required)
         :type recurring_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1837,7 +1837,7 @@ class RecurringInvoicesApi:
     @validate_call
     def resume_recurring_invoice_without_preload_content(
         self,
-        recurring_id: StrictStr,
+        recurring_id: Annotated[StrictStr, Field(description="The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1855,7 +1855,7 @@ class RecurringInvoicesApi:
 
         Start a paused schedule issuing again.  Only a `paused` schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one.
 
-        :param recurring_id: (required)
+        :param recurring_id: The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed. (required)
         :type recurring_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1963,7 +1963,7 @@ class RecurringInvoicesApi:
     @validate_call
     def update_recurring_invoice(
         self,
-        recurring_id: StrictStr,
+        recurring_id: Annotated[StrictStr, Field(description="The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.")],
         recurring_invoice_patch_request: RecurringInvoicePatchRequest,
         _request_timeout: Union[
             None,
@@ -1982,7 +1982,7 @@ class RecurringInvoicesApi:
 
         Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.
 
-        :param recurring_id: (required)
+        :param recurring_id: The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed. (required)
         :type recurring_id: str
         :param recurring_invoice_patch_request: (required)
         :type recurring_invoice_patch_request: RecurringInvoicePatchRequest
@@ -2035,7 +2035,7 @@ class RecurringInvoicesApi:
     @validate_call
     def update_recurring_invoice_with_http_info(
         self,
-        recurring_id: StrictStr,
+        recurring_id: Annotated[StrictStr, Field(description="The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.")],
         recurring_invoice_patch_request: RecurringInvoicePatchRequest,
         _request_timeout: Union[
             None,
@@ -2054,7 +2054,7 @@ class RecurringInvoicesApi:
 
         Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.
 
-        :param recurring_id: (required)
+        :param recurring_id: The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed. (required)
         :type recurring_id: str
         :param recurring_invoice_patch_request: (required)
         :type recurring_invoice_patch_request: RecurringInvoicePatchRequest
@@ -2107,7 +2107,7 @@ class RecurringInvoicesApi:
     @validate_call
     def update_recurring_invoice_without_preload_content(
         self,
-        recurring_id: StrictStr,
+        recurring_id: Annotated[StrictStr, Field(description="The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.")],
         recurring_invoice_patch_request: RecurringInvoicePatchRequest,
         _request_timeout: Union[
             None,
@@ -2126,7 +2126,7 @@ class RecurringInvoicesApi:
 
         Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.
 
-        :param recurring_id: (required)
+        :param recurring_id: The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed. (required)
         :type recurring_id: str
         :param recurring_invoice_patch_request: (required)
         :type recurring_invoice_patch_request: RecurringInvoicePatchRequest

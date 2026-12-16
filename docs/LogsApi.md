@@ -44,8 +44,8 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.LogsApi(api_client)
-    status = '' # str |  (optional) (default to '')
-    limit = 100 # int |  (optional) (default to 100)
+    status = '' # str | `success` for requests answered below 400, `error` for 400 and above. Omit it for both. (optional) (default to '')
+    limit = 100 # int | How many items to return in this page. Fewer come back on the last page. (optional) (default to 100)
 
     try:
         # List Logs
@@ -63,8 +63,8 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **status** | **str**|  | [optional] [default to &#39;&#39;]
- **limit** | **int**|  | [optional] [default to 100]
+ **status** | **str**| &#x60;success&#x60; for requests answered below 400, &#x60;error&#x60; for 400 and above. Omit it for both. | [optional] [default to &#39;&#39;]
+ **limit** | **int**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 100]
 
 ### Return type
 

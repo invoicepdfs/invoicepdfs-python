@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from invoicepdfs.models.document_invoice_data_input import DocumentInvoiceDataInput
 from typing import Optional, Set
@@ -27,7 +27,7 @@ class DocumentValidateRequest(BaseModel):
     """
     DocumentValidateRequest
     """ # noqa: E501
-    document_type: Optional[StrictStr] = 'invoice'
+    document_type: Optional[StrictStr] = Field(default='invoice', description="Which kind of document: `invoice`, `credit_note`, `debit_note`, `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`. Types differ in title and labels, not in the shape of `data`.")
     data: DocumentInvoiceDataInput
     __properties: ClassVar[List[str]] = ["document_type", "data"]
 

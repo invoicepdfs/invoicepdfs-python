@@ -16,7 +16,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import StrictStr
+from pydantic import Field, StrictStr
+from typing_extensions import Annotated
 from invoicepdfs.models.invoice_attachment_create_request import InvoiceAttachmentCreateRequest
 from invoicepdfs.models.invoice_attachment_response import InvoiceAttachmentResponse
 from invoicepdfs.models.invoice_attachments_list_response import InvoiceAttachmentsListResponse
@@ -43,7 +44,7 @@ class DocumentAttachmentsApi:
     @validate_call
     def create_document_attachment(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         invoice_attachment_create_request: InvoiceAttachmentCreateRequest,
         _request_timeout: Union[
             None,
@@ -62,7 +63,7 @@ class DocumentAttachmentsApi:
 
         Attach an already-uploaded file to a document.  Takes the `file_id` from `upload_file` rather than the bytes, so one upload can be attached to several documents.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param invoice_attachment_create_request: (required)
         :type invoice_attachment_create_request: InvoiceAttachmentCreateRequest
@@ -115,7 +116,7 @@ class DocumentAttachmentsApi:
     @validate_call
     def create_document_attachment_with_http_info(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         invoice_attachment_create_request: InvoiceAttachmentCreateRequest,
         _request_timeout: Union[
             None,
@@ -134,7 +135,7 @@ class DocumentAttachmentsApi:
 
         Attach an already-uploaded file to a document.  Takes the `file_id` from `upload_file` rather than the bytes, so one upload can be attached to several documents.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param invoice_attachment_create_request: (required)
         :type invoice_attachment_create_request: InvoiceAttachmentCreateRequest
@@ -187,7 +188,7 @@ class DocumentAttachmentsApi:
     @validate_call
     def create_document_attachment_without_preload_content(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         invoice_attachment_create_request: InvoiceAttachmentCreateRequest,
         _request_timeout: Union[
             None,
@@ -206,7 +207,7 @@ class DocumentAttachmentsApi:
 
         Attach an already-uploaded file to a document.  Takes the `file_id` from `upload_file` rather than the bytes, so one upload can be attached to several documents.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param invoice_attachment_create_request: (required)
         :type invoice_attachment_create_request: InvoiceAttachmentCreateRequest
@@ -333,8 +334,8 @@ class DocumentAttachmentsApi:
     @validate_call
     def delete_document_attachment(
         self,
-        document_id: StrictStr,
-        attachment_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
+        attachment_id: Annotated[StrictStr, Field(description="The attachment's `id`, from the document's attachment list.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -352,9 +353,9 @@ class DocumentAttachmentsApi:
 
         Detach a file from this document. The file itself is kept.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
-        :param attachment_id: (required)
+        :param attachment_id: The attachment's `id`, from the document's attachment list. (required)
         :type attachment_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -405,8 +406,8 @@ class DocumentAttachmentsApi:
     @validate_call
     def delete_document_attachment_with_http_info(
         self,
-        document_id: StrictStr,
-        attachment_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
+        attachment_id: Annotated[StrictStr, Field(description="The attachment's `id`, from the document's attachment list.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -424,9 +425,9 @@ class DocumentAttachmentsApi:
 
         Detach a file from this document. The file itself is kept.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
-        :param attachment_id: (required)
+        :param attachment_id: The attachment's `id`, from the document's attachment list. (required)
         :type attachment_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -477,8 +478,8 @@ class DocumentAttachmentsApi:
     @validate_call
     def delete_document_attachment_without_preload_content(
         self,
-        document_id: StrictStr,
-        attachment_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
+        attachment_id: Annotated[StrictStr, Field(description="The attachment's `id`, from the document's attachment list.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -496,9 +497,9 @@ class DocumentAttachmentsApi:
 
         Detach a file from this document. The file itself is kept.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
-        :param attachment_id: (required)
+        :param attachment_id: The attachment's `id`, from the document's attachment list. (required)
         :type attachment_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -610,7 +611,7 @@ class DocumentAttachmentsApi:
     @validate_call
     def list_document_attachments(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -628,7 +629,7 @@ class DocumentAttachmentsApi:
 
         Files attached to this document.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -678,7 +679,7 @@ class DocumentAttachmentsApi:
     @validate_call
     def list_document_attachments_with_http_info(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -696,7 +697,7 @@ class DocumentAttachmentsApi:
 
         Files attached to this document.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -746,7 +747,7 @@ class DocumentAttachmentsApi:
     @validate_call
     def list_document_attachments_without_preload_content(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -764,7 +765,7 @@ class DocumentAttachmentsApi:
 
         Files attached to this document.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

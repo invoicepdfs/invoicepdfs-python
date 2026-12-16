@@ -133,7 +133,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.TemplatesApi(api_client)
-    template_id = 'template_id_example' # str | 
+    template_id = 'template_id_example' # str | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
 
     try:
         # Delete Template
@@ -149,7 +149,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **template_id** | **str**|  | 
+ **template_id** | **str**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
 
 ### Return type
 
@@ -210,7 +210,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.TemplatesApi(api_client)
-    template_id = 'template_id_example' # str | 
+    template_id = 'template_id_example' # str | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
 
     try:
         # Duplicate Template
@@ -228,7 +228,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **template_id** | **str**|  | 
+ **template_id** | **str**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
 
 ### Return type
 
@@ -289,7 +289,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.TemplatesApi(api_client)
-    template_id = 'template_id_example' # str | 
+    template_id = 'template_id_example' # str | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
 
     try:
         # Get Builtin Template
@@ -307,7 +307,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **template_id** | **str**|  | 
+ **template_id** | **str**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
 
 ### Return type
 
@@ -368,7 +368,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.TemplatesApi(api_client)
-    template_id = 'template_id_example' # str | 
+    template_id = 'template_id_example' # str | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
 
     try:
         # Get Custom Template
@@ -386,7 +386,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **template_id** | **str**|  | 
+ **template_id** | **str**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
 
 ### Return type
 
@@ -447,7 +447,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.TemplatesApi(api_client)
-    template_id = 'template_id_example' # str | 
+    template_id = 'template_id_example' # str | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
 
     try:
         # Get Template
@@ -465,7 +465,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **template_id** | **str**|  | 
+ **template_id** | **str**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
 
 ### Return type
 
@@ -526,8 +526,8 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.TemplatesApi(api_client)
-    limit = 50 # int |  (optional) (default to 50)
-    cursor = 'cursor_example' # str |  (optional)
+    limit = 50 # int | How many items to return in this page. Fewer come back on the last page. (optional) (default to 50)
+    cursor = 'cursor_example' # str | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional)
 
     try:
         # List Custom Templates
@@ -545,8 +545,8 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **int**|  | [optional] [default to 50]
- **cursor** | **str**|  | [optional] 
+ **limit** | **int**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50]
+ **cursor** | **str**| Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] 
 
 ### Return type
 
@@ -575,7 +575,7 @@ Name | Type | Description  | Notes
 
 List Templates
 
-The built-in templates every account can render with.  Your own designs are listed separately by `list_custom_templates`.
+List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the `template_id` of `create_document_render` or `template.id` of `render_document`. Your own designs are listed separately by `list_custom_templates`.  Returns `data`, every built-in template with its `template_id` (such as `tpl_modern`) and `name`. There is no paging; the list is short.
 
 ### Example
 
@@ -682,10 +682,10 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.TemplatesApi(api_client)
-    template_id = 'template_id_example' # str | 
+    template_id = 'template_id_example' # str | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
     document_render_request = invoicepdfs.DocumentRenderRequest() # DocumentRenderRequest | 
     version = 56 # int | Preview the config this version recorded rather than the template's current config. Only a custom (`ctpl_`) template has versions. (optional)
-    idempotency_key = 'idempotency_key_example' # str |  (optional)
+    idempotency_key = 'idempotency_key_example' # str | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
 
     try:
         # Preview Template
@@ -703,10 +703,10 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **template_id** | **str**|  | 
+ **template_id** | **str**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
  **document_render_request** | [**DocumentRenderRequest**](DocumentRenderRequest.md)|  | 
  **version** | **int**| Preview the config this version recorded rather than the template&#39;s current config. Only a custom (&#x60;ctpl_&#x60;) template has versions. | [optional] 
- **idempotency_key** | **str**|  | [optional] 
+ **idempotency_key** | **str**| Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | [optional] 
 
 ### Return type
 
@@ -767,7 +767,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.TemplatesApi(api_client)
-    template_id = 'template_id_example' # str | 
+    template_id = 'template_id_example' # str | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
 
     try:
         # Publish Template
@@ -785,7 +785,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **template_id** | **str**|  | 
+ **template_id** | **str**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
 
 ### Return type
 
@@ -847,7 +847,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.TemplatesApi(api_client)
-    template_id = 'template_id_example' # str | 
+    template_id = 'template_id_example' # str | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
     template_patch_request = invoicepdfs.TemplatePatchRequest() # TemplatePatchRequest | 
 
     try:
@@ -866,7 +866,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **template_id** | **str**|  | 
+ **template_id** | **str**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
  **template_patch_request** | [**TemplatePatchRequest**](TemplatePatchRequest.md)|  | 
 
 ### Return type

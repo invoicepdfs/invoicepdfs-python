@@ -16,8 +16,9 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import StrictBytes, StrictStr
+from pydantic import Field, StrictBytes, StrictStr
 from typing import Optional, Union
+from typing_extensions import Annotated
 from invoicepdfs.models.file_response import FileResponse
 from invoicepdfs.models.simple_bool_response import SimpleBoolResponse
 
@@ -42,7 +43,7 @@ class FilesApi:
     @validate_call
     def delete_file(
         self,
-        file_id: StrictStr,
+        file_id: Annotated[StrictStr, Field(description="The file's `id`, as returned when it was uploaded.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -60,7 +61,7 @@ class FilesApi:
 
         Remove a stored file.  `409` if a branding profile or a document attachment still references it.
 
-        :param file_id: (required)
+        :param file_id: The file's `id`, as returned when it was uploaded. (required)
         :type file_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -110,7 +111,7 @@ class FilesApi:
     @validate_call
     def delete_file_with_http_info(
         self,
-        file_id: StrictStr,
+        file_id: Annotated[StrictStr, Field(description="The file's `id`, as returned when it was uploaded.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -128,7 +129,7 @@ class FilesApi:
 
         Remove a stored file.  `409` if a branding profile or a document attachment still references it.
 
-        :param file_id: (required)
+        :param file_id: The file's `id`, as returned when it was uploaded. (required)
         :type file_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -178,7 +179,7 @@ class FilesApi:
     @validate_call
     def delete_file_without_preload_content(
         self,
-        file_id: StrictStr,
+        file_id: Annotated[StrictStr, Field(description="The file's `id`, as returned when it was uploaded.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -196,7 +197,7 @@ class FilesApi:
 
         Remove a stored file.  `409` if a branding profile or a document attachment still references it.
 
-        :param file_id: (required)
+        :param file_id: The file's `id`, as returned when it was uploaded. (required)
         :type file_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -304,7 +305,7 @@ class FilesApi:
     @validate_call
     def get_file(
         self,
-        file_id: StrictStr,
+        file_id: Annotated[StrictStr, Field(description="The file's `id`, as returned when it was uploaded.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -322,7 +323,7 @@ class FilesApi:
 
         A stored file's metadata — name, type and size.
 
-        :param file_id: (required)
+        :param file_id: The file's `id`, as returned when it was uploaded. (required)
         :type file_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -372,7 +373,7 @@ class FilesApi:
     @validate_call
     def get_file_with_http_info(
         self,
-        file_id: StrictStr,
+        file_id: Annotated[StrictStr, Field(description="The file's `id`, as returned when it was uploaded.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -390,7 +391,7 @@ class FilesApi:
 
         A stored file's metadata — name, type and size.
 
-        :param file_id: (required)
+        :param file_id: The file's `id`, as returned when it was uploaded. (required)
         :type file_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -440,7 +441,7 @@ class FilesApi:
     @validate_call
     def get_file_without_preload_content(
         self,
-        file_id: StrictStr,
+        file_id: Annotated[StrictStr, Field(description="The file's `id`, as returned when it was uploaded.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -458,7 +459,7 @@ class FilesApi:
 
         A stored file's metadata — name, type and size.
 
-        :param file_id: (required)
+        :param file_id: The file's `id`, as returned when it was uploaded. (required)
         :type file_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -567,7 +568,7 @@ class FilesApi:
     def upload_file(
         self,
         file: Union[StrictBytes, StrictStr],
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -587,7 +588,7 @@ class FilesApi:
 
         :param file: (required)
         :type file: bytearray
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -639,7 +640,7 @@ class FilesApi:
     def upload_file_with_http_info(
         self,
         file: Union[StrictBytes, StrictStr],
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -659,7 +660,7 @@ class FilesApi:
 
         :param file: (required)
         :type file: bytearray
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -711,7 +712,7 @@ class FilesApi:
     def upload_file_without_preload_content(
         self,
         file: Union[StrictBytes, StrictStr],
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -731,7 +732,7 @@ class FilesApi:
 
         :param file: (required)
         :type file: bytearray
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

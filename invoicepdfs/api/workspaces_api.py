@@ -50,9 +50,9 @@ class WorkspacesApi:
     @validate_call
     def add_workspace_member(
         self,
-        workspace_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="The workspace's `id`, as returned when it was created or listed.")],
         workspace_member_create_request: WorkspaceMemberCreateRequest,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -70,11 +70,11 @@ class WorkspacesApi:
 
         Add someone to a workspace by email address.  Refused with 409 if that email is already a member. The address does not have to belong to an existing account.
 
-        :param workspace_id: (required)
+        :param workspace_id: The workspace's `id`, as returned when it was created or listed. (required)
         :type workspace_id: str
         :param workspace_member_create_request: (required)
         :type workspace_member_create_request: WorkspaceMemberCreateRequest
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -126,9 +126,9 @@ class WorkspacesApi:
     @validate_call
     def add_workspace_member_with_http_info(
         self,
-        workspace_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="The workspace's `id`, as returned when it was created or listed.")],
         workspace_member_create_request: WorkspaceMemberCreateRequest,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -146,11 +146,11 @@ class WorkspacesApi:
 
         Add someone to a workspace by email address.  Refused with 409 if that email is already a member. The address does not have to belong to an existing account.
 
-        :param workspace_id: (required)
+        :param workspace_id: The workspace's `id`, as returned when it was created or listed. (required)
         :type workspace_id: str
         :param workspace_member_create_request: (required)
         :type workspace_member_create_request: WorkspaceMemberCreateRequest
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -202,9 +202,9 @@ class WorkspacesApi:
     @validate_call
     def add_workspace_member_without_preload_content(
         self,
-        workspace_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="The workspace's `id`, as returned when it was created or listed.")],
         workspace_member_create_request: WorkspaceMemberCreateRequest,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -222,11 +222,11 @@ class WorkspacesApi:
 
         Add someone to a workspace by email address.  Refused with 409 if that email is already a member. The address does not have to belong to an existing account.
 
-        :param workspace_id: (required)
+        :param workspace_id: The workspace's `id`, as returned when it was created or listed. (required)
         :type workspace_id: str
         :param workspace_member_create_request: (required)
         :type workspace_member_create_request: WorkspaceMemberCreateRequest
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -356,7 +356,7 @@ class WorkspacesApi:
     def create_workspace(
         self,
         workspace_create_request: WorkspaceCreateRequest,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -376,7 +376,7 @@ class WorkspacesApi:
 
         :param workspace_create_request: (required)
         :type workspace_create_request: WorkspaceCreateRequest
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -428,7 +428,7 @@ class WorkspacesApi:
     def create_workspace_with_http_info(
         self,
         workspace_create_request: WorkspaceCreateRequest,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -448,7 +448,7 @@ class WorkspacesApi:
 
         :param workspace_create_request: (required)
         :type workspace_create_request: WorkspaceCreateRequest
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -500,7 +500,7 @@ class WorkspacesApi:
     def create_workspace_without_preload_content(
         self,
         workspace_create_request: WorkspaceCreateRequest,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -520,7 +520,7 @@ class WorkspacesApi:
 
         :param workspace_create_request: (required)
         :type workspace_create_request: WorkspaceCreateRequest
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -645,7 +645,7 @@ class WorkspacesApi:
     @validate_call
     def delete_workspace(
         self,
-        workspace_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="The workspace's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -663,7 +663,7 @@ class WorkspacesApi:
 
         Delete a workspace and its membership list.  Every member record goes with it. This cannot be undone, and documents are unaffected — they belong to the account, not the workspace.
 
-        :param workspace_id: (required)
+        :param workspace_id: The workspace's `id`, as returned when it was created or listed. (required)
         :type workspace_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -713,7 +713,7 @@ class WorkspacesApi:
     @validate_call
     def delete_workspace_with_http_info(
         self,
-        workspace_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="The workspace's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -731,7 +731,7 @@ class WorkspacesApi:
 
         Delete a workspace and its membership list.  Every member record goes with it. This cannot be undone, and documents are unaffected — they belong to the account, not the workspace.
 
-        :param workspace_id: (required)
+        :param workspace_id: The workspace's `id`, as returned when it was created or listed. (required)
         :type workspace_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -781,7 +781,7 @@ class WorkspacesApi:
     @validate_call
     def delete_workspace_without_preload_content(
         self,
-        workspace_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="The workspace's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -799,7 +799,7 @@ class WorkspacesApi:
 
         Delete a workspace and its membership list.  Every member record goes with it. This cannot be undone, and documents are unaffected — they belong to the account, not the workspace.
 
-        :param workspace_id: (required)
+        :param workspace_id: The workspace's `id`, as returned when it was created or listed. (required)
         :type workspace_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -907,7 +907,7 @@ class WorkspacesApi:
     @validate_call
     def get_workspace(
         self,
-        workspace_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="The workspace's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -925,7 +925,7 @@ class WorkspacesApi:
 
         One workspace by id.
 
-        :param workspace_id: (required)
+        :param workspace_id: The workspace's `id`, as returned when it was created or listed. (required)
         :type workspace_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -975,7 +975,7 @@ class WorkspacesApi:
     @validate_call
     def get_workspace_with_http_info(
         self,
-        workspace_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="The workspace's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -993,7 +993,7 @@ class WorkspacesApi:
 
         One workspace by id.
 
-        :param workspace_id: (required)
+        :param workspace_id: The workspace's `id`, as returned when it was created or listed. (required)
         :type workspace_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1043,7 +1043,7 @@ class WorkspacesApi:
     @validate_call
     def get_workspace_without_preload_content(
         self,
-        workspace_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="The workspace's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1061,7 +1061,7 @@ class WorkspacesApi:
 
         One workspace by id.
 
-        :param workspace_id: (required)
+        :param workspace_id: The workspace's `id`, as returned when it was created or listed. (required)
         :type workspace_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1169,7 +1169,7 @@ class WorkspacesApi:
     @validate_call
     def list_workspace_members(
         self,
-        workspace_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="The workspace's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1187,7 +1187,7 @@ class WorkspacesApi:
 
         Everyone on a workspace, with their role.
 
-        :param workspace_id: (required)
+        :param workspace_id: The workspace's `id`, as returned when it was created or listed. (required)
         :type workspace_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1237,7 +1237,7 @@ class WorkspacesApi:
     @validate_call
     def list_workspace_members_with_http_info(
         self,
-        workspace_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="The workspace's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1255,7 +1255,7 @@ class WorkspacesApi:
 
         Everyone on a workspace, with their role.
 
-        :param workspace_id: (required)
+        :param workspace_id: The workspace's `id`, as returned when it was created or listed. (required)
         :type workspace_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1305,7 +1305,7 @@ class WorkspacesApi:
     @validate_call
     def list_workspace_members_without_preload_content(
         self,
-        workspace_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="The workspace's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1323,7 +1323,7 @@ class WorkspacesApi:
 
         Everyone on a workspace, with their role.
 
-        :param workspace_id: (required)
+        :param workspace_id: The workspace's `id`, as returned when it was created or listed. (required)
         :type workspace_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1431,8 +1431,8 @@ class WorkspacesApi:
     @validate_call
     def list_workspaces(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1450,9 +1450,9 @@ class WorkspacesApi:
 
         Workspaces this account owns, newest first.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1503,8 +1503,8 @@ class WorkspacesApi:
     @validate_call
     def list_workspaces_with_http_info(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1522,9 +1522,9 @@ class WorkspacesApi:
 
         Workspaces this account owns, newest first.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1575,8 +1575,8 @@ class WorkspacesApi:
     @validate_call
     def list_workspaces_without_preload_content(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1594,9 +1594,9 @@ class WorkspacesApi:
 
         Workspaces this account owns, newest first.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1712,8 +1712,8 @@ class WorkspacesApi:
     @validate_call
     def remove_workspace_member(
         self,
-        workspace_id: StrictStr,
-        member_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="The workspace's `id`, as returned when it was created or listed.")],
+        member_id: Annotated[StrictStr, Field(description="The workspace member's `id`, from the workspace's member list.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1731,9 +1731,9 @@ class WorkspacesApi:
 
         Remove someone from a workspace.  Removes the membership only; nothing they created is affected.
 
-        :param workspace_id: (required)
+        :param workspace_id: The workspace's `id`, as returned when it was created or listed. (required)
         :type workspace_id: str
-        :param member_id: (required)
+        :param member_id: The workspace member's `id`, from the workspace's member list. (required)
         :type member_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1784,8 +1784,8 @@ class WorkspacesApi:
     @validate_call
     def remove_workspace_member_with_http_info(
         self,
-        workspace_id: StrictStr,
-        member_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="The workspace's `id`, as returned when it was created or listed.")],
+        member_id: Annotated[StrictStr, Field(description="The workspace member's `id`, from the workspace's member list.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1803,9 +1803,9 @@ class WorkspacesApi:
 
         Remove someone from a workspace.  Removes the membership only; nothing they created is affected.
 
-        :param workspace_id: (required)
+        :param workspace_id: The workspace's `id`, as returned when it was created or listed. (required)
         :type workspace_id: str
-        :param member_id: (required)
+        :param member_id: The workspace member's `id`, from the workspace's member list. (required)
         :type member_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1856,8 +1856,8 @@ class WorkspacesApi:
     @validate_call
     def remove_workspace_member_without_preload_content(
         self,
-        workspace_id: StrictStr,
-        member_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="The workspace's `id`, as returned when it was created or listed.")],
+        member_id: Annotated[StrictStr, Field(description="The workspace member's `id`, from the workspace's member list.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1875,9 +1875,9 @@ class WorkspacesApi:
 
         Remove someone from a workspace.  Removes the membership only; nothing they created is affected.
 
-        :param workspace_id: (required)
+        :param workspace_id: The workspace's `id`, as returned when it was created or listed. (required)
         :type workspace_id: str
-        :param member_id: (required)
+        :param member_id: The workspace member's `id`, from the workspace's member list. (required)
         :type member_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1989,9 +1989,9 @@ class WorkspacesApi:
     @validate_call
     def update_workspace(
         self,
-        workspace_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="The workspace's `id`, as returned when it was created or listed.")],
         workspace_patch_request: WorkspacePatchRequest,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2009,11 +2009,11 @@ class WorkspacesApi:
 
         Rename a workspace.  Only the fields you send are changed.
 
-        :param workspace_id: (required)
+        :param workspace_id: The workspace's `id`, as returned when it was created or listed. (required)
         :type workspace_id: str
         :param workspace_patch_request: (required)
         :type workspace_patch_request: WorkspacePatchRequest
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2065,9 +2065,9 @@ class WorkspacesApi:
     @validate_call
     def update_workspace_with_http_info(
         self,
-        workspace_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="The workspace's `id`, as returned when it was created or listed.")],
         workspace_patch_request: WorkspacePatchRequest,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2085,11 +2085,11 @@ class WorkspacesApi:
 
         Rename a workspace.  Only the fields you send are changed.
 
-        :param workspace_id: (required)
+        :param workspace_id: The workspace's `id`, as returned when it was created or listed. (required)
         :type workspace_id: str
         :param workspace_patch_request: (required)
         :type workspace_patch_request: WorkspacePatchRequest
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2141,9 +2141,9 @@ class WorkspacesApi:
     @validate_call
     def update_workspace_without_preload_content(
         self,
-        workspace_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="The workspace's `id`, as returned when it was created or listed.")],
         workspace_patch_request: WorkspacePatchRequest,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2161,11 +2161,11 @@ class WorkspacesApi:
 
         Rename a workspace.  Only the fields you send are changed.
 
-        :param workspace_id: (required)
+        :param workspace_id: The workspace's `id`, as returned when it was created or listed. (required)
         :type workspace_id: str
         :param workspace_patch_request: (required)
         :type workspace_patch_request: WorkspacePatchRequest
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2294,8 +2294,8 @@ class WorkspacesApi:
     @validate_call
     def update_workspace_member(
         self,
-        workspace_id: StrictStr,
-        member_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="The workspace's `id`, as returned when it was created or listed.")],
+        member_id: Annotated[StrictStr, Field(description="The workspace member's `id`, from the workspace's member list.")],
         workspace_member_patch_request: WorkspaceMemberPatchRequest,
         _request_timeout: Union[
             None,
@@ -2314,9 +2314,9 @@ class WorkspacesApi:
 
         Change a member's role.
 
-        :param workspace_id: (required)
+        :param workspace_id: The workspace's `id`, as returned when it was created or listed. (required)
         :type workspace_id: str
-        :param member_id: (required)
+        :param member_id: The workspace member's `id`, from the workspace's member list. (required)
         :type member_id: str
         :param workspace_member_patch_request: (required)
         :type workspace_member_patch_request: WorkspaceMemberPatchRequest
@@ -2370,8 +2370,8 @@ class WorkspacesApi:
     @validate_call
     def update_workspace_member_with_http_info(
         self,
-        workspace_id: StrictStr,
-        member_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="The workspace's `id`, as returned when it was created or listed.")],
+        member_id: Annotated[StrictStr, Field(description="The workspace member's `id`, from the workspace's member list.")],
         workspace_member_patch_request: WorkspaceMemberPatchRequest,
         _request_timeout: Union[
             None,
@@ -2390,9 +2390,9 @@ class WorkspacesApi:
 
         Change a member's role.
 
-        :param workspace_id: (required)
+        :param workspace_id: The workspace's `id`, as returned when it was created or listed. (required)
         :type workspace_id: str
-        :param member_id: (required)
+        :param member_id: The workspace member's `id`, from the workspace's member list. (required)
         :type member_id: str
         :param workspace_member_patch_request: (required)
         :type workspace_member_patch_request: WorkspaceMemberPatchRequest
@@ -2446,8 +2446,8 @@ class WorkspacesApi:
     @validate_call
     def update_workspace_member_without_preload_content(
         self,
-        workspace_id: StrictStr,
-        member_id: StrictStr,
+        workspace_id: Annotated[StrictStr, Field(description="The workspace's `id`, as returned when it was created or listed.")],
+        member_id: Annotated[StrictStr, Field(description="The workspace member's `id`, from the workspace's member list.")],
         workspace_member_patch_request: WorkspaceMemberPatchRequest,
         _request_timeout: Union[
             None,
@@ -2466,9 +2466,9 @@ class WorkspacesApi:
 
         Change a member's role.
 
-        :param workspace_id: (required)
+        :param workspace_id: The workspace's `id`, as returned when it was created or listed. (required)
         :type workspace_id: str
-        :param member_id: (required)
+        :param member_id: The workspace member's `id`, from the workspace's member list. (required)
         :type member_id: str
         :param workspace_member_patch_request: (required)
         :type workspace_member_patch_request: WorkspaceMemberPatchRequest

@@ -532,8 +532,8 @@ class UsageApi:
     @validate_call
     def list_usage_events(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -551,9 +551,9 @@ class UsageApi:
 
         One row per metered render, newest first.  The detail behind the count `get_usage` returns, each row naming the render that produced it.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -604,8 +604,8 @@ class UsageApi:
     @validate_call
     def list_usage_events_with_http_info(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -623,9 +623,9 @@ class UsageApi:
 
         One row per metered render, newest first.  The detail behind the count `get_usage` returns, each row naming the render that produced it.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -676,8 +676,8 @@ class UsageApi:
     @validate_call
     def list_usage_events_without_preload_content(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -695,9 +695,9 @@ class UsageApi:
 
         One row per metered render, newest first.  The detail behind the count `get_usage` returns, each row naming the render that produced it.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

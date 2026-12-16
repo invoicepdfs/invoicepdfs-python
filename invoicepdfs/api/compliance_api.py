@@ -42,7 +42,7 @@ class ComplianceApi:
     @validate_call
     def download_document_xml(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         profile: Annotated[StrictStr, Field(description="Which ruleset to write this against. No default: a document valid under one can be rejected by another, so the choice is the request.")],
         _request_timeout: Union[
             None,
@@ -61,7 +61,7 @@ class ComplianceApi:
 
         The e-invoicing XML for a document already stored here.  Reads `data_json` directly rather than going through the render path's reconstruction: the status, the logo and the source document's number are all attached there for the *PDF*, and none of them belong in the XML. The credit note's BG-3 reference is already in the stored payload, resolved when the document was written.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param profile: Which ruleset to write this against. No default: a document valid under one can be rejected by another, so the choice is the request. (required)
         :type profile: str
@@ -114,7 +114,7 @@ class ComplianceApi:
     @validate_call
     def download_document_xml_with_http_info(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         profile: Annotated[StrictStr, Field(description="Which ruleset to write this against. No default: a document valid under one can be rejected by another, so the choice is the request.")],
         _request_timeout: Union[
             None,
@@ -133,7 +133,7 @@ class ComplianceApi:
 
         The e-invoicing XML for a document already stored here.  Reads `data_json` directly rather than going through the render path's reconstruction: the status, the logo and the source document's number are all attached there for the *PDF*, and none of them belong in the XML. The credit note's BG-3 reference is already in the stored payload, resolved when the document was written.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param profile: Which ruleset to write this against. No default: a document valid under one can be rejected by another, so the choice is the request. (required)
         :type profile: str
@@ -186,7 +186,7 @@ class ComplianceApi:
     @validate_call
     def download_document_xml_without_preload_content(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         profile: Annotated[StrictStr, Field(description="Which ruleset to write this against. No default: a document valid under one can be rejected by another, so the choice is the request.")],
         _request_timeout: Union[
             None,
@@ -205,7 +205,7 @@ class ComplianceApi:
 
         The e-invoicing XML for a document already stored here.  Reads `data_json` directly rather than going through the render path's reconstruction: the status, the logo and the source document's number are all attached there for the *PDF*, and none of them belong in the XML. The credit note's BG-3 reference is already in the stored payload, resolved when the document was written.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param profile: Which ruleset to write this against. No default: a document valid under one can be rejected by another, so the choice is the request. (required)
         :type profile: str
@@ -338,7 +338,7 @@ class ComplianceApi:
     ) -> str:
         """Render Document Xml
 
-        The e-invoicing XML for a document, without storing anything.  Takes the same body as `/validate-compliance`, and the pairing is the point: check first, then take the XML once it passes. Nothing here validates against the ruleset — a document missing mandatory fields serialises to XML missing those elements, which is a more useful artefact to look at than a refusal, and `/validate-compliance` is where the refusal belongs.  The syntax is not a parameter. It follows from the profile, because a profile already is a syntax plus a ruleset, and asking a caller for both is asking them to know that Peppol means UBL.
+        Produce the e-invoicing XML for a document supplied inline, storing nothing.  Use it to get the file to send through a Peppol access point or to a German public buyer. Takes the same body as `validate_compliance`, and the pairing is the point: check there first, then take the XML once it passes. Nothing here checks the ruleset — a document missing mandatory fields serializes to XML missing those elements, so this does not tell you the file will be accepted. For a document stored here, use `download_document_xml`.  The syntax follows from `profile` — UBL for Peppol BIS and `xrechnung_ubl`, CII for Factur-X and `xrechnung_cii` — so it is not a separate input.  Returns the XML itself (`application/xml`), named after the document number and profile. A 422 explains a refusal: an unknown `profile`, a `document_type` with no e-invoice form (invoices and credit notes have one), a document that states no `tax_scheme`, or invalid arithmetic.
 
         :param document_compliance_request: (required)
         :type document_compliance_request: DocumentComplianceRequest
@@ -406,7 +406,7 @@ class ComplianceApi:
     ) -> ApiResponse[str]:
         """Render Document Xml
 
-        The e-invoicing XML for a document, without storing anything.  Takes the same body as `/validate-compliance`, and the pairing is the point: check first, then take the XML once it passes. Nothing here validates against the ruleset — a document missing mandatory fields serialises to XML missing those elements, which is a more useful artefact to look at than a refusal, and `/validate-compliance` is where the refusal belongs.  The syntax is not a parameter. It follows from the profile, because a profile already is a syntax plus a ruleset, and asking a caller for both is asking them to know that Peppol means UBL.
+        Produce the e-invoicing XML for a document supplied inline, storing nothing.  Use it to get the file to send through a Peppol access point or to a German public buyer. Takes the same body as `validate_compliance`, and the pairing is the point: check there first, then take the XML once it passes. Nothing here checks the ruleset — a document missing mandatory fields serializes to XML missing those elements, so this does not tell you the file will be accepted. For a document stored here, use `download_document_xml`.  The syntax follows from `profile` — UBL for Peppol BIS and `xrechnung_ubl`, CII for Factur-X and `xrechnung_cii` — so it is not a separate input.  Returns the XML itself (`application/xml`), named after the document number and profile. A 422 explains a refusal: an unknown `profile`, a `document_type` with no e-invoice form (invoices and credit notes have one), a document that states no `tax_scheme`, or invalid arithmetic.
 
         :param document_compliance_request: (required)
         :type document_compliance_request: DocumentComplianceRequest
@@ -474,7 +474,7 @@ class ComplianceApi:
     ) -> RESTResponseType:
         """Render Document Xml
 
-        The e-invoicing XML for a document, without storing anything.  Takes the same body as `/validate-compliance`, and the pairing is the point: check first, then take the XML once it passes. Nothing here validates against the ruleset — a document missing mandatory fields serialises to XML missing those elements, which is a more useful artefact to look at than a refusal, and `/validate-compliance` is where the refusal belongs.  The syntax is not a parameter. It follows from the profile, because a profile already is a syntax plus a ruleset, and asking a caller for both is asking them to know that Peppol means UBL.
+        Produce the e-invoicing XML for a document supplied inline, storing nothing.  Use it to get the file to send through a Peppol access point or to a German public buyer. Takes the same body as `validate_compliance`, and the pairing is the point: check there first, then take the XML once it passes. Nothing here checks the ruleset — a document missing mandatory fields serializes to XML missing those elements, so this does not tell you the file will be accepted. For a document stored here, use `download_document_xml`.  The syntax follows from `profile` — UBL for Peppol BIS and `xrechnung_ubl`, CII for Factur-X and `xrechnung_cii` — so it is not a separate input.  Returns the XML itself (`application/xml`), named after the document number and profile. A 422 explains a refusal: an unknown `profile`, a `document_type` with no e-invoice form (invoices and credit notes have one), a document that states no `tax_scheme`, or invalid arithmetic.
 
         :param document_compliance_request: (required)
         :type document_compliance_request: DocumentComplianceRequest
@@ -614,7 +614,7 @@ class ComplianceApi:
     ) -> DocumentComplianceResponse:
         """Validate Compliance
 
-        Check a document against an e-invoicing ruleset without rendering it.  Costs no renders: nothing is stored and no PDF is produced, so a caller can check every invoice they are about to send rather than discovering the problem from a rejection weeks later.  Two tiers run, and both are reported. The mandatory-field check names a field of the request you can go and change. Schematron then serializes the document and runs the **published rules at a pinned version** over the result — the same artefacts an access point runs — so a finding here quotes the rule id a rejection notice would quote.  Read `valid` together with `fully_checked`: `valid` says nothing fatal was found, and `rulesets` says what actually ran to find it.
+        Check a document against an e-invoicing ruleset, without rendering or storing it.  Use it before sending an e-invoice — Peppol, XRechnung, Factur-X — and before `render_document` with `format: facturx_pdf`, which refuses a document that fails. It costs no render and stores nothing, so check every document. Takes the same body as `render_document_xml`, which produces the XML once this passes. For structure only, `validate_document` is cheaper.  Two tiers run. The mandatory-field check names a field of the request to change; Schematron then serializes the document and runs the published rules at the version in `ruleset_version` — the artefacts an access point runs — so a finding quotes the rule id a rejection notice would quote.  Returns `data`: `valid` (nothing fatal found), `fully_checked` (every ruleset ran), `rulesets` (what ran), `in_scope`, and `violations`, each with `rule`, `path`, `message`, `severity` and `ruleset`; warnings do not make a document invalid. An unknown `profile` is a 422 listing the valid ones, as is a body whose arithmetic is invalid.
 
         :param document_compliance_request: (required)
         :type document_compliance_request: DocumentComplianceRequest
@@ -682,7 +682,7 @@ class ComplianceApi:
     ) -> ApiResponse[DocumentComplianceResponse]:
         """Validate Compliance
 
-        Check a document against an e-invoicing ruleset without rendering it.  Costs no renders: nothing is stored and no PDF is produced, so a caller can check every invoice they are about to send rather than discovering the problem from a rejection weeks later.  Two tiers run, and both are reported. The mandatory-field check names a field of the request you can go and change. Schematron then serializes the document and runs the **published rules at a pinned version** over the result — the same artefacts an access point runs — so a finding here quotes the rule id a rejection notice would quote.  Read `valid` together with `fully_checked`: `valid` says nothing fatal was found, and `rulesets` says what actually ran to find it.
+        Check a document against an e-invoicing ruleset, without rendering or storing it.  Use it before sending an e-invoice — Peppol, XRechnung, Factur-X — and before `render_document` with `format: facturx_pdf`, which refuses a document that fails. It costs no render and stores nothing, so check every document. Takes the same body as `render_document_xml`, which produces the XML once this passes. For structure only, `validate_document` is cheaper.  Two tiers run. The mandatory-field check names a field of the request to change; Schematron then serializes the document and runs the published rules at the version in `ruleset_version` — the artefacts an access point runs — so a finding quotes the rule id a rejection notice would quote.  Returns `data`: `valid` (nothing fatal found), `fully_checked` (every ruleset ran), `rulesets` (what ran), `in_scope`, and `violations`, each with `rule`, `path`, `message`, `severity` and `ruleset`; warnings do not make a document invalid. An unknown `profile` is a 422 listing the valid ones, as is a body whose arithmetic is invalid.
 
         :param document_compliance_request: (required)
         :type document_compliance_request: DocumentComplianceRequest
@@ -750,7 +750,7 @@ class ComplianceApi:
     ) -> RESTResponseType:
         """Validate Compliance
 
-        Check a document against an e-invoicing ruleset without rendering it.  Costs no renders: nothing is stored and no PDF is produced, so a caller can check every invoice they are about to send rather than discovering the problem from a rejection weeks later.  Two tiers run, and both are reported. The mandatory-field check names a field of the request you can go and change. Schematron then serializes the document and runs the **published rules at a pinned version** over the result — the same artefacts an access point runs — so a finding here quotes the rule id a rejection notice would quote.  Read `valid` together with `fully_checked`: `valid` says nothing fatal was found, and `rulesets` says what actually ran to find it.
+        Check a document against an e-invoicing ruleset, without rendering or storing it.  Use it before sending an e-invoice — Peppol, XRechnung, Factur-X — and before `render_document` with `format: facturx_pdf`, which refuses a document that fails. It costs no render and stores nothing, so check every document. Takes the same body as `render_document_xml`, which produces the XML once this passes. For structure only, `validate_document` is cheaper.  Two tiers run. The mandatory-field check names a field of the request to change; Schematron then serializes the document and runs the published rules at the version in `ruleset_version` — the artefacts an access point runs — so a finding quotes the rule id a rejection notice would quote.  Returns `data`: `valid` (nothing fatal found), `fully_checked` (every ruleset ran), `rulesets` (what ran), `in_scope`, and `violations`, each with `rule`, `path`, `message`, `severity` and `ruleset`; warnings do not make a document invalid. An unknown `profile` is a 422 listing the valid ones, as is a body whose arithmetic is invalid.
 
         :param document_compliance_request: (required)
         :type document_compliance_request: DocumentComplianceRequest

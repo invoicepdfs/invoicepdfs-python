@@ -321,7 +321,7 @@ class TaxRatesApi:
     @validate_call
     def delete_tax_rate(
         self,
-        tax_rate_id: StrictStr,
+        tax_rate_id: Annotated[StrictStr, Field(description="The tax rate's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -339,7 +339,7 @@ class TaxRatesApi:
 
         Remove a stored tax rate. Documents already issued are unaffected.
 
-        :param tax_rate_id: (required)
+        :param tax_rate_id: The tax rate's `id`, as returned when it was created or listed. (required)
         :type tax_rate_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -389,7 +389,7 @@ class TaxRatesApi:
     @validate_call
     def delete_tax_rate_with_http_info(
         self,
-        tax_rate_id: StrictStr,
+        tax_rate_id: Annotated[StrictStr, Field(description="The tax rate's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -407,7 +407,7 @@ class TaxRatesApi:
 
         Remove a stored tax rate. Documents already issued are unaffected.
 
-        :param tax_rate_id: (required)
+        :param tax_rate_id: The tax rate's `id`, as returned when it was created or listed. (required)
         :type tax_rate_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -457,7 +457,7 @@ class TaxRatesApi:
     @validate_call
     def delete_tax_rate_without_preload_content(
         self,
-        tax_rate_id: StrictStr,
+        tax_rate_id: Annotated[StrictStr, Field(description="The tax rate's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -475,7 +475,7 @@ class TaxRatesApi:
 
         Remove a stored tax rate. Documents already issued are unaffected.
 
-        :param tax_rate_id: (required)
+        :param tax_rate_id: The tax rate's `id`, as returned when it was created or listed. (required)
         :type tax_rate_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -583,7 +583,7 @@ class TaxRatesApi:
     @validate_call
     def get_tax_rate(
         self,
-        tax_rate_id: StrictStr,
+        tax_rate_id: Annotated[StrictStr, Field(description="The tax rate's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -601,7 +601,7 @@ class TaxRatesApi:
 
         One stored tax rate.
 
-        :param tax_rate_id: (required)
+        :param tax_rate_id: The tax rate's `id`, as returned when it was created or listed. (required)
         :type tax_rate_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -651,7 +651,7 @@ class TaxRatesApi:
     @validate_call
     def get_tax_rate_with_http_info(
         self,
-        tax_rate_id: StrictStr,
+        tax_rate_id: Annotated[StrictStr, Field(description="The tax rate's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -669,7 +669,7 @@ class TaxRatesApi:
 
         One stored tax rate.
 
-        :param tax_rate_id: (required)
+        :param tax_rate_id: The tax rate's `id`, as returned when it was created or listed. (required)
         :type tax_rate_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -719,7 +719,7 @@ class TaxRatesApi:
     @validate_call
     def get_tax_rate_without_preload_content(
         self,
-        tax_rate_id: StrictStr,
+        tax_rate_id: Annotated[StrictStr, Field(description="The tax rate's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -737,7 +737,7 @@ class TaxRatesApi:
 
         One stored tax rate.
 
-        :param tax_rate_id: (required)
+        :param tax_rate_id: The tax rate's `id`, as returned when it was created or listed. (required)
         :type tax_rate_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -845,8 +845,8 @@ class TaxRatesApi:
     @validate_call
     def list_tax_rates(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -864,9 +864,9 @@ class TaxRatesApi:
 
         Named tax rates you can apply by reference, newest first.  A convenience, not a requirement: a line item can state its rate inline instead. Storing one means a rate change is made in a single place.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -917,8 +917,8 @@ class TaxRatesApi:
     @validate_call
     def list_tax_rates_with_http_info(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -936,9 +936,9 @@ class TaxRatesApi:
 
         Named tax rates you can apply by reference, newest first.  A convenience, not a requirement: a line item can state its rate inline instead. Storing one means a rate change is made in a single place.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -989,8 +989,8 @@ class TaxRatesApi:
     @validate_call
     def list_tax_rates_without_preload_content(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1008,9 +1008,9 @@ class TaxRatesApi:
 
         Named tax rates you can apply by reference, newest first.  A convenience, not a requirement: a line item can state its rate inline instead. Storing one means a rate change is made in a single place.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1126,7 +1126,7 @@ class TaxRatesApi:
     @validate_call
     def update_tax_rate(
         self,
-        tax_rate_id: StrictStr,
+        tax_rate_id: Annotated[StrictStr, Field(description="The tax rate's `id`, as returned when it was created or listed.")],
         tax_rate_patch_request: TaxRatePatchRequest,
         _request_timeout: Union[
             None,
@@ -1145,7 +1145,7 @@ class TaxRatesApi:
 
         Change a stored tax rate.  Documents already issued keep the rate they were calculated with. This affects future documents only.
 
-        :param tax_rate_id: (required)
+        :param tax_rate_id: The tax rate's `id`, as returned when it was created or listed. (required)
         :type tax_rate_id: str
         :param tax_rate_patch_request: (required)
         :type tax_rate_patch_request: TaxRatePatchRequest
@@ -1198,7 +1198,7 @@ class TaxRatesApi:
     @validate_call
     def update_tax_rate_with_http_info(
         self,
-        tax_rate_id: StrictStr,
+        tax_rate_id: Annotated[StrictStr, Field(description="The tax rate's `id`, as returned when it was created or listed.")],
         tax_rate_patch_request: TaxRatePatchRequest,
         _request_timeout: Union[
             None,
@@ -1217,7 +1217,7 @@ class TaxRatesApi:
 
         Change a stored tax rate.  Documents already issued keep the rate they were calculated with. This affects future documents only.
 
-        :param tax_rate_id: (required)
+        :param tax_rate_id: The tax rate's `id`, as returned when it was created or listed. (required)
         :type tax_rate_id: str
         :param tax_rate_patch_request: (required)
         :type tax_rate_patch_request: TaxRatePatchRequest
@@ -1270,7 +1270,7 @@ class TaxRatesApi:
     @validate_call
     def update_tax_rate_without_preload_content(
         self,
-        tax_rate_id: StrictStr,
+        tax_rate_id: Annotated[StrictStr, Field(description="The tax rate's `id`, as returned when it was created or listed.")],
         tax_rate_patch_request: TaxRatePatchRequest,
         _request_timeout: Union[
             None,
@@ -1289,7 +1289,7 @@ class TaxRatesApi:
 
         Change a stored tax rate.  Documents already issued keep the rate they were calculated with. This affects future documents only.
 
-        :param tax_rate_id: (required)
+        :param tax_rate_id: The tax rate's `id`, as returned when it was created or listed. (required)
         :type tax_rate_id: str
         :param tax_rate_patch_request: (required)
         :type tax_rate_patch_request: TaxRatePatchRequest

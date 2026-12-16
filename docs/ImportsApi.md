@@ -47,7 +47,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.ImportsApi(api_client)
-    import_id = 'import_id_example' # str | 
+    import_id = 'import_id_example' # str | The import's `id`, as returned when the file was uploaded.
 
     try:
         # Cancel Import
@@ -65,7 +65,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **import_id** | **str**|  | 
+ **import_id** | **str**| The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. | 
 
 ### Return type
 
@@ -126,7 +126,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.ImportsApi(api_client)
-    import_id = 'import_id_example' # str | 
+    import_id = 'import_id_example' # str | The import's `id`, as returned when the file was uploaded.
 
     try:
         # Confirm Import
@@ -144,7 +144,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **import_id** | **str**|  | 
+ **import_id** | **str**| The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. | 
 
 ### Return type
 
@@ -285,7 +285,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.ImportsApi(api_client)
-    import_id = 'import_id_example' # str | 
+    import_id = 'import_id_example' # str | The import's `id`, as returned when the file was uploaded.
 
     try:
         # Get Import
@@ -303,7 +303,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **import_id** | **str**|  | 
+ **import_id** | **str**| The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. | 
 
 ### Return type
 

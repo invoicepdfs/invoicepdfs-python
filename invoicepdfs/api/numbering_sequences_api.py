@@ -48,7 +48,7 @@ class NumberingSequencesApi:
     @validate_call
     def consume_sequence_number(
         self,
-        sequence_id: StrictStr,
+        sequence_id: Annotated[StrictStr, Field(description="The numbering sequence's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -66,7 +66,7 @@ class NumberingSequencesApi:
 
         Consume and return the next number, incrementing the counter.
 
-        :param sequence_id: (required)
+        :param sequence_id: The numbering sequence's `id`, as returned when it was created or listed. (required)
         :type sequence_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -116,7 +116,7 @@ class NumberingSequencesApi:
     @validate_call
     def consume_sequence_number_with_http_info(
         self,
-        sequence_id: StrictStr,
+        sequence_id: Annotated[StrictStr, Field(description="The numbering sequence's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -134,7 +134,7 @@ class NumberingSequencesApi:
 
         Consume and return the next number, incrementing the counter.
 
-        :param sequence_id: (required)
+        :param sequence_id: The numbering sequence's `id`, as returned when it was created or listed. (required)
         :type sequence_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -184,7 +184,7 @@ class NumberingSequencesApi:
     @validate_call
     def consume_sequence_number_without_preload_content(
         self,
-        sequence_id: StrictStr,
+        sequence_id: Annotated[StrictStr, Field(description="The numbering sequence's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -202,7 +202,7 @@ class NumberingSequencesApi:
 
         Consume and return the next number, incrementing the counter.
 
-        :param sequence_id: (required)
+        :param sequence_id: The numbering sequence's `id`, as returned when it was created or listed. (required)
         :type sequence_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -585,7 +585,7 @@ class NumberingSequencesApi:
     @validate_call
     def delete_sequence(
         self,
-        sequence_id: StrictStr,
+        sequence_id: Annotated[StrictStr, Field(description="The numbering sequence's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -603,7 +603,7 @@ class NumberingSequencesApi:
 
         Remove a numbering scheme.  Documents of that type then need their number supplied explicitly.
 
-        :param sequence_id: (required)
+        :param sequence_id: The numbering sequence's `id`, as returned when it was created or listed. (required)
         :type sequence_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -653,7 +653,7 @@ class NumberingSequencesApi:
     @validate_call
     def delete_sequence_with_http_info(
         self,
-        sequence_id: StrictStr,
+        sequence_id: Annotated[StrictStr, Field(description="The numbering sequence's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -671,7 +671,7 @@ class NumberingSequencesApi:
 
         Remove a numbering scheme.  Documents of that type then need their number supplied explicitly.
 
-        :param sequence_id: (required)
+        :param sequence_id: The numbering sequence's `id`, as returned when it was created or listed. (required)
         :type sequence_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -721,7 +721,7 @@ class NumberingSequencesApi:
     @validate_call
     def delete_sequence_without_preload_content(
         self,
-        sequence_id: StrictStr,
+        sequence_id: Annotated[StrictStr, Field(description="The numbering sequence's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -739,7 +739,7 @@ class NumberingSequencesApi:
 
         Remove a numbering scheme.  Documents of that type then need their number supplied explicitly.
 
-        :param sequence_id: (required)
+        :param sequence_id: The numbering sequence's `id`, as returned when it was created or listed. (required)
         :type sequence_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -847,7 +847,7 @@ class NumberingSequencesApi:
     @validate_call
     def get_sequence(
         self,
-        sequence_id: StrictStr,
+        sequence_id: Annotated[StrictStr, Field(description="The numbering sequence's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -865,7 +865,7 @@ class NumberingSequencesApi:
 
         One numbering sequence, including the number it will issue next.
 
-        :param sequence_id: (required)
+        :param sequence_id: The numbering sequence's `id`, as returned when it was created or listed. (required)
         :type sequence_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -915,7 +915,7 @@ class NumberingSequencesApi:
     @validate_call
     def get_sequence_with_http_info(
         self,
-        sequence_id: StrictStr,
+        sequence_id: Annotated[StrictStr, Field(description="The numbering sequence's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -933,7 +933,7 @@ class NumberingSequencesApi:
 
         One numbering sequence, including the number it will issue next.
 
-        :param sequence_id: (required)
+        :param sequence_id: The numbering sequence's `id`, as returned when it was created or listed. (required)
         :type sequence_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -983,7 +983,7 @@ class NumberingSequencesApi:
     @validate_call
     def get_sequence_without_preload_content(
         self,
-        sequence_id: StrictStr,
+        sequence_id: Annotated[StrictStr, Field(description="The numbering sequence's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1001,7 +1001,7 @@ class NumberingSequencesApi:
 
         One numbering sequence, including the number it will issue next.
 
-        :param sequence_id: (required)
+        :param sequence_id: The numbering sequence's `id`, as returned when it was created or listed. (required)
         :type sequence_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1109,8 +1109,8 @@ class NumberingSequencesApi:
     @validate_call
     def list_sequences(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1128,9 +1128,9 @@ class NumberingSequencesApi:
 
         The numbering schemes that produce document numbers, newest first.  Each names the document type it numbers, so invoices and credit notes can run on separate counters.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1181,8 +1181,8 @@ class NumberingSequencesApi:
     @validate_call
     def list_sequences_with_http_info(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1200,9 +1200,9 @@ class NumberingSequencesApi:
 
         The numbering schemes that produce document numbers, newest first.  Each names the document type it numbers, so invoices and credit notes can run on separate counters.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1253,8 +1253,8 @@ class NumberingSequencesApi:
     @validate_call
     def list_sequences_without_preload_content(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1272,9 +1272,9 @@ class NumberingSequencesApi:
 
         The numbering schemes that produce document numbers, newest first.  Each names the document type it numbers, so invoices and credit notes can run on separate counters.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1390,7 +1390,7 @@ class NumberingSequencesApi:
     @validate_call
     def preview_sequence(
         self,
-        sequence_id: StrictStr,
+        sequence_id: Annotated[StrictStr, Field(description="The numbering sequence's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1408,7 +1408,7 @@ class NumberingSequencesApi:
 
         Show the next number **without consuming it**.  Nothing is claimed, so calling this twice returns the same number and the number stays available. Use `consume_sequence_number` to take it.
 
-        :param sequence_id: (required)
+        :param sequence_id: The numbering sequence's `id`, as returned when it was created or listed. (required)
         :type sequence_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1458,7 +1458,7 @@ class NumberingSequencesApi:
     @validate_call
     def preview_sequence_with_http_info(
         self,
-        sequence_id: StrictStr,
+        sequence_id: Annotated[StrictStr, Field(description="The numbering sequence's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1476,7 +1476,7 @@ class NumberingSequencesApi:
 
         Show the next number **without consuming it**.  Nothing is claimed, so calling this twice returns the same number and the number stays available. Use `consume_sequence_number` to take it.
 
-        :param sequence_id: (required)
+        :param sequence_id: The numbering sequence's `id`, as returned when it was created or listed. (required)
         :type sequence_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1526,7 +1526,7 @@ class NumberingSequencesApi:
     @validate_call
     def preview_sequence_without_preload_content(
         self,
-        sequence_id: StrictStr,
+        sequence_id: Annotated[StrictStr, Field(description="The numbering sequence's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1544,7 +1544,7 @@ class NumberingSequencesApi:
 
         Show the next number **without consuming it**.  Nothing is claimed, so calling this twice returns the same number and the number stays available. Use `consume_sequence_number` to take it.
 
-        :param sequence_id: (required)
+        :param sequence_id: The numbering sequence's `id`, as returned when it was created or listed. (required)
         :type sequence_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1652,7 +1652,7 @@ class NumberingSequencesApi:
     @validate_call
     def update_sequence(
         self,
-        sequence_id: StrictStr,
+        sequence_id: Annotated[StrictStr, Field(description="The numbering sequence's `id`, as returned when it was created or listed.")],
         numbering_sequence_patch_request: NumberingSequencePatchRequest,
         _request_timeout: Union[
             None,
@@ -1671,7 +1671,7 @@ class NumberingSequencesApi:
 
         Change a numbering scheme.  Numbers already issued are not rewritten, so a change takes effect from the next document. Moving the counter backwards can collide with a number already used.
 
-        :param sequence_id: (required)
+        :param sequence_id: The numbering sequence's `id`, as returned when it was created or listed. (required)
         :type sequence_id: str
         :param numbering_sequence_patch_request: (required)
         :type numbering_sequence_patch_request: NumberingSequencePatchRequest
@@ -1724,7 +1724,7 @@ class NumberingSequencesApi:
     @validate_call
     def update_sequence_with_http_info(
         self,
-        sequence_id: StrictStr,
+        sequence_id: Annotated[StrictStr, Field(description="The numbering sequence's `id`, as returned when it was created or listed.")],
         numbering_sequence_patch_request: NumberingSequencePatchRequest,
         _request_timeout: Union[
             None,
@@ -1743,7 +1743,7 @@ class NumberingSequencesApi:
 
         Change a numbering scheme.  Numbers already issued are not rewritten, so a change takes effect from the next document. Moving the counter backwards can collide with a number already used.
 
-        :param sequence_id: (required)
+        :param sequence_id: The numbering sequence's `id`, as returned when it was created or listed. (required)
         :type sequence_id: str
         :param numbering_sequence_patch_request: (required)
         :type numbering_sequence_patch_request: NumberingSequencePatchRequest
@@ -1796,7 +1796,7 @@ class NumberingSequencesApi:
     @validate_call
     def update_sequence_without_preload_content(
         self,
-        sequence_id: StrictStr,
+        sequence_id: Annotated[StrictStr, Field(description="The numbering sequence's `id`, as returned when it was created or listed.")],
         numbering_sequence_patch_request: NumberingSequencePatchRequest,
         _request_timeout: Union[
             None,
@@ -1815,7 +1815,7 @@ class NumberingSequencesApi:
 
         Change a numbering scheme.  Numbers already issued are not rewritten, so a change takes effect from the next document. Moving the counter backwards can collide with a number already used.
 
-        :param sequence_id: (required)
+        :param sequence_id: The numbering sequence's `id`, as returned when it was created or listed. (required)
         :type sequence_id: str
         :param numbering_sequence_patch_request: (required)
         :type numbering_sequence_patch_request: NumberingSequencePatchRequest

@@ -45,7 +45,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.AuditLogApi(api_client)
-    audit_event_id = 'audit_event_id_example' # str | 
+    audit_event_id = 'audit_event_id_example' # str | The audit event's `id`, from the audit event list.
 
     try:
         # Get Audit Event
@@ -63,7 +63,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **audit_event_id** | **str**|  | 
+ **audit_event_id** | **str**| The audit event&#39;s &#x60;id&#x60;, from the audit event list. | 
 
 ### Return type
 
@@ -124,11 +124,11 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.AuditLogApi(api_client)
-    limit = 50 # int |  (optional) (default to 50)
-    cursor = 'cursor_example' # str |  (optional)
-    action = 'action_example' # str |  (optional)
-    resource_type = 'resource_type_example' # str |  (optional)
-    resource_id = 'resource_id_example' # str |  (optional)
+    limit = 50 # int | How many items to return in this page. Fewer come back on the last page. (optional) (default to 50)
+    cursor = 'cursor_example' # str | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional)
+    action = 'action_example' # str | Only events with this action, such as `customer.created` or `api_key.revoked`. (optional)
+    resource_type = 'resource_type_example' # str | Only events about this kind of object, such as `customer`. (optional)
+    resource_id = 'resource_id_example' # str | Only events about the object with this `id`. (optional)
 
     try:
         # List Audit Events
@@ -146,11 +146,11 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **int**|  | [optional] [default to 50]
- **cursor** | **str**|  | [optional] 
- **action** | **str**|  | [optional] 
- **resource_type** | **str**|  | [optional] 
- **resource_id** | **str**|  | [optional] 
+ **limit** | **int**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50]
+ **cursor** | **str**| Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] 
+ **action** | **str**| Only events with this action, such as &#x60;customer.created&#x60; or &#x60;api_key.revoked&#x60;. | [optional] 
+ **resource_type** | **str**| Only events about this kind of object, such as &#x60;customer&#x60;. | [optional] 
+ **resource_id** | **str**| Only events about the object with this &#x60;id&#x60;. | [optional] 
 
 ### Return type
 

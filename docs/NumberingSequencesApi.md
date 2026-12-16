@@ -50,7 +50,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.NumberingSequencesApi(api_client)
-    sequence_id = 'sequence_id_example' # str | 
+    sequence_id = 'sequence_id_example' # str | The numbering sequence's `id`, as returned when it was created or listed.
 
     try:
         # Consume Sequence Number
@@ -68,7 +68,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **sequence_id** | **str**|  | 
+ **sequence_id** | **str**| The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Return type
 
@@ -209,7 +209,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.NumberingSequencesApi(api_client)
-    sequence_id = 'sequence_id_example' # str | 
+    sequence_id = 'sequence_id_example' # str | The numbering sequence's `id`, as returned when it was created or listed.
 
     try:
         # Delete Sequence
@@ -227,7 +227,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **sequence_id** | **str**|  | 
+ **sequence_id** | **str**| The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Return type
 
@@ -288,7 +288,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.NumberingSequencesApi(api_client)
-    sequence_id = 'sequence_id_example' # str | 
+    sequence_id = 'sequence_id_example' # str | The numbering sequence's `id`, as returned when it was created or listed.
 
     try:
         # Get Sequence
@@ -306,7 +306,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **sequence_id** | **str**|  | 
+ **sequence_id** | **str**| The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Return type
 
@@ -367,8 +367,8 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.NumberingSequencesApi(api_client)
-    limit = 50 # int |  (optional) (default to 50)
-    cursor = 'cursor_example' # str |  (optional)
+    limit = 50 # int | How many items to return in this page. Fewer come back on the last page. (optional) (default to 50)
+    cursor = 'cursor_example' # str | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional)
 
     try:
         # List Sequences
@@ -386,8 +386,8 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **int**|  | [optional] [default to 50]
- **cursor** | **str**|  | [optional] 
+ **limit** | **int**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50]
+ **cursor** | **str**| Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] 
 
 ### Return type
 
@@ -448,7 +448,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.NumberingSequencesApi(api_client)
-    sequence_id = 'sequence_id_example' # str | 
+    sequence_id = 'sequence_id_example' # str | The numbering sequence's `id`, as returned when it was created or listed.
 
     try:
         # Preview Sequence
@@ -466,7 +466,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **sequence_id** | **str**|  | 
+ **sequence_id** | **str**| The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Return type
 
@@ -528,7 +528,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.NumberingSequencesApi(api_client)
-    sequence_id = 'sequence_id_example' # str | 
+    sequence_id = 'sequence_id_example' # str | The numbering sequence's `id`, as returned when it was created or listed.
     numbering_sequence_patch_request = invoicepdfs.NumberingSequencePatchRequest() # NumberingSequencePatchRequest | 
 
     try:
@@ -547,7 +547,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **sequence_id** | **str**|  | 
+ **sequence_id** | **str**| The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
  **numbering_sequence_patch_request** | [**NumberingSequencePatchRequest**](NumberingSequencePatchRequest.md)|  | 
 
 ### Return type

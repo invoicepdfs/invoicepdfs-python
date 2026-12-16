@@ -29,8 +29,8 @@ class RecurringInvoiceCreateRequest(BaseModel):
     """
     RecurringInvoiceCreateRequest
     """ # noqa: E501
-    business_profile_id: StrictStr
-    customer_id: StrictStr
+    business_profile_id: StrictStr = Field(description="The `id` of the business profile each invoice is issued as (starts `biz_`).")
+    customer_id: StrictStr = Field(description="The `id` of the stored customer each invoice bills (starts `cus_`).")
     frequency: StrictStr = Field(description="daily, weekly, monthly, quarterly, or yearly")
     interval: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=1, description="Every N periods")
     start_date: date = Field(description="Date of the first invoice")

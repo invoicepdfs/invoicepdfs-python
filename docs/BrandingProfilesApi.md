@@ -131,7 +131,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.BrandingProfilesApi(api_client)
-    profile_id = 'profile_id_example' # str | 
+    profile_id = 'profile_id_example' # str | The branding profile's `id`, as returned when it was created or listed.
 
     try:
         # Delete Branding Logo
@@ -149,7 +149,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **profile_id** | **str**|  | 
+ **profile_id** | **str**| The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Return type
 
@@ -210,7 +210,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.BrandingProfilesApi(api_client)
-    profile_id = 'profile_id_example' # str | 
+    profile_id = 'profile_id_example' # str | The branding profile's `id`, as returned when it was created or listed.
 
     try:
         # Delete Branding Profile
@@ -228,7 +228,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **profile_id** | **str**|  | 
+ **profile_id** | **str**| The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Return type
 
@@ -289,7 +289,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.BrandingProfilesApi(api_client)
-    profile_id = 'profile_id_example' # str | 
+    profile_id = 'profile_id_example' # str | The branding profile's `id`, as returned when it was created or listed.
 
     try:
         # Get Branding Profile
@@ -307,7 +307,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **profile_id** | **str**|  | 
+ **profile_id** | **str**| The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Return type
 
@@ -442,7 +442,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.BrandingProfilesApi(api_client)
-    profile_id = 'profile_id_example' # str | 
+    profile_id = 'profile_id_example' # str | The branding profile's `id`, as returned when it was created or listed.
 
     try:
         # Set Default Branding Profile
@@ -460,7 +460,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **profile_id** | **str**|  | 
+ **profile_id** | **str**| The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Return type
 
@@ -522,7 +522,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.BrandingProfilesApi(api_client)
-    profile_id = 'profile_id_example' # str | 
+    profile_id = 'profile_id_example' # str | The branding profile's `id`, as returned when it was created or listed.
     branding_profile_patch_request = invoicepdfs.BrandingProfilePatchRequest() # BrandingProfilePatchRequest | 
 
     try:
@@ -541,7 +541,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **profile_id** | **str**|  | 
+ **profile_id** | **str**| The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
  **branding_profile_patch_request** | [**BrandingProfilePatchRequest**](BrandingProfilePatchRequest.md)|  | 
 
 ### Return type
@@ -603,7 +603,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.BrandingProfilesApi(api_client)
-    profile_id = 'profile_id_example' # str | 
+    profile_id = 'profile_id_example' # str | The branding profile's `id`, as returned when it was created or listed.
     file = None # bytearray | 
 
     try:
@@ -622,7 +622,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **profile_id** | **str**|  | 
+ **profile_id** | **str**| The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
  **file** | **bytearray**|  | 
 
 ### Return type

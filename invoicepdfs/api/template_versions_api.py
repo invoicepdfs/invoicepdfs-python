@@ -16,7 +16,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import StrictInt, StrictStr
+from pydantic import Field, StrictInt, StrictStr
+from typing_extensions import Annotated
 from invoicepdfs.models.template_version_create_request import TemplateVersionCreateRequest
 from invoicepdfs.models.template_version_response import TemplateVersionResponse
 from invoicepdfs.models.template_versions_list_response import TemplateVersionsListResponse
@@ -42,7 +43,7 @@ class TemplateVersionsApi:
     @validate_call
     def create_template_version(
         self,
-        template_id: StrictStr,
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
         template_version_create_request: TemplateVersionCreateRequest,
         _request_timeout: Union[
             None,
@@ -61,7 +62,7 @@ class TemplateVersionsApi:
 
         Snapshot a template's current configuration as a new version.  A document can pin a version, so a render months later reproduces the design that was live when it was issued rather than today's.
 
-        :param template_id: (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param template_version_create_request: (required)
         :type template_version_create_request: TemplateVersionCreateRequest
@@ -114,7 +115,7 @@ class TemplateVersionsApi:
     @validate_call
     def create_template_version_with_http_info(
         self,
-        template_id: StrictStr,
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
         template_version_create_request: TemplateVersionCreateRequest,
         _request_timeout: Union[
             None,
@@ -133,7 +134,7 @@ class TemplateVersionsApi:
 
         Snapshot a template's current configuration as a new version.  A document can pin a version, so a render months later reproduces the design that was live when it was issued rather than today's.
 
-        :param template_id: (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param template_version_create_request: (required)
         :type template_version_create_request: TemplateVersionCreateRequest
@@ -186,7 +187,7 @@ class TemplateVersionsApi:
     @validate_call
     def create_template_version_without_preload_content(
         self,
-        template_id: StrictStr,
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
         template_version_create_request: TemplateVersionCreateRequest,
         _request_timeout: Union[
             None,
@@ -205,7 +206,7 @@ class TemplateVersionsApi:
 
         Snapshot a template's current configuration as a new version.  A document can pin a version, so a render months later reproduces the design that was live when it was issued rather than today's.
 
-        :param template_id: (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param template_version_create_request: (required)
         :type template_version_create_request: TemplateVersionCreateRequest
@@ -332,8 +333,8 @@ class TemplateVersionsApi:
     @validate_call
     def get_template_version(
         self,
-        template_id: StrictStr,
-        version: StrictInt,
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        version: Annotated[StrictInt, Field(description="The template version's number, from the template's version list.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -351,9 +352,9 @@ class TemplateVersionsApi:
 
         One version's stored configuration.
 
-        :param template_id: (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
         :type template_id: str
-        :param version: (required)
+        :param version: The template version's number, from the template's version list. (required)
         :type version: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -404,8 +405,8 @@ class TemplateVersionsApi:
     @validate_call
     def get_template_version_with_http_info(
         self,
-        template_id: StrictStr,
-        version: StrictInt,
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        version: Annotated[StrictInt, Field(description="The template version's number, from the template's version list.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -423,9 +424,9 @@ class TemplateVersionsApi:
 
         One version's stored configuration.
 
-        :param template_id: (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
         :type template_id: str
-        :param version: (required)
+        :param version: The template version's number, from the template's version list. (required)
         :type version: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -476,8 +477,8 @@ class TemplateVersionsApi:
     @validate_call
     def get_template_version_without_preload_content(
         self,
-        template_id: StrictStr,
-        version: StrictInt,
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        version: Annotated[StrictInt, Field(description="The template version's number, from the template's version list.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -495,9 +496,9 @@ class TemplateVersionsApi:
 
         One version's stored configuration.
 
-        :param template_id: (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
         :type template_id: str
-        :param version: (required)
+        :param version: The template version's number, from the template's version list. (required)
         :type version: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -609,7 +610,7 @@ class TemplateVersionsApi:
     @validate_call
     def list_template_versions(
         self,
-        template_id: StrictStr,
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -627,7 +628,7 @@ class TemplateVersionsApi:
 
         Every published version of a custom template, newest first.
 
-        :param template_id: (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -677,7 +678,7 @@ class TemplateVersionsApi:
     @validate_call
     def list_template_versions_with_http_info(
         self,
-        template_id: StrictStr,
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -695,7 +696,7 @@ class TemplateVersionsApi:
 
         Every published version of a custom template, newest first.
 
-        :param template_id: (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -745,7 +746,7 @@ class TemplateVersionsApi:
     @validate_call
     def list_template_versions_without_preload_content(
         self,
-        template_id: StrictStr,
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -763,7 +764,7 @@ class TemplateVersionsApi:
 
         Every published version of a custom template, newest first.
 
-        :param template_id: (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -871,8 +872,8 @@ class TemplateVersionsApi:
     @validate_call
     def restore_template_version(
         self,
-        template_id: StrictStr,
-        version: StrictInt,
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        version: Annotated[StrictInt, Field(description="The template version's number, from the template's version list.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -890,9 +891,9 @@ class TemplateVersionsApi:
 
         Put a template back to the config a version recorded.  The template moves; the version does not. Restoring v1 over v3's config does not delete v3 or renumber anything — the next snapshot is v4, and the history stays a record of what happened rather than a record of the last decision. Take a version first if the config being replaced is worth keeping.
 
-        :param template_id: (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
         :type template_id: str
-        :param version: (required)
+        :param version: The template version's number, from the template's version list. (required)
         :type version: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -943,8 +944,8 @@ class TemplateVersionsApi:
     @validate_call
     def restore_template_version_with_http_info(
         self,
-        template_id: StrictStr,
-        version: StrictInt,
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        version: Annotated[StrictInt, Field(description="The template version's number, from the template's version list.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -962,9 +963,9 @@ class TemplateVersionsApi:
 
         Put a template back to the config a version recorded.  The template moves; the version does not. Restoring v1 over v3's config does not delete v3 or renumber anything — the next snapshot is v4, and the history stays a record of what happened rather than a record of the last decision. Take a version first if the config being replaced is worth keeping.
 
-        :param template_id: (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
         :type template_id: str
-        :param version: (required)
+        :param version: The template version's number, from the template's version list. (required)
         :type version: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1015,8 +1016,8 @@ class TemplateVersionsApi:
     @validate_call
     def restore_template_version_without_preload_content(
         self,
-        template_id: StrictStr,
-        version: StrictInt,
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        version: Annotated[StrictInt, Field(description="The template version's number, from the template's version list.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1034,9 +1035,9 @@ class TemplateVersionsApi:
 
         Put a template back to the config a version recorded.  The template moves; the version does not. Restoring v1 over v3's config does not delete v3 or renumber anything — the next snapshot is v4, and the history stays a record of what happened rather than a record of the last decision. Take a version first if the config being replaced is worth keeping.
 
-        :param template_id: (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
         :type template_id: str
-        :param version: (required)
+        :param version: The template version's number, from the template's version list. (required)
         :type version: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

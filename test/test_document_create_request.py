@@ -41,7 +41,7 @@ class TestDocumentCreateRequest(unittest.TestCase):
                 due_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 currency = 'USD',
                 locale = '',
-                business_profile_id = 'bp_01ABC',
+                business_profile_id = 'biz_01ABC',
                 customer_id = 'cus_01XYZ',
                 source_document_id = '',
                 reason = '',
@@ -131,7 +131,7 @@ class TestDocumentCreateRequest(unittest.TestCase):
                 number = 'INV-2026-001',
                 issue_date = 'Mon Jul 20 00:00:00 UTC 2026',
                 currency = 'USD',
-                business_profile_id = 'bp_01ABC',
+                business_profile_id = 'biz_01ABC',
                 customer_id = 'cus_01XYZ',
                 line_items = [
                     invoicepdfs.models.standard_line_item_input.StandardLineItemInput(

@@ -56,7 +56,7 @@ class DocumentsApi:
     @validate_call
     def archive_document(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -74,7 +74,7 @@ class DocumentsApi:
 
         Move a document out of the active list.  Archiving hides a document from the default listing without destroying it; `restore_document` brings it back. Drafts are deleted rather than archived.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -124,7 +124,7 @@ class DocumentsApi:
     @validate_call
     def archive_document_with_http_info(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -142,7 +142,7 @@ class DocumentsApi:
 
         Move a document out of the active list.  Archiving hides a document from the default listing without destroying it; `restore_document` brings it back. Drafts are deleted rather than archived.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -192,7 +192,7 @@ class DocumentsApi:
     @validate_call
     def archive_document_without_preload_content(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -210,7 +210,7 @@ class DocumentsApi:
 
         Move a document out of the active list.  Archiving hides a document from the default listing without destroying it; `restore_document` brings it back. Drafts are deleted rather than archived.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -334,7 +334,7 @@ class DocumentsApi:
     ) -> DocumentCalculateResponse:
         """Calculate Document
 
-        Compute the totals for a document without storing or rendering it.  Returns the same breakdown — subtotal, discounts, tax, shipping, total — that a render would print, so a checkout page can show a figure before committing to one.
+        Compute a document's totals without storing or rendering it.  Use it to show or check a figure before committing to a document — a checkout total, or a sanity check of tax and discounts. It costs no render and stores nothing. Takes the same body as `render_document`, minus the template and output options.  Returns `data.calculation`: `subtotal`, `discount_total`, `document_discount_total`, `tax_total`, `shipping_total` and `total`, each with its currency — the same figures a render prints. Invalid input is a 422 naming the field.
 
         :param document_calculate_request: (required)
         :type document_calculate_request: DocumentCalculateRequest
@@ -402,7 +402,7 @@ class DocumentsApi:
     ) -> ApiResponse[DocumentCalculateResponse]:
         """Calculate Document
 
-        Compute the totals for a document without storing or rendering it.  Returns the same breakdown — subtotal, discounts, tax, shipping, total — that a render would print, so a checkout page can show a figure before committing to one.
+        Compute a document's totals without storing or rendering it.  Use it to show or check a figure before committing to a document — a checkout total, or a sanity check of tax and discounts. It costs no render and stores nothing. Takes the same body as `render_document`, minus the template and output options.  Returns `data.calculation`: `subtotal`, `discount_total`, `document_discount_total`, `tax_total`, `shipping_total` and `total`, each with its currency — the same figures a render prints. Invalid input is a 422 naming the field.
 
         :param document_calculate_request: (required)
         :type document_calculate_request: DocumentCalculateRequest
@@ -470,7 +470,7 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """Calculate Document
 
-        Compute the totals for a document without storing or rendering it.  Returns the same breakdown — subtotal, discounts, tax, shipping, total — that a render would print, so a checkout page can show a figure before committing to one.
+        Compute a document's totals without storing or rendering it.  Use it to show or check a figure before committing to a document — a checkout total, or a sanity check of tax and discounts. It costs no render and stores nothing. Takes the same body as `render_document`, minus the template and output options.  Returns `data.calculation`: `subtotal`, `discount_total`, `document_discount_total`, `tax_total`, `shipping_total` and `total`, each with its currency — the same figures a render prints. Invalid input is a 422 naming the field.
 
         :param document_calculate_request: (required)
         :type document_calculate_request: DocumentCalculateRequest
@@ -594,7 +594,7 @@ class DocumentsApi:
     def create_document(
         self,
         document_create_request: DocumentCreateRequest,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -610,11 +610,11 @@ class DocumentsApi:
     ) -> DocumentResponse:
         """Create Document
 
-        Create a document in `draft`.  Totals are computed and stored at creation, so the figures you read back are the ones that were issued rather than a recalculation. Nothing is rendered — use `create_document_render` once the document is final.
+        Create a stored document — an invoice, quote, credit note or other type — as a `draft`.  Use it when the document should live here: be numbered, finalized, sent, marked paid and listed later. It needs a `business_profile_id` (the seller) and a `customer_id` (the buyer), so create those first. To get a PDF for a document you keep yourself, `render_document` needs neither. To copy an existing document, use `duplicate_document`.  Required: `number`, `issue_date`, `currency`, `business_profile_id`, `customer_id` and `line_items`. Send prices and quantities only — the totals are computed here and stored, so the figures read back later are the ones issued. A `number` already used is a 409; an unknown profile or customer is a 404. Nothing is rendered: once it is final, finalize it with `finalize_document` and render with `create_document_render`. Send an `Idempotency-Key` to make a retry safe.  Returns `data`, the stored document with its `id` and computed `totals`.
 
         :param document_create_request: (required)
         :type document_create_request: DocumentCreateRequest
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -666,7 +666,7 @@ class DocumentsApi:
     def create_document_with_http_info(
         self,
         document_create_request: DocumentCreateRequest,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -682,11 +682,11 @@ class DocumentsApi:
     ) -> ApiResponse[DocumentResponse]:
         """Create Document
 
-        Create a document in `draft`.  Totals are computed and stored at creation, so the figures you read back are the ones that were issued rather than a recalculation. Nothing is rendered — use `create_document_render` once the document is final.
+        Create a stored document — an invoice, quote, credit note or other type — as a `draft`.  Use it when the document should live here: be numbered, finalized, sent, marked paid and listed later. It needs a `business_profile_id` (the seller) and a `customer_id` (the buyer), so create those first. To get a PDF for a document you keep yourself, `render_document` needs neither. To copy an existing document, use `duplicate_document`.  Required: `number`, `issue_date`, `currency`, `business_profile_id`, `customer_id` and `line_items`. Send prices and quantities only — the totals are computed here and stored, so the figures read back later are the ones issued. A `number` already used is a 409; an unknown profile or customer is a 404. Nothing is rendered: once it is final, finalize it with `finalize_document` and render with `create_document_render`. Send an `Idempotency-Key` to make a retry safe.  Returns `data`, the stored document with its `id` and computed `totals`.
 
         :param document_create_request: (required)
         :type document_create_request: DocumentCreateRequest
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -738,7 +738,7 @@ class DocumentsApi:
     def create_document_without_preload_content(
         self,
         document_create_request: DocumentCreateRequest,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -754,11 +754,11 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """Create Document
 
-        Create a document in `draft`.  Totals are computed and stored at creation, so the figures you read back are the ones that were issued rather than a recalculation. Nothing is rendered — use `create_document_render` once the document is final.
+        Create a stored document — an invoice, quote, credit note or other type — as a `draft`.  Use it when the document should live here: be numbered, finalized, sent, marked paid and listed later. It needs a `business_profile_id` (the seller) and a `customer_id` (the buyer), so create those first. To get a PDF for a document you keep yourself, `render_document` needs neither. To copy an existing document, use `duplicate_document`.  Required: `number`, `issue_date`, `currency`, `business_profile_id`, `customer_id` and `line_items`. Send prices and quantities only — the totals are computed here and stored, so the figures read back later are the ones issued. A `number` already used is a 409; an unknown profile or customer is a 404. Nothing is rendered: once it is final, finalize it with `finalize_document` and render with `create_document_render`. Send an `Idempotency-Key` to make a retry safe.  Returns `data`, the stored document with its `id` and computed `totals`.
 
         :param document_create_request: (required)
         :type document_create_request: DocumentCreateRequest
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -883,9 +883,9 @@ class DocumentsApi:
     @validate_call
     def create_document_render(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         document_render_options: DocumentRenderOptions,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -901,13 +901,13 @@ class DocumentsApi:
     ) -> RenderResponse:
         """Create Document Render
 
-        Render a stored document to a PDF.  Use this when the document lives here. To render one you hold yourself, without storing it, use `render_document`.  The response carries a signed `download_url` that needs no API key, valid until `expires_at`.
+        Render a stored document to a PDF, and return a link to download it.  Use it for a document that lives here (created with `create_document`); to render one you hold yourself, without storing it, use `render_document`. A render is also what `send_document` attaches. Each call produces a new PDF and counts one render against the monthly quota; at the limit it is refused with 429 `quota_exceeded`. `format: facturx_pdf` makes a Factur-X / ZUGFeRD invoice, which must pass the e-invoicing rules first.  Returns `data`, the render: its `id`, `status`, `download_url` — signed, so it needs no API key — and `expires_at`, after which the link stops working (`expires_in`, default one hour). An unknown document id is a 404.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param document_render_options: (required)
         :type document_render_options: DocumentRenderOptions
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -959,9 +959,9 @@ class DocumentsApi:
     @validate_call
     def create_document_render_with_http_info(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         document_render_options: DocumentRenderOptions,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -977,13 +977,13 @@ class DocumentsApi:
     ) -> ApiResponse[RenderResponse]:
         """Create Document Render
 
-        Render a stored document to a PDF.  Use this when the document lives here. To render one you hold yourself, without storing it, use `render_document`.  The response carries a signed `download_url` that needs no API key, valid until `expires_at`.
+        Render a stored document to a PDF, and return a link to download it.  Use it for a document that lives here (created with `create_document`); to render one you hold yourself, without storing it, use `render_document`. A render is also what `send_document` attaches. Each call produces a new PDF and counts one render against the monthly quota; at the limit it is refused with 429 `quota_exceeded`. `format: facturx_pdf` makes a Factur-X / ZUGFeRD invoice, which must pass the e-invoicing rules first.  Returns `data`, the render: its `id`, `status`, `download_url` — signed, so it needs no API key — and `expires_at`, after which the link stops working (`expires_in`, default one hour). An unknown document id is a 404.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param document_render_options: (required)
         :type document_render_options: DocumentRenderOptions
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1035,9 +1035,9 @@ class DocumentsApi:
     @validate_call
     def create_document_render_without_preload_content(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         document_render_options: DocumentRenderOptions,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1053,13 +1053,13 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """Create Document Render
 
-        Render a stored document to a PDF.  Use this when the document lives here. To render one you hold yourself, without storing it, use `render_document`.  The response carries a signed `download_url` that needs no API key, valid until `expires_at`.
+        Render a stored document to a PDF, and return a link to download it.  Use it for a document that lives here (created with `create_document`); to render one you hold yourself, without storing it, use `render_document`. A render is also what `send_document` attaches. Each call produces a new PDF and counts one render against the monthly quota; at the limit it is refused with 429 `quota_exceeded`. `format: facturx_pdf` makes a Factur-X / ZUGFeRD invoice, which must pass the e-invoicing rules first.  Returns `data`, the render: its `id`, `status`, `download_url` — signed, so it needs no API key — and `expires_at`, after which the link stops working (`expires_in`, default one hour). An unknown document id is a 404.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param document_render_options: (required)
         :type document_render_options: DocumentRenderOptions
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1188,7 +1188,7 @@ class DocumentsApi:
     @validate_call
     def delete_document(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1206,7 +1206,7 @@ class DocumentsApi:
 
         Permanently remove a `draft`.  `409` if anything still points at it — a render, a delivery or a payment — naming what does. Finalized documents are voided or archived, not deleted.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1257,7 +1257,7 @@ class DocumentsApi:
     @validate_call
     def delete_document_with_http_info(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1275,7 +1275,7 @@ class DocumentsApi:
 
         Permanently remove a `draft`.  `409` if anything still points at it — a render, a delivery or a payment — naming what does. Finalized documents are voided or archived, not deleted.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1326,7 +1326,7 @@ class DocumentsApi:
     @validate_call
     def delete_document_without_preload_content(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1344,7 +1344,7 @@ class DocumentsApi:
 
         Permanently remove a `draft`.  `409` if anything still points at it — a render, a delivery or a payment — naming what does. Finalized documents are voided or archived, not deleted.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1453,7 +1453,7 @@ class DocumentsApi:
     @validate_call
     def duplicate_document(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1469,9 +1469,9 @@ class DocumentsApi:
     ) -> DocumentResponse:
         """Duplicate Document
 
-        Copy a document into a new `draft`.  The copy gets the next available number rather than the original's, so it can be finalized without colliding with the document it came from.
+        Copy a stored document into a new `draft`, and return the copy.  Use it to bill the same thing again, or to start from an existing document rather than typing it out. The original is not changed. The copy has its own `id`, the same type, parties, line items and currency, recalculated totals, and the next free number derived from the original's (`INV-001-COPY`, then `INV-001-COPY-2`), so it never collides with the document it came from. Edit it with `update_document` before finalizing. Any status can be copied.  Returns `data`, the new draft document. An unknown id is a 404.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1521,7 +1521,7 @@ class DocumentsApi:
     @validate_call
     def duplicate_document_with_http_info(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1537,9 +1537,9 @@ class DocumentsApi:
     ) -> ApiResponse[DocumentResponse]:
         """Duplicate Document
 
-        Copy a document into a new `draft`.  The copy gets the next available number rather than the original's, so it can be finalized without colliding with the document it came from.
+        Copy a stored document into a new `draft`, and return the copy.  Use it to bill the same thing again, or to start from an existing document rather than typing it out. The original is not changed. The copy has its own `id`, the same type, parties, line items and currency, recalculated totals, and the next free number derived from the original's (`INV-001-COPY`, then `INV-001-COPY-2`), so it never collides with the document it came from. Edit it with `update_document` before finalizing. Any status can be copied.  Returns `data`, the new draft document. An unknown id is a 404.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1589,7 +1589,7 @@ class DocumentsApi:
     @validate_call
     def duplicate_document_without_preload_content(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1605,9 +1605,9 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """Duplicate Document
 
-        Copy a document into a new `draft`.  The copy gets the next available number rather than the original's, so it can be finalized without colliding with the document it came from.
+        Copy a stored document into a new `draft`, and return the copy.  Use it to bill the same thing again, or to start from an existing document rather than typing it out. The original is not changed. The copy has its own `id`, the same type, parties, line items and currency, recalculated totals, and the next free number derived from the original's (`INV-001-COPY`, then `INV-001-COPY-2`), so it never collides with the document it came from. Edit it with `update_document` before finalizing. Any status can be copied.  Returns `data`, the new draft document. An unknown id is a 404.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1715,7 +1715,7 @@ class DocumentsApi:
     @validate_call
     def finalize_document(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1733,7 +1733,7 @@ class DocumentsApi:
 
         Issue a `draft`: fix its number and totals.  From here the document is a record. It can be sent, marked paid, voided or archived, but not edited — `update_document` returns `409` afterwards.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1783,7 +1783,7 @@ class DocumentsApi:
     @validate_call
     def finalize_document_with_http_info(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1801,7 +1801,7 @@ class DocumentsApi:
 
         Issue a `draft`: fix its number and totals.  From here the document is a record. It can be sent, marked paid, voided or archived, but not edited — `update_document` returns `409` afterwards.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1851,7 +1851,7 @@ class DocumentsApi:
     @validate_call
     def finalize_document_without_preload_content(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1869,7 +1869,7 @@ class DocumentsApi:
 
         Issue a `draft`: fix its number and totals.  From here the document is a record. It can be sent, marked paid, voided or archived, but not edited — `update_document` returns `409` afterwards.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1977,7 +1977,7 @@ class DocumentsApi:
     @validate_call
     def get_document(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1993,9 +1993,9 @@ class DocumentsApi:
     ) -> DocumentResponse:
         """Get Document
 
-        One document, with the totals stored when it was created.
+        Fetch one stored document by its id — its data, state and totals, not a PDF.  Use it to read a document's status or figures, or to check it before updating, finalizing or sending. To find an id, use `list_documents`; for the PDF, use `create_document_render`.  Returns `data`: the document's `document_type`, `number`, `status`, dates, `currency`, the `business_profile_id` and `customer_id` it uses, the full `data` it was created with (parties, line items, notes) and `totals`. The totals are the figures as stored — what was issued — and `totals_drift` is set only if today's calculation rules would give a different total. An id that does not exist, or belongs to another account, is a 404 `not_found`.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2045,7 +2045,7 @@ class DocumentsApi:
     @validate_call
     def get_document_with_http_info(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2061,9 +2061,9 @@ class DocumentsApi:
     ) -> ApiResponse[DocumentResponse]:
         """Get Document
 
-        One document, with the totals stored when it was created.
+        Fetch one stored document by its id — its data, state and totals, not a PDF.  Use it to read a document's status or figures, or to check it before updating, finalizing or sending. To find an id, use `list_documents`; for the PDF, use `create_document_render`.  Returns `data`: the document's `document_type`, `number`, `status`, dates, `currency`, the `business_profile_id` and `customer_id` it uses, the full `data` it was created with (parties, line items, notes) and `totals`. The totals are the figures as stored — what was issued — and `totals_drift` is set only if today's calculation rules would give a different total. An id that does not exist, or belongs to another account, is a 404 `not_found`.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2113,7 +2113,7 @@ class DocumentsApi:
     @validate_call
     def get_document_without_preload_content(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2129,9 +2129,9 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """Get Document
 
-        One document, with the totals stored when it was created.
+        Fetch one stored document by its id — its data, state and totals, not a PDF.  Use it to read a document's status or figures, or to check it before updating, finalizing or sending. To find an id, use `list_documents`; for the PDF, use `create_document_render`.  Returns `data`: the document's `document_type`, `number`, `status`, dates, `currency`, the `business_profile_id` and `customer_id` it uses, the full `data` it was created with (parties, line items, notes) and `totals`. The totals are the figures as stored — what was issued — and `totals_drift` is set only if today's calculation rules would give a different total. An id that does not exist, or belongs to another account, is a 404 `not_found`.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2239,9 +2239,9 @@ class DocumentsApi:
     @validate_call
     def list_document_deliveries(
         self,
-        document_id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2259,11 +2259,11 @@ class DocumentsApi:
 
         Every email delivery attempted for this document.  One row per attempt, newest first, including the ones that failed — which is where to look when a customer says the invoice never arrived.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2315,9 +2315,9 @@ class DocumentsApi:
     @validate_call
     def list_document_deliveries_with_http_info(
         self,
-        document_id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2335,11 +2335,11 @@ class DocumentsApi:
 
         Every email delivery attempted for this document.  One row per attempt, newest first, including the ones that failed — which is where to look when a customer says the invoice never arrived.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2391,9 +2391,9 @@ class DocumentsApi:
     @validate_call
     def list_document_deliveries_without_preload_content(
         self,
-        document_id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2411,11 +2411,11 @@ class DocumentsApi:
 
         Every email delivery attempted for this document.  One row per attempt, newest first, including the ones that failed — which is where to look when a customer says the invoice never arrived.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2535,10 +2535,10 @@ class DocumentsApi:
     @validate_call
     def list_documents(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
-        document_type: Optional[StrictStr] = None,
-        status: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
+        document_type: Annotated[Optional[StrictStr], Field(description="Only documents of this type: `invoice`, `credit_note`, `debit_note`, `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`.")] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Only documents in this state: `draft`, `finalized`, `sent`, `paid`, `void` or `archived`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2554,15 +2554,15 @@ class DocumentsApi:
     ) -> DocumentsListResponse:
         """List Documents
 
-        Every document on the account, newest first.  Cursor-paginated: pass the `next_cursor` from a response to fetch the page after it. Filter by `document_type` or `status` to narrow the list.
+        List the stored documents on this account, newest first.  Use it to find a document's `id`, or to answer questions like \"which invoices are unpaid\" by filtering on `status` (`draft`, `finalized`, `sent`, `paid`, `void`, `archived`) and `document_type`. Every status is included unless you filter. For one document whose id you know, use `get_document`.  Returns `data`, a page of full document records — the same shape `get_document` returns, totals included — and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
-        :param document_type:
+        :param document_type: Only documents of this type: `invoice`, `credit_note`, `debit_note`, `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`.
         :type document_type: str
-        :param status:
+        :param status: Only documents in this state: `draft`, `finalized`, `sent`, `paid`, `void` or `archived`.
         :type status: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2615,10 +2615,10 @@ class DocumentsApi:
     @validate_call
     def list_documents_with_http_info(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
-        document_type: Optional[StrictStr] = None,
-        status: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
+        document_type: Annotated[Optional[StrictStr], Field(description="Only documents of this type: `invoice`, `credit_note`, `debit_note`, `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`.")] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Only documents in this state: `draft`, `finalized`, `sent`, `paid`, `void` or `archived`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2634,15 +2634,15 @@ class DocumentsApi:
     ) -> ApiResponse[DocumentsListResponse]:
         """List Documents
 
-        Every document on the account, newest first.  Cursor-paginated: pass the `next_cursor` from a response to fetch the page after it. Filter by `document_type` or `status` to narrow the list.
+        List the stored documents on this account, newest first.  Use it to find a document's `id`, or to answer questions like \"which invoices are unpaid\" by filtering on `status` (`draft`, `finalized`, `sent`, `paid`, `void`, `archived`) and `document_type`. Every status is included unless you filter. For one document whose id you know, use `get_document`.  Returns `data`, a page of full document records — the same shape `get_document` returns, totals included — and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
-        :param document_type:
+        :param document_type: Only documents of this type: `invoice`, `credit_note`, `debit_note`, `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`.
         :type document_type: str
-        :param status:
+        :param status: Only documents in this state: `draft`, `finalized`, `sent`, `paid`, `void` or `archived`.
         :type status: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2695,10 +2695,10 @@ class DocumentsApi:
     @validate_call
     def list_documents_without_preload_content(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
-        document_type: Optional[StrictStr] = None,
-        status: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
+        document_type: Annotated[Optional[StrictStr], Field(description="Only documents of this type: `invoice`, `credit_note`, `debit_note`, `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`.")] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Only documents in this state: `draft`, `finalized`, `sent`, `paid`, `void` or `archived`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2714,15 +2714,15 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """List Documents
 
-        Every document on the account, newest first.  Cursor-paginated: pass the `next_cursor` from a response to fetch the page after it. Filter by `document_type` or `status` to narrow the list.
+        List the stored documents on this account, newest first.  Use it to find a document's `id`, or to answer questions like \"which invoices are unpaid\" by filtering on `status` (`draft`, `finalized`, `sent`, `paid`, `void`, `archived`) and `document_type`. Every status is included unless you filter. For one document whose id you know, use `get_document`.  Returns `data`, a page of full document records — the same shape `get_document` returns, totals included — and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
-        :param document_type:
+        :param document_type: Only documents of this type: `invoice`, `credit_note`, `debit_note`, `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`.
         :type document_type: str
-        :param status:
+        :param status: Only documents in this state: `draft`, `finalized`, `sent`, `paid`, `void` or `archived`.
         :type status: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2850,7 +2850,7 @@ class DocumentsApi:
     @validate_call
     def mark_paid(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2868,7 +2868,7 @@ class DocumentsApi:
 
         Record that the document was paid in full.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2918,7 +2918,7 @@ class DocumentsApi:
     @validate_call
     def mark_paid_with_http_info(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2936,7 +2936,7 @@ class DocumentsApi:
 
         Record that the document was paid in full.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2986,7 +2986,7 @@ class DocumentsApi:
     @validate_call
     def mark_paid_without_preload_content(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3004,7 +3004,7 @@ class DocumentsApi:
 
         Record that the document was paid in full.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -3112,7 +3112,7 @@ class DocumentsApi:
     @validate_call
     def mark_sent(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3130,7 +3130,7 @@ class DocumentsApi:
 
         Record that the document reached the customer.  **This does not send anything** — it only moves the status, for when the document was delivered by some means of your own. Use `send_document` to have us email it.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -3180,7 +3180,7 @@ class DocumentsApi:
     @validate_call
     def mark_sent_with_http_info(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3198,7 +3198,7 @@ class DocumentsApi:
 
         Record that the document reached the customer.  **This does not send anything** — it only moves the status, for when the document was delivered by some means of your own. Use `send_document` to have us email it.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -3248,7 +3248,7 @@ class DocumentsApi:
     @validate_call
     def mark_sent_without_preload_content(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3266,7 +3266,7 @@ class DocumentsApi:
 
         Record that the document reached the customer.  **This does not send anything** — it only moves the status, for when the document was delivered by some means of your own. Use `send_document` to have us email it.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -3374,7 +3374,7 @@ class DocumentsApi:
     @validate_call
     def mark_unpaid(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3392,7 +3392,7 @@ class DocumentsApi:
 
         Undo `mark_paid`, returning the document to `sent`.  For a payment that was recorded in error or later reversed.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -3442,7 +3442,7 @@ class DocumentsApi:
     @validate_call
     def mark_unpaid_with_http_info(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3460,7 +3460,7 @@ class DocumentsApi:
 
         Undo `mark_paid`, returning the document to `sent`.  For a payment that was recorded in error or later reversed.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -3510,7 +3510,7 @@ class DocumentsApi:
     @validate_call
     def mark_unpaid_without_preload_content(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3528,7 +3528,7 @@ class DocumentsApi:
 
         Undo `mark_paid`, returning the document to `sent`.  For a payment that was recorded in error or later reversed.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -3637,7 +3637,7 @@ class DocumentsApi:
     def render_document(
         self,
         document_render_request: DocumentRenderRequest,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3653,11 +3653,11 @@ class DocumentsApi:
     ) -> RenderResponse:
         """Render Document
 
-        Render a document supplied inline, storing nothing but the PDF.  The stateless path: pass the whole document in the body and get a PDF back, with no customer, business profile or stored document required. To render a document that already lives here, use `create_document_render`.  Returns JSON with a signed `download_url` by default. Ask for the bytes directly with `output.delivery: \"binary\"` or `Accept: application/pdf`.
+        Render a document supplied inline to a PDF, storing nothing but the PDF.  Use it when you hold the document yourself: pass the whole document — seller, buyer, line items — in `data` and the design in `template`, with no customer, business profile or stored document needed. To render a document stored here, use `create_document_render`. Each call counts one render against the monthly quota; at the limit it is refused with 429 `quota_exceeded`. Check a body first with `validate_document` or `calculate_document`, which cost nothing.  Returns JSON with the render's `id`, `status`, `download_url` — signed, so it needs no API key — and `expires_at`. Ask for the PDF bytes instead with `output.delivery: \"binary\"` or `Accept: application/pdf`. Invalid input is a 422 naming the field.
 
         :param document_render_request: (required)
         :type document_render_request: DocumentRenderRequest
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -3710,7 +3710,7 @@ class DocumentsApi:
     def render_document_with_http_info(
         self,
         document_render_request: DocumentRenderRequest,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3726,11 +3726,11 @@ class DocumentsApi:
     ) -> ApiResponse[RenderResponse]:
         """Render Document
 
-        Render a document supplied inline, storing nothing but the PDF.  The stateless path: pass the whole document in the body and get a PDF back, with no customer, business profile or stored document required. To render a document that already lives here, use `create_document_render`.  Returns JSON with a signed `download_url` by default. Ask for the bytes directly with `output.delivery: \"binary\"` or `Accept: application/pdf`.
+        Render a document supplied inline to a PDF, storing nothing but the PDF.  Use it when you hold the document yourself: pass the whole document — seller, buyer, line items — in `data` and the design in `template`, with no customer, business profile or stored document needed. To render a document stored here, use `create_document_render`. Each call counts one render against the monthly quota; at the limit it is refused with 429 `quota_exceeded`. Check a body first with `validate_document` or `calculate_document`, which cost nothing.  Returns JSON with the render's `id`, `status`, `download_url` — signed, so it needs no API key — and `expires_at`. Ask for the PDF bytes instead with `output.delivery: \"binary\"` or `Accept: application/pdf`. Invalid input is a 422 naming the field.
 
         :param document_render_request: (required)
         :type document_render_request: DocumentRenderRequest
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -3783,7 +3783,7 @@ class DocumentsApi:
     def render_document_without_preload_content(
         self,
         document_render_request: DocumentRenderRequest,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3799,11 +3799,11 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """Render Document
 
-        Render a document supplied inline, storing nothing but the PDF.  The stateless path: pass the whole document in the body and get a PDF back, with no customer, business profile or stored document required. To render a document that already lives here, use `create_document_render`.  Returns JSON with a signed `download_url` by default. Ask for the bytes directly with `output.delivery: \"binary\"` or `Accept: application/pdf`.
+        Render a document supplied inline to a PDF, storing nothing but the PDF.  Use it when you hold the document yourself: pass the whole document — seller, buyer, line items — in `data` and the design in `template`, with no customer, business profile or stored document needed. To render a document stored here, use `create_document_render`. Each call counts one render against the monthly quota; at the limit it is refused with 429 `quota_exceeded`. Check a body first with `validate_document` or `calculate_document`, which cost nothing.  Returns JSON with the render's `id`, `status`, `download_url` — signed, so it needs no API key — and `expires_at`. Ask for the PDF bytes instead with `output.delivery: \"binary\"` or `Accept: application/pdf`. Invalid input is a 422 naming the field.
 
         :param document_render_request: (required)
         :type document_render_request: DocumentRenderRequest
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -3930,7 +3930,7 @@ class DocumentsApi:
     @validate_call
     def restore_document(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3948,7 +3948,7 @@ class DocumentsApi:
 
         Bring an archived document back to `finalized`.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -3998,7 +3998,7 @@ class DocumentsApi:
     @validate_call
     def restore_document_with_http_info(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4016,7 +4016,7 @@ class DocumentsApi:
 
         Bring an archived document back to `finalized`.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -4066,7 +4066,7 @@ class DocumentsApi:
     @validate_call
     def restore_document_without_preload_content(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4084,7 +4084,7 @@ class DocumentsApi:
 
         Bring an archived document back to `finalized`.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -4192,7 +4192,7 @@ class DocumentsApi:
     @validate_call
     def send_document(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         delivery_send_request: DeliverySendRequest,
         _request_timeout: Union[
             None,
@@ -4209,9 +4209,9 @@ class DocumentsApi:
     ) -> DeliveryResponse:
         """Send Document
 
-        Queue the document to be emailed, with its PDF attached.  The document must be finalized; sending a draft is a 409. `attach_pdf` defaults to true, and on that path a render must already exist — the email attaches an existing render rather than making one — so the natural sequence is create, finalize, render, send, and sending straight after finalizing is refused with `No render exists for this document`. Send with `attach_pdf: false` and no render is needed, because none is attached.  Returns 202 with the delivery in `queued`. The mail is sent in the background and retried on transient failure; poll `GET /deliveries/{id}` for the outcome.
+        Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (`finalize_document`), render (`create_document_render`), send. A `draft` is refused with 409. With `attach_pdf` true (the default) the most recent render is attached, and with no render yet the call is refused with 409 `No render exists for this document`; send `attach_pdf: false` to email without one. Recipients are the `to` addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with `data`, the delivery in `queued`: the mail goes out in the background and is retried on a transient failure. Check the outcome later with `get_delivery`.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param delivery_send_request: (required)
         :type delivery_send_request: DeliverySendRequest
@@ -4264,7 +4264,7 @@ class DocumentsApi:
     @validate_call
     def send_document_with_http_info(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         delivery_send_request: DeliverySendRequest,
         _request_timeout: Union[
             None,
@@ -4281,9 +4281,9 @@ class DocumentsApi:
     ) -> ApiResponse[DeliveryResponse]:
         """Send Document
 
-        Queue the document to be emailed, with its PDF attached.  The document must be finalized; sending a draft is a 409. `attach_pdf` defaults to true, and on that path a render must already exist — the email attaches an existing render rather than making one — so the natural sequence is create, finalize, render, send, and sending straight after finalizing is refused with `No render exists for this document`. Send with `attach_pdf: false` and no render is needed, because none is attached.  Returns 202 with the delivery in `queued`. The mail is sent in the background and retried on transient failure; poll `GET /deliveries/{id}` for the outcome.
+        Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (`finalize_document`), render (`create_document_render`), send. A `draft` is refused with 409. With `attach_pdf` true (the default) the most recent render is attached, and with no render yet the call is refused with 409 `No render exists for this document`; send `attach_pdf: false` to email without one. Recipients are the `to` addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with `data`, the delivery in `queued`: the mail goes out in the background and is retried on a transient failure. Check the outcome later with `get_delivery`.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param delivery_send_request: (required)
         :type delivery_send_request: DeliverySendRequest
@@ -4336,7 +4336,7 @@ class DocumentsApi:
     @validate_call
     def send_document_without_preload_content(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         delivery_send_request: DeliverySendRequest,
         _request_timeout: Union[
             None,
@@ -4353,9 +4353,9 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """Send Document
 
-        Queue the document to be emailed, with its PDF attached.  The document must be finalized; sending a draft is a 409. `attach_pdf` defaults to true, and on that path a render must already exist — the email attaches an existing render rather than making one — so the natural sequence is create, finalize, render, send, and sending straight after finalizing is refused with `No render exists for this document`. Send with `attach_pdf: false` and no render is needed, because none is attached.  Returns 202 with the delivery in `queued`. The mail is sent in the background and retried on transient failure; poll `GET /deliveries/{id}` for the outcome.
+        Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (`finalize_document`), render (`create_document_render`), send. A `draft` is refused with 409. With `attach_pdf` true (the default) the most recent render is attached, and with no render yet the call is refused with 409 `No render exists for this document`; send `attach_pdf: false` to email without one. Recipients are the `to` addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with `data`, the delivery in `queued`: the mail goes out in the background and is retried on a transient failure. Check the outcome later with `get_delivery`.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param delivery_send_request: (required)
         :type delivery_send_request: DeliverySendRequest
@@ -4482,7 +4482,7 @@ class DocumentsApi:
     @validate_call
     def update_document(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         document_patch_request: DocumentPatchRequest,
         _request_timeout: Union[
             None,
@@ -4499,9 +4499,9 @@ class DocumentsApi:
     ) -> DocumentResponse:
         """Update Document
 
-        Change a document that is still a `draft`.  A finalized document is a record of what was issued and cannot be edited; `409` if it has moved past `draft`. Only the fields you send are changed — omit one to leave it alone, and send `null` to clear it.
+        Change a stored document while it is still a `draft`.  Use it to fix a draft before finalizing it. A document that has moved past `draft` is a record of what was issued and is refused with 409: to correct an issued invoice, issue a credit note instead. Only the fields you send change — omit one to leave it alone, send `null` to clear it — and a list you send, such as `line_items`, replaces the stored list whole. Totals are recomputed from the result.  Returns `data`, the document as it now stands, with its new `totals`. An unknown id is a 404.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param document_patch_request: (required)
         :type document_patch_request: DocumentPatchRequest
@@ -4554,7 +4554,7 @@ class DocumentsApi:
     @validate_call
     def update_document_with_http_info(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         document_patch_request: DocumentPatchRequest,
         _request_timeout: Union[
             None,
@@ -4571,9 +4571,9 @@ class DocumentsApi:
     ) -> ApiResponse[DocumentResponse]:
         """Update Document
 
-        Change a document that is still a `draft`.  A finalized document is a record of what was issued and cannot be edited; `409` if it has moved past `draft`. Only the fields you send are changed — omit one to leave it alone, and send `null` to clear it.
+        Change a stored document while it is still a `draft`.  Use it to fix a draft before finalizing it. A document that has moved past `draft` is a record of what was issued and is refused with 409: to correct an issued invoice, issue a credit note instead. Only the fields you send change — omit one to leave it alone, send `null` to clear it — and a list you send, such as `line_items`, replaces the stored list whole. Totals are recomputed from the result.  Returns `data`, the document as it now stands, with its new `totals`. An unknown id is a 404.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param document_patch_request: (required)
         :type document_patch_request: DocumentPatchRequest
@@ -4626,7 +4626,7 @@ class DocumentsApi:
     @validate_call
     def update_document_without_preload_content(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         document_patch_request: DocumentPatchRequest,
         _request_timeout: Union[
             None,
@@ -4643,9 +4643,9 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """Update Document
 
-        Change a document that is still a `draft`.  A finalized document is a record of what was issued and cannot be edited; `409` if it has moved past `draft`. Only the fields you send are changed — omit one to leave it alone, and send `null` to clear it.
+        Change a stored document while it is still a `draft`.  Use it to fix a draft before finalizing it. A document that has moved past `draft` is a record of what was issued and is refused with 409: to correct an issued invoice, issue a credit note instead. Only the fields you send change — omit one to leave it alone, send `null` to clear it — and a list you send, such as `line_items`, replaces the stored list whole. Totals are recomputed from the result.  Returns `data`, the document as it now stands, with its new `totals`. An unknown id is a 404.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param document_patch_request: (required)
         :type document_patch_request: DocumentPatchRequest
@@ -4788,7 +4788,7 @@ class DocumentsApi:
     ) -> DocumentValidateResponse:
         """Validate Document
 
-        Check that a document body is well-formed, without pricing it.  The cheapest of the three stateless operations: no totals are computed and no PDF is produced. Use `calculate_document` for the money and `render_document` for the document.
+        Check that a document body is well-formed, without pricing, storing or rendering it.  Use it to test a payload before `render_document` — it is the cheapest of the three stateless operations and costs no render. It checks structure and arithmetic inputs: required fields, decimal strings, non-negative quantities. It does not check e-invoicing rules; use `validate_compliance` for those. For the totals, use `calculate_document`.  Returns `data: {\"valid\": true}` when the body is well-formed. When it is not, the answer is a 422 error naming the field and what is wrong with it.
 
         :param document_validate_request: (required)
         :type document_validate_request: DocumentValidateRequest
@@ -4856,7 +4856,7 @@ class DocumentsApi:
     ) -> ApiResponse[DocumentValidateResponse]:
         """Validate Document
 
-        Check that a document body is well-formed, without pricing it.  The cheapest of the three stateless operations: no totals are computed and no PDF is produced. Use `calculate_document` for the money and `render_document` for the document.
+        Check that a document body is well-formed, without pricing, storing or rendering it.  Use it to test a payload before `render_document` — it is the cheapest of the three stateless operations and costs no render. It checks structure and arithmetic inputs: required fields, decimal strings, non-negative quantities. It does not check e-invoicing rules; use `validate_compliance` for those. For the totals, use `calculate_document`.  Returns `data: {\"valid\": true}` when the body is well-formed. When it is not, the answer is a 422 error naming the field and what is wrong with it.
 
         :param document_validate_request: (required)
         :type document_validate_request: DocumentValidateRequest
@@ -4924,7 +4924,7 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """Validate Document
 
-        Check that a document body is well-formed, without pricing it.  The cheapest of the three stateless operations: no totals are computed and no PDF is produced. Use `calculate_document` for the money and `render_document` for the document.
+        Check that a document body is well-formed, without pricing, storing or rendering it.  Use it to test a payload before `render_document` — it is the cheapest of the three stateless operations and costs no render. It checks structure and arithmetic inputs: required fields, decimal strings, non-negative quantities. It does not check e-invoicing rules; use `validate_compliance` for those. For the totals, use `calculate_document`.  Returns `data: {\"valid\": true}` when the body is well-formed. When it is not, the answer is a 422 error naming the field and what is wrong with it.
 
         :param document_validate_request: (required)
         :type document_validate_request: DocumentValidateRequest
@@ -5047,7 +5047,7 @@ class DocumentsApi:
     @validate_call
     def void_document(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5065,7 +5065,7 @@ class DocumentsApi:
 
         Cancel a document that was issued.  Voiding is how a finalized document is withdrawn, since it cannot be deleted. The PDF renders with a `VOID` mark from then on, so a copy already sent is distinguishable from the live one.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -5115,7 +5115,7 @@ class DocumentsApi:
     @validate_call
     def void_document_with_http_info(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5133,7 +5133,7 @@ class DocumentsApi:
 
         Cancel a document that was issued.  Voiding is how a finalized document is withdrawn, since it cannot be deleted. The PDF renders with a `VOID` mark from then on, so a copy already sent is distinguishable from the live one.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -5183,7 +5183,7 @@ class DocumentsApi:
     @validate_call
     def void_document_without_preload_content(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5201,7 +5201,7 @@ class DocumentsApi:
 
         Cancel a document that was issued.  Voiding is how a finalized document is withdrawn, since it cannot be deleted. The PDF renders with a `VOID` mark from then on, so a copy already sent is distinguishable from the live one.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

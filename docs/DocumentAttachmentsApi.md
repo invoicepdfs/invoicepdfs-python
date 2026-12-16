@@ -47,7 +47,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.DocumentAttachmentsApi(api_client)
-    document_id = 'document_id_example' # str | 
+    document_id = 'document_id_example' # str | The document's `id`, as returned when it was created or listed.
     invoice_attachment_create_request = invoicepdfs.InvoiceAttachmentCreateRequest() # InvoiceAttachmentCreateRequest | 
 
     try:
@@ -66,7 +66,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **document_id** | **str**|  | 
+ **document_id** | **str**| The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
  **invoice_attachment_create_request** | [**InvoiceAttachmentCreateRequest**](InvoiceAttachmentCreateRequest.md)|  | 
 
 ### Return type
@@ -128,8 +128,8 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.DocumentAttachmentsApi(api_client)
-    document_id = 'document_id_example' # str | 
-    attachment_id = 'attachment_id_example' # str | 
+    document_id = 'document_id_example' # str | The document's `id`, as returned when it was created or listed.
+    attachment_id = 'attachment_id_example' # str | The attachment's `id`, from the document's attachment list.
 
     try:
         # Delete Document Attachment
@@ -147,8 +147,8 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **document_id** | **str**|  | 
- **attachment_id** | **str**|  | 
+ **document_id** | **str**| The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
+ **attachment_id** | **str**| The attachment&#39;s &#x60;id&#x60;, from the document&#39;s attachment list. | 
 
 ### Return type
 
@@ -209,7 +209,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.DocumentAttachmentsApi(api_client)
-    document_id = 'document_id_example' # str | 
+    document_id = 'document_id_example' # str | The document's `id`, as returned when it was created or listed.
 
     try:
         # List Document Attachments
@@ -227,7 +227,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **document_id** | **str**|  | 
+ **document_id** | **str**| The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Return type
 

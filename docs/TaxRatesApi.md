@@ -128,7 +128,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.TaxRatesApi(api_client)
-    tax_rate_id = 'tax_rate_id_example' # str | 
+    tax_rate_id = 'tax_rate_id_example' # str | The tax rate's `id`, as returned when it was created or listed.
 
     try:
         # Delete Tax Rate
@@ -146,7 +146,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **tax_rate_id** | **str**|  | 
+ **tax_rate_id** | **str**| The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Return type
 
@@ -207,7 +207,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.TaxRatesApi(api_client)
-    tax_rate_id = 'tax_rate_id_example' # str | 
+    tax_rate_id = 'tax_rate_id_example' # str | The tax rate's `id`, as returned when it was created or listed.
 
     try:
         # Get Tax Rate
@@ -225,7 +225,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **tax_rate_id** | **str**|  | 
+ **tax_rate_id** | **str**| The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Return type
 
@@ -286,8 +286,8 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.TaxRatesApi(api_client)
-    limit = 50 # int |  (optional) (default to 50)
-    cursor = 'cursor_example' # str |  (optional)
+    limit = 50 # int | How many items to return in this page. Fewer come back on the last page. (optional) (default to 50)
+    cursor = 'cursor_example' # str | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional)
 
     try:
         # List Tax Rates
@@ -305,8 +305,8 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **int**|  | [optional] [default to 50]
- **cursor** | **str**|  | [optional] 
+ **limit** | **int**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50]
+ **cursor** | **str**| Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] 
 
 ### Return type
 
@@ -368,7 +368,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.TaxRatesApi(api_client)
-    tax_rate_id = 'tax_rate_id_example' # str | 
+    tax_rate_id = 'tax_rate_id_example' # str | The tax rate's `id`, as returned when it was created or listed.
     tax_rate_patch_request = invoicepdfs.TaxRatePatchRequest() # TaxRatePatchRequest | 
 
     try:
@@ -387,7 +387,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **tax_rate_id** | **str**|  | 
+ **tax_rate_id** | **str**| The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
  **tax_rate_patch_request** | [**TaxRatePatchRequest**](TaxRatePatchRequest.md)|  | 
 
 ### Return type

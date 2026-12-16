@@ -47,7 +47,7 @@ class CustomersApi:
     def create_customer(
         self,
         customer_create: CustomerCreate,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -63,11 +63,11 @@ class CustomersApi:
     ) -> CustomerResponse:
         """Create Customer
 
-        Store a customer you can bill repeatedly.  `tax_id` and `electronic_address` are what e-invoicing needs: a buyer VAT number and the Peppol identifier a receiver is addressed by. Neither is required for a plain PDF.
+        Store a new customer you can bill repeatedly, and return it with its `id`.  Use it before creating a stored document or a recurring schedule, which take a `customer_id`. Stateless rendering does not need one — it takes the buyer inline. Every call creates a new customer; nothing is matched on name or email, so check `list_customers` first, and send an `Idempotency-Key` to make a retry safe. To change a customer use `update_customer`.  Only `name` is required. `tax_id` and `electronic_address` are what e-invoicing needs — a buyer VAT number and the Peppol identifier a receiver is addressed by — and neither is needed for a plain PDF.  Returns `data`, the stored customer, whose `id` (starts `cus_`) is the `customer_id` to pass on.
 
         :param customer_create: (required)
         :type customer_create: CustomerCreate
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -119,7 +119,7 @@ class CustomersApi:
     def create_customer_with_http_info(
         self,
         customer_create: CustomerCreate,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -135,11 +135,11 @@ class CustomersApi:
     ) -> ApiResponse[CustomerResponse]:
         """Create Customer
 
-        Store a customer you can bill repeatedly.  `tax_id` and `electronic_address` are what e-invoicing needs: a buyer VAT number and the Peppol identifier a receiver is addressed by. Neither is required for a plain PDF.
+        Store a new customer you can bill repeatedly, and return it with its `id`.  Use it before creating a stored document or a recurring schedule, which take a `customer_id`. Stateless rendering does not need one — it takes the buyer inline. Every call creates a new customer; nothing is matched on name or email, so check `list_customers` first, and send an `Idempotency-Key` to make a retry safe. To change a customer use `update_customer`.  Only `name` is required. `tax_id` and `electronic_address` are what e-invoicing needs — a buyer VAT number and the Peppol identifier a receiver is addressed by — and neither is needed for a plain PDF.  Returns `data`, the stored customer, whose `id` (starts `cus_`) is the `customer_id` to pass on.
 
         :param customer_create: (required)
         :type customer_create: CustomerCreate
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -191,7 +191,7 @@ class CustomersApi:
     def create_customer_without_preload_content(
         self,
         customer_create: CustomerCreate,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -207,11 +207,11 @@ class CustomersApi:
     ) -> RESTResponseType:
         """Create Customer
 
-        Store a customer you can bill repeatedly.  `tax_id` and `electronic_address` are what e-invoicing needs: a buyer VAT number and the Peppol identifier a receiver is addressed by. Neither is required for a plain PDF.
+        Store a new customer you can bill repeatedly, and return it with its `id`.  Use it before creating a stored document or a recurring schedule, which take a `customer_id`. Stateless rendering does not need one — it takes the buyer inline. Every call creates a new customer; nothing is matched on name or email, so check `list_customers` first, and send an `Idempotency-Key` to make a retry safe. To change a customer use `update_customer`.  Only `name` is required. `tax_id` and `electronic_address` are what e-invoicing needs — a buyer VAT number and the Peppol identifier a receiver is addressed by — and neither is needed for a plain PDF.  Returns `data`, the stored customer, whose `id` (starts `cus_`) is the `customer_id` to pass on.
 
         :param customer_create: (required)
         :type customer_create: CustomerCreate
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -336,7 +336,7 @@ class CustomersApi:
     @validate_call
     def delete_customer(
         self,
-        customer_id: StrictStr,
+        customer_id: Annotated[StrictStr, Field(description="The customer's `id` (starts `cus_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -354,7 +354,7 @@ class CustomersApi:
 
         Remove a customer.  `409` if any document still references them, naming what does. History is kept rather than rewritten.
 
-        :param customer_id: (required)
+        :param customer_id: The customer's `id` (starts `cus_`), as returned when it was created or listed. (required)
         :type customer_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -405,7 +405,7 @@ class CustomersApi:
     @validate_call
     def delete_customer_with_http_info(
         self,
-        customer_id: StrictStr,
+        customer_id: Annotated[StrictStr, Field(description="The customer's `id` (starts `cus_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -423,7 +423,7 @@ class CustomersApi:
 
         Remove a customer.  `409` if any document still references them, naming what does. History is kept rather than rewritten.
 
-        :param customer_id: (required)
+        :param customer_id: The customer's `id` (starts `cus_`), as returned when it was created or listed. (required)
         :type customer_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -474,7 +474,7 @@ class CustomersApi:
     @validate_call
     def delete_customer_without_preload_content(
         self,
-        customer_id: StrictStr,
+        customer_id: Annotated[StrictStr, Field(description="The customer's `id` (starts `cus_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -492,7 +492,7 @@ class CustomersApi:
 
         Remove a customer.  `409` if any document still references them, naming what does. History is kept rather than rewritten.
 
-        :param customer_id: (required)
+        :param customer_id: The customer's `id` (starts `cus_`), as returned when it was created or listed. (required)
         :type customer_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -601,7 +601,7 @@ class CustomersApi:
     @validate_call
     def get_customer(
         self,
-        customer_id: StrictStr,
+        customer_id: Annotated[StrictStr, Field(description="The customer's `id` (starts `cus_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -617,9 +617,9 @@ class CustomersApi:
     ) -> CustomerResponse:
         """Get Customer
 
-        One stored customer.
+        Fetch one stored customer by its id.  Use it to read a customer's current details — for example the email to send a document to. To find an id, use `list_customers`; to change a customer, use `update_customer`.  Returns `data`, the customer as stored: `name`, `contact_name`, `email`, `phone`, `tax_id`, `billing_address`, `shipping_address`, `electronic_address` and `metadata`, with its `id`, `created_at` and `updated_at`. An id that does not exist, or belongs to another account, is a 404 `not_found`.
 
-        :param customer_id: (required)
+        :param customer_id: The customer's `id` (starts `cus_`), as returned when it was created or listed. (required)
         :type customer_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -669,7 +669,7 @@ class CustomersApi:
     @validate_call
     def get_customer_with_http_info(
         self,
-        customer_id: StrictStr,
+        customer_id: Annotated[StrictStr, Field(description="The customer's `id` (starts `cus_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -685,9 +685,9 @@ class CustomersApi:
     ) -> ApiResponse[CustomerResponse]:
         """Get Customer
 
-        One stored customer.
+        Fetch one stored customer by its id.  Use it to read a customer's current details — for example the email to send a document to. To find an id, use `list_customers`; to change a customer, use `update_customer`.  Returns `data`, the customer as stored: `name`, `contact_name`, `email`, `phone`, `tax_id`, `billing_address`, `shipping_address`, `electronic_address` and `metadata`, with its `id`, `created_at` and `updated_at`. An id that does not exist, or belongs to another account, is a 404 `not_found`.
 
-        :param customer_id: (required)
+        :param customer_id: The customer's `id` (starts `cus_`), as returned when it was created or listed. (required)
         :type customer_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -737,7 +737,7 @@ class CustomersApi:
     @validate_call
     def get_customer_without_preload_content(
         self,
-        customer_id: StrictStr,
+        customer_id: Annotated[StrictStr, Field(description="The customer's `id` (starts `cus_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -753,9 +753,9 @@ class CustomersApi:
     ) -> RESTResponseType:
         """Get Customer
 
-        One stored customer.
+        Fetch one stored customer by its id.  Use it to read a customer's current details — for example the email to send a document to. To find an id, use `list_customers`; to change a customer, use `update_customer`.  Returns `data`, the customer as stored: `name`, `contact_name`, `email`, `phone`, `tax_id`, `billing_address`, `shipping_address`, `electronic_address` and `metadata`, with its `id`, `created_at` and `updated_at`. An id that does not exist, or belongs to another account, is a 404 `not_found`.
 
-        :param customer_id: (required)
+        :param customer_id: The customer's `id` (starts `cus_`), as returned when it was created or listed. (required)
         :type customer_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -863,8 +863,8 @@ class CustomersApi:
     @validate_call
     def list_customers(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -880,11 +880,11 @@ class CustomersApi:
     ) -> CustomersListResponse:
         """List Customers
 
-        The people and companies you bill, newest first.  Cursor-paginated. A customer is optional — the stateless render endpoints take a buyer inline — but storing one lets a document reference it by id.
+        List the people and companies you bill, newest first.  Use it to find a customer's `id` before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, `get_customer` is cheaper.  Returns `data`, a page of full customer records — the same shape `get_customer` returns — and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -935,8 +935,8 @@ class CustomersApi:
     @validate_call
     def list_customers_with_http_info(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -952,11 +952,11 @@ class CustomersApi:
     ) -> ApiResponse[CustomersListResponse]:
         """List Customers
 
-        The people and companies you bill, newest first.  Cursor-paginated. A customer is optional — the stateless render endpoints take a buyer inline — but storing one lets a document reference it by id.
+        List the people and companies you bill, newest first.  Use it to find a customer's `id` before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, `get_customer` is cheaper.  Returns `data`, a page of full customer records — the same shape `get_customer` returns — and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1007,8 +1007,8 @@ class CustomersApi:
     @validate_call
     def list_customers_without_preload_content(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1024,11 +1024,11 @@ class CustomersApi:
     ) -> RESTResponseType:
         """List Customers
 
-        The people and companies you bill, newest first.  Cursor-paginated. A customer is optional — the stateless render endpoints take a buyer inline — but storing one lets a document reference it by id.
+        List the people and companies you bill, newest first.  Use it to find a customer's `id` before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, `get_customer` is cheaper.  Returns `data`, a page of full customer records — the same shape `get_customer` returns — and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1144,9 +1144,9 @@ class CustomersApi:
     @validate_call
     def update_customer(
         self,
-        customer_id: StrictStr,
+        customer_id: Annotated[StrictStr, Field(description="The customer's `id` (starts `cus_`), as returned when it was created or listed.")],
         customer_patch: CustomerPatch,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1162,13 +1162,13 @@ class CustomersApi:
     ) -> CustomerResponse:
         """Update Customer
 
-        Change a stored customer.  Only the fields you send are changed — omit one to leave it alone, send `null` to clear it. Documents already issued keep the details they were issued with; this does not rewrite them.
+        Change the details of a stored customer.  Use it to correct or complete a customer — an address, a VAT number, a Peppol address — rather than creating a second one. Only the fields you send change: omit one to leave it alone, send `null` to clear it. An address or other object you send replaces the stored one whole. Documents already created keep the details they were issued with; this does not rewrite them.  Returns `data`, the customer as it now stands. An unknown id is a 404 `not_found`. Send an `Idempotency-Key` to make a retry safe.
 
-        :param customer_id: (required)
+        :param customer_id: The customer's `id` (starts `cus_`), as returned when it was created or listed. (required)
         :type customer_id: str
         :param customer_patch: (required)
         :type customer_patch: CustomerPatch
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1220,9 +1220,9 @@ class CustomersApi:
     @validate_call
     def update_customer_with_http_info(
         self,
-        customer_id: StrictStr,
+        customer_id: Annotated[StrictStr, Field(description="The customer's `id` (starts `cus_`), as returned when it was created or listed.")],
         customer_patch: CustomerPatch,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1238,13 +1238,13 @@ class CustomersApi:
     ) -> ApiResponse[CustomerResponse]:
         """Update Customer
 
-        Change a stored customer.  Only the fields you send are changed — omit one to leave it alone, send `null` to clear it. Documents already issued keep the details they were issued with; this does not rewrite them.
+        Change the details of a stored customer.  Use it to correct or complete a customer — an address, a VAT number, a Peppol address — rather than creating a second one. Only the fields you send change: omit one to leave it alone, send `null` to clear it. An address or other object you send replaces the stored one whole. Documents already created keep the details they were issued with; this does not rewrite them.  Returns `data`, the customer as it now stands. An unknown id is a 404 `not_found`. Send an `Idempotency-Key` to make a retry safe.
 
-        :param customer_id: (required)
+        :param customer_id: The customer's `id` (starts `cus_`), as returned when it was created or listed. (required)
         :type customer_id: str
         :param customer_patch: (required)
         :type customer_patch: CustomerPatch
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1296,9 +1296,9 @@ class CustomersApi:
     @validate_call
     def update_customer_without_preload_content(
         self,
-        customer_id: StrictStr,
+        customer_id: Annotated[StrictStr, Field(description="The customer's `id` (starts `cus_`), as returned when it was created or listed.")],
         customer_patch: CustomerPatch,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1314,13 +1314,13 @@ class CustomersApi:
     ) -> RESTResponseType:
         """Update Customer
 
-        Change a stored customer.  Only the fields you send are changed — omit one to leave it alone, send `null` to clear it. Documents already issued keep the details they were issued with; this does not rewrite them.
+        Change the details of a stored customer.  Use it to correct or complete a customer — an address, a VAT number, a Peppol address — rather than creating a second one. Only the fields you send change: omit one to leave it alone, send `null` to clear it. An address or other object you send replaces the stored one whole. Documents already created keep the details they were issued with; this does not rewrite them.  Returns `data`, the customer as it now stands. An unknown id is a 404 `not_found`. Send an `Idempotency-Key` to make a retry safe.
 
-        :param customer_id: (required)
+        :param customer_id: The customer's `id` (starts `cus_`), as returned when it was created or listed. (required)
         :type customer_id: str
         :param customer_patch: (required)
         :type customer_patch: CustomerPatch
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

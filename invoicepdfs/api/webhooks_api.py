@@ -325,7 +325,7 @@ class WebhooksApi:
     @validate_call
     def delete_webhook_endpoint(
         self,
-        endpoint_id: StrictStr,
+        endpoint_id: Annotated[StrictStr, Field(description="The webhook endpoint's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -343,7 +343,7 @@ class WebhooksApi:
 
         Remove an endpoint and its delivery history.  The endpoint's delivery records are deleted with it, including any still waiting to be retried. To stop deliveries without losing the history, set `is_active` to false instead.
 
-        :param endpoint_id: (required)
+        :param endpoint_id: The webhook endpoint's `id`, as returned when it was created or listed. (required)
         :type endpoint_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -393,7 +393,7 @@ class WebhooksApi:
     @validate_call
     def delete_webhook_endpoint_with_http_info(
         self,
-        endpoint_id: StrictStr,
+        endpoint_id: Annotated[StrictStr, Field(description="The webhook endpoint's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -411,7 +411,7 @@ class WebhooksApi:
 
         Remove an endpoint and its delivery history.  The endpoint's delivery records are deleted with it, including any still waiting to be retried. To stop deliveries without losing the history, set `is_active` to false instead.
 
-        :param endpoint_id: (required)
+        :param endpoint_id: The webhook endpoint's `id`, as returned when it was created or listed. (required)
         :type endpoint_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -461,7 +461,7 @@ class WebhooksApi:
     @validate_call
     def delete_webhook_endpoint_without_preload_content(
         self,
-        endpoint_id: StrictStr,
+        endpoint_id: Annotated[StrictStr, Field(description="The webhook endpoint's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -479,7 +479,7 @@ class WebhooksApi:
 
         Remove an endpoint and its delivery history.  The endpoint's delivery records are deleted with it, including any still waiting to be retried. To stop deliveries without losing the history, set `is_active` to false instead.
 
-        :param endpoint_id: (required)
+        :param endpoint_id: The webhook endpoint's `id`, as returned when it was created or listed. (required)
         :type endpoint_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -587,7 +587,7 @@ class WebhooksApi:
     @validate_call
     def get_webhook_delivery(
         self,
-        delivery_id: StrictStr,
+        delivery_id: Annotated[StrictStr, Field(description="The delivery's `id`, from the list of deliveries.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -605,7 +605,7 @@ class WebhooksApi:
 
         One webhook delivery by id — an HTTP POST to one of your endpoints.  Not to be confused with `get_delivery`, which is an email sent to a customer.
 
-        :param delivery_id: (required)
+        :param delivery_id: The delivery's `id`, from the list of deliveries. (required)
         :type delivery_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -655,7 +655,7 @@ class WebhooksApi:
     @validate_call
     def get_webhook_delivery_with_http_info(
         self,
-        delivery_id: StrictStr,
+        delivery_id: Annotated[StrictStr, Field(description="The delivery's `id`, from the list of deliveries.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -673,7 +673,7 @@ class WebhooksApi:
 
         One webhook delivery by id — an HTTP POST to one of your endpoints.  Not to be confused with `get_delivery`, which is an email sent to a customer.
 
-        :param delivery_id: (required)
+        :param delivery_id: The delivery's `id`, from the list of deliveries. (required)
         :type delivery_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -723,7 +723,7 @@ class WebhooksApi:
     @validate_call
     def get_webhook_delivery_without_preload_content(
         self,
-        delivery_id: StrictStr,
+        delivery_id: Annotated[StrictStr, Field(description="The delivery's `id`, from the list of deliveries.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -741,7 +741,7 @@ class WebhooksApi:
 
         One webhook delivery by id — an HTTP POST to one of your endpoints.  Not to be confused with `get_delivery`, which is an email sent to a customer.
 
-        :param delivery_id: (required)
+        :param delivery_id: The delivery's `id`, from the list of deliveries. (required)
         :type delivery_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -849,7 +849,7 @@ class WebhooksApi:
     @validate_call
     def get_webhook_endpoint(
         self,
-        endpoint_id: StrictStr,
+        endpoint_id: Annotated[StrictStr, Field(description="The webhook endpoint's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -867,7 +867,7 @@ class WebhooksApi:
 
         One webhook endpoint by id.
 
-        :param endpoint_id: (required)
+        :param endpoint_id: The webhook endpoint's `id`, as returned when it was created or listed. (required)
         :type endpoint_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -917,7 +917,7 @@ class WebhooksApi:
     @validate_call
     def get_webhook_endpoint_with_http_info(
         self,
-        endpoint_id: StrictStr,
+        endpoint_id: Annotated[StrictStr, Field(description="The webhook endpoint's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -935,7 +935,7 @@ class WebhooksApi:
 
         One webhook endpoint by id.
 
-        :param endpoint_id: (required)
+        :param endpoint_id: The webhook endpoint's `id`, as returned when it was created or listed. (required)
         :type endpoint_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -985,7 +985,7 @@ class WebhooksApi:
     @validate_call
     def get_webhook_endpoint_without_preload_content(
         self,
-        endpoint_id: StrictStr,
+        endpoint_id: Annotated[StrictStr, Field(description="The webhook endpoint's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1003,7 +1003,7 @@ class WebhooksApi:
 
         One webhook endpoint by id.
 
-        :param endpoint_id: (required)
+        :param endpoint_id: The webhook endpoint's `id`, as returned when it was created or listed. (required)
         :type endpoint_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1111,8 +1111,8 @@ class WebhooksApi:
     @validate_call
     def list_webhook_deliveries(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1130,9 +1130,9 @@ class WebhooksApi:
 
         Every webhook delivery attempt on the account, newest first.  One row per attempt to POST an event to one of your endpoints, with the HTTP status and attempt count. For emails sent to your customers, see `get_delivery`.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1183,8 +1183,8 @@ class WebhooksApi:
     @validate_call
     def list_webhook_deliveries_with_http_info(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1202,9 +1202,9 @@ class WebhooksApi:
 
         Every webhook delivery attempt on the account, newest first.  One row per attempt to POST an event to one of your endpoints, with the HTTP status and attempt count. For emails sent to your customers, see `get_delivery`.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1255,8 +1255,8 @@ class WebhooksApi:
     @validate_call
     def list_webhook_deliveries_without_preload_content(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1274,9 +1274,9 @@ class WebhooksApi:
 
         Every webhook delivery attempt on the account, newest first.  One row per attempt to POST an event to one of your endpoints, with the HTTP status and attempt count. For emails sent to your customers, see `get_delivery`.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1392,8 +1392,8 @@ class WebhooksApi:
     @validate_call
     def list_webhook_endpoints(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1411,9 +1411,9 @@ class WebhooksApi:
 
         Every webhook endpoint registered on the account, newest first.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1464,8 +1464,8 @@ class WebhooksApi:
     @validate_call
     def list_webhook_endpoints_with_http_info(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1483,9 +1483,9 @@ class WebhooksApi:
 
         Every webhook endpoint registered on the account, newest first.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1536,8 +1536,8 @@ class WebhooksApi:
     @validate_call
     def list_webhook_endpoints_without_preload_content(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1555,9 +1555,9 @@ class WebhooksApi:
 
         Every webhook endpoint registered on the account, newest first.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1673,7 +1673,7 @@ class WebhooksApi:
     @validate_call
     def retry_webhook_delivery(
         self,
-        delivery_id: StrictStr,
+        delivery_id: Annotated[StrictStr, Field(description="The delivery's `id`, from the list of deliveries.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1691,7 +1691,7 @@ class WebhooksApi:
 
         Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by `test_webhook_endpoint`.  Refused with 409 in any other status. To re-send an email, use `retry_delivery`.
 
-        :param delivery_id: (required)
+        :param delivery_id: The delivery's `id`, from the list of deliveries. (required)
         :type delivery_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1741,7 +1741,7 @@ class WebhooksApi:
     @validate_call
     def retry_webhook_delivery_with_http_info(
         self,
-        delivery_id: StrictStr,
+        delivery_id: Annotated[StrictStr, Field(description="The delivery's `id`, from the list of deliveries.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1759,7 +1759,7 @@ class WebhooksApi:
 
         Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by `test_webhook_endpoint`.  Refused with 409 in any other status. To re-send an email, use `retry_delivery`.
 
-        :param delivery_id: (required)
+        :param delivery_id: The delivery's `id`, from the list of deliveries. (required)
         :type delivery_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1809,7 +1809,7 @@ class WebhooksApi:
     @validate_call
     def retry_webhook_delivery_without_preload_content(
         self,
-        delivery_id: StrictStr,
+        delivery_id: Annotated[StrictStr, Field(description="The delivery's `id`, from the list of deliveries.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1827,7 +1827,7 @@ class WebhooksApi:
 
         Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by `test_webhook_endpoint`.  Refused with 409 in any other status. To re-send an email, use `retry_delivery`.
 
-        :param delivery_id: (required)
+        :param delivery_id: The delivery's `id`, from the list of deliveries. (required)
         :type delivery_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1935,7 +1935,7 @@ class WebhooksApi:
     @validate_call
     def rotate_webhook_secret(
         self,
-        endpoint_id: StrictStr,
+        endpoint_id: Annotated[StrictStr, Field(description="The webhook endpoint's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1953,7 +1953,7 @@ class WebhooksApi:
 
         Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
 
-        :param endpoint_id: (required)
+        :param endpoint_id: The webhook endpoint's `id`, as returned when it was created or listed. (required)
         :type endpoint_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2003,7 +2003,7 @@ class WebhooksApi:
     @validate_call
     def rotate_webhook_secret_with_http_info(
         self,
-        endpoint_id: StrictStr,
+        endpoint_id: Annotated[StrictStr, Field(description="The webhook endpoint's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2021,7 +2021,7 @@ class WebhooksApi:
 
         Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
 
-        :param endpoint_id: (required)
+        :param endpoint_id: The webhook endpoint's `id`, as returned when it was created or listed. (required)
         :type endpoint_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2071,7 +2071,7 @@ class WebhooksApi:
     @validate_call
     def rotate_webhook_secret_without_preload_content(
         self,
-        endpoint_id: StrictStr,
+        endpoint_id: Annotated[StrictStr, Field(description="The webhook endpoint's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2089,7 +2089,7 @@ class WebhooksApi:
 
         Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
 
-        :param endpoint_id: (required)
+        :param endpoint_id: The webhook endpoint's `id`, as returned when it was created or listed. (required)
         :type endpoint_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2197,7 +2197,7 @@ class WebhooksApi:
     @validate_call
     def test_webhook_endpoint(
         self,
-        endpoint_id: StrictStr,
+        endpoint_id: Annotated[StrictStr, Field(description="The webhook endpoint's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2215,7 +2215,7 @@ class WebhooksApi:
 
         Send a test event to this endpoint.  Delivers a `test` event immediately, so you can confirm the URL is reachable and your signature check works before real events depend on it.  Returns straight away with the delivery in `pending`; follow it with `get_webhook_delivery` to see whether it arrived.
 
-        :param endpoint_id: (required)
+        :param endpoint_id: The webhook endpoint's `id`, as returned when it was created or listed. (required)
         :type endpoint_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2265,7 +2265,7 @@ class WebhooksApi:
     @validate_call
     def test_webhook_endpoint_with_http_info(
         self,
-        endpoint_id: StrictStr,
+        endpoint_id: Annotated[StrictStr, Field(description="The webhook endpoint's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2283,7 +2283,7 @@ class WebhooksApi:
 
         Send a test event to this endpoint.  Delivers a `test` event immediately, so you can confirm the URL is reachable and your signature check works before real events depend on it.  Returns straight away with the delivery in `pending`; follow it with `get_webhook_delivery` to see whether it arrived.
 
-        :param endpoint_id: (required)
+        :param endpoint_id: The webhook endpoint's `id`, as returned when it was created or listed. (required)
         :type endpoint_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2333,7 +2333,7 @@ class WebhooksApi:
     @validate_call
     def test_webhook_endpoint_without_preload_content(
         self,
-        endpoint_id: StrictStr,
+        endpoint_id: Annotated[StrictStr, Field(description="The webhook endpoint's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2351,7 +2351,7 @@ class WebhooksApi:
 
         Send a test event to this endpoint.  Delivers a `test` event immediately, so you can confirm the URL is reachable and your signature check works before real events depend on it.  Returns straight away with the delivery in `pending`; follow it with `get_webhook_delivery` to see whether it arrived.
 
-        :param endpoint_id: (required)
+        :param endpoint_id: The webhook endpoint's `id`, as returned when it was created or listed. (required)
         :type endpoint_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2459,7 +2459,7 @@ class WebhooksApi:
     @validate_call
     def update_webhook_endpoint(
         self,
-        endpoint_id: StrictStr,
+        endpoint_id: Annotated[StrictStr, Field(description="The webhook endpoint's `id`, as returned when it was created or listed.")],
         webhook_endpoint_patch_request: WebhookEndpointPatchRequest,
         _request_timeout: Union[
             None,
@@ -2478,7 +2478,7 @@ class WebhooksApi:
 
         Change an endpoint's URL, description, event list or active flag.  Only the fields you send are changed. Setting `is_active` to false stops new deliveries while keeping the endpoint and its history, which is the reversible alternative to deleting it.
 
-        :param endpoint_id: (required)
+        :param endpoint_id: The webhook endpoint's `id`, as returned when it was created or listed. (required)
         :type endpoint_id: str
         :param webhook_endpoint_patch_request: (required)
         :type webhook_endpoint_patch_request: WebhookEndpointPatchRequest
@@ -2531,7 +2531,7 @@ class WebhooksApi:
     @validate_call
     def update_webhook_endpoint_with_http_info(
         self,
-        endpoint_id: StrictStr,
+        endpoint_id: Annotated[StrictStr, Field(description="The webhook endpoint's `id`, as returned when it was created or listed.")],
         webhook_endpoint_patch_request: WebhookEndpointPatchRequest,
         _request_timeout: Union[
             None,
@@ -2550,7 +2550,7 @@ class WebhooksApi:
 
         Change an endpoint's URL, description, event list or active flag.  Only the fields you send are changed. Setting `is_active` to false stops new deliveries while keeping the endpoint and its history, which is the reversible alternative to deleting it.
 
-        :param endpoint_id: (required)
+        :param endpoint_id: The webhook endpoint's `id`, as returned when it was created or listed. (required)
         :type endpoint_id: str
         :param webhook_endpoint_patch_request: (required)
         :type webhook_endpoint_patch_request: WebhookEndpointPatchRequest
@@ -2603,7 +2603,7 @@ class WebhooksApi:
     @validate_call
     def update_webhook_endpoint_without_preload_content(
         self,
-        endpoint_id: StrictStr,
+        endpoint_id: Annotated[StrictStr, Field(description="The webhook endpoint's `id`, as returned when it was created or listed.")],
         webhook_endpoint_patch_request: WebhookEndpointPatchRequest,
         _request_timeout: Union[
             None,
@@ -2622,7 +2622,7 @@ class WebhooksApi:
 
         Change an endpoint's URL, description, event list or active flag.  Only the fields you send are changed. Setting `is_active` to false stops new deliveries while keeping the endpoint and its history, which is the reversible alternative to deleting it.
 
-        :param endpoint_id: (required)
+        :param endpoint_id: The webhook endpoint's `id`, as returned when it was created or listed. (required)
         :type endpoint_id: str
         :param webhook_endpoint_patch_request: (required)
         :type webhook_endpoint_patch_request: WebhookEndpointPatchRequest

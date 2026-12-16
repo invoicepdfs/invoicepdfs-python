@@ -43,7 +43,7 @@ class AuditLogApi:
     @validate_call
     def get_audit_event(
         self,
-        audit_event_id: StrictStr,
+        audit_event_id: Annotated[StrictStr, Field(description="The audit event's `id`, from the audit event list.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -61,7 +61,7 @@ class AuditLogApi:
 
         One audit event by id.
 
-        :param audit_event_id: (required)
+        :param audit_event_id: The audit event's `id`, from the audit event list. (required)
         :type audit_event_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -111,7 +111,7 @@ class AuditLogApi:
     @validate_call
     def get_audit_event_with_http_info(
         self,
-        audit_event_id: StrictStr,
+        audit_event_id: Annotated[StrictStr, Field(description="The audit event's `id`, from the audit event list.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -129,7 +129,7 @@ class AuditLogApi:
 
         One audit event by id.
 
-        :param audit_event_id: (required)
+        :param audit_event_id: The audit event's `id`, from the audit event list. (required)
         :type audit_event_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -179,7 +179,7 @@ class AuditLogApi:
     @validate_call
     def get_audit_event_without_preload_content(
         self,
-        audit_event_id: StrictStr,
+        audit_event_id: Annotated[StrictStr, Field(description="The audit event's `id`, from the audit event list.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -197,7 +197,7 @@ class AuditLogApi:
 
         One audit event by id.
 
-        :param audit_event_id: (required)
+        :param audit_event_id: The audit event's `id`, from the audit event list. (required)
         :type audit_event_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -305,11 +305,11 @@ class AuditLogApi:
     @validate_call
     def list_audit_events(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
-        action: Optional[StrictStr] = None,
-        resource_type: Optional[StrictStr] = None,
-        resource_id: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
+        action: Annotated[Optional[StrictStr], Field(description="Only events with this action, such as `customer.created` or `api_key.revoked`.")] = None,
+        resource_type: Annotated[Optional[StrictStr], Field(description="Only events about this kind of object, such as `customer`.")] = None,
+        resource_id: Annotated[Optional[StrictStr], Field(description="Only events about the object with this `id`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -327,15 +327,15 @@ class AuditLogApi:
 
         Who changed what on this account, newest first.  Filter by `action`, `resource_type` and `resource_id` to follow a single object's history.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
-        :param action:
+        :param action: Only events with this action, such as `customer.created` or `api_key.revoked`.
         :type action: str
-        :param resource_type:
+        :param resource_type: Only events about this kind of object, such as `customer`.
         :type resource_type: str
-        :param resource_id:
+        :param resource_id: Only events about the object with this `id`.
         :type resource_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -389,11 +389,11 @@ class AuditLogApi:
     @validate_call
     def list_audit_events_with_http_info(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
-        action: Optional[StrictStr] = None,
-        resource_type: Optional[StrictStr] = None,
-        resource_id: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
+        action: Annotated[Optional[StrictStr], Field(description="Only events with this action, such as `customer.created` or `api_key.revoked`.")] = None,
+        resource_type: Annotated[Optional[StrictStr], Field(description="Only events about this kind of object, such as `customer`.")] = None,
+        resource_id: Annotated[Optional[StrictStr], Field(description="Only events about the object with this `id`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -411,15 +411,15 @@ class AuditLogApi:
 
         Who changed what on this account, newest first.  Filter by `action`, `resource_type` and `resource_id` to follow a single object's history.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
-        :param action:
+        :param action: Only events with this action, such as `customer.created` or `api_key.revoked`.
         :type action: str
-        :param resource_type:
+        :param resource_type: Only events about this kind of object, such as `customer`.
         :type resource_type: str
-        :param resource_id:
+        :param resource_id: Only events about the object with this `id`.
         :type resource_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -473,11 +473,11 @@ class AuditLogApi:
     @validate_call
     def list_audit_events_without_preload_content(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
-        action: Optional[StrictStr] = None,
-        resource_type: Optional[StrictStr] = None,
-        resource_id: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
+        action: Annotated[Optional[StrictStr], Field(description="Only events with this action, such as `customer.created` or `api_key.revoked`.")] = None,
+        resource_type: Annotated[Optional[StrictStr], Field(description="Only events about this kind of object, such as `customer`.")] = None,
+        resource_id: Annotated[Optional[StrictStr], Field(description="Only events about the object with this `id`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -495,15 +495,15 @@ class AuditLogApi:
 
         Who changed what on this account, newest first.  Filter by `action`, `resource_type` and `resource_id` to follow a single object's history.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
-        :param action:
+        :param action: Only events with this action, such as `customer.created` or `api_key.revoked`.
         :type action: str
-        :param resource_type:
+        :param resource_type: Only events about this kind of object, such as `customer`.
         :type resource_type: str
-        :param resource_id:
+        :param resource_id: Only events about the object with this `id`.
         :type resource_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

@@ -47,7 +47,7 @@ class BusinessProfilesApi:
     def create_business_profile(
         self,
         business_profile_create: BusinessProfileCreate,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -63,11 +63,11 @@ class BusinessProfilesApi:
     ) -> BusinessProfileResponse:
         """Create Business Profile
 
-        Create an identity to issue documents as: the seller side.  `legal_name`, `tax_id`, address and bank details are what appears as the issuer, and what an e-invoicing ruleset checks. Distinct from a branding profile, which sets colours and a logo and says nothing about who you are.
+        Create an identity to issue documents as — the seller — and return it with its `id`.  Do this once, before the first stored document: creating a document or a recurring schedule needs a `business_profile_id`. Check `list_business_profiles` first; every call creates a new profile. Stateless rendering does not need one — it takes the seller inline.  Only `legal_name` is required. `legal_name`, `tax_id`, address and bank details are what prints as the issuer and what an e-invoicing ruleset checks. Every field can be changed later with `update_business_profile`. Send an `Idempotency-Key` to make a retry safe.  Returns `data`, the stored profile, whose `id` (starts `biz_`) is the `business_profile_id` to pass on.
 
         :param business_profile_create: (required)
         :type business_profile_create: BusinessProfileCreate
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -119,7 +119,7 @@ class BusinessProfilesApi:
     def create_business_profile_with_http_info(
         self,
         business_profile_create: BusinessProfileCreate,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -135,11 +135,11 @@ class BusinessProfilesApi:
     ) -> ApiResponse[BusinessProfileResponse]:
         """Create Business Profile
 
-        Create an identity to issue documents as: the seller side.  `legal_name`, `tax_id`, address and bank details are what appears as the issuer, and what an e-invoicing ruleset checks. Distinct from a branding profile, which sets colours and a logo and says nothing about who you are.
+        Create an identity to issue documents as — the seller — and return it with its `id`.  Do this once, before the first stored document: creating a document or a recurring schedule needs a `business_profile_id`. Check `list_business_profiles` first; every call creates a new profile. Stateless rendering does not need one — it takes the seller inline.  Only `legal_name` is required. `legal_name`, `tax_id`, address and bank details are what prints as the issuer and what an e-invoicing ruleset checks. Every field can be changed later with `update_business_profile`. Send an `Idempotency-Key` to make a retry safe.  Returns `data`, the stored profile, whose `id` (starts `biz_`) is the `business_profile_id` to pass on.
 
         :param business_profile_create: (required)
         :type business_profile_create: BusinessProfileCreate
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -191,7 +191,7 @@ class BusinessProfilesApi:
     def create_business_profile_without_preload_content(
         self,
         business_profile_create: BusinessProfileCreate,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -207,11 +207,11 @@ class BusinessProfilesApi:
     ) -> RESTResponseType:
         """Create Business Profile
 
-        Create an identity to issue documents as: the seller side.  `legal_name`, `tax_id`, address and bank details are what appears as the issuer, and what an e-invoicing ruleset checks. Distinct from a branding profile, which sets colours and a logo and says nothing about who you are.
+        Create an identity to issue documents as — the seller — and return it with its `id`.  Do this once, before the first stored document: creating a document or a recurring schedule needs a `business_profile_id`. Check `list_business_profiles` first; every call creates a new profile. Stateless rendering does not need one — it takes the seller inline.  Only `legal_name` is required. `legal_name`, `tax_id`, address and bank details are what prints as the issuer and what an e-invoicing ruleset checks. Every field can be changed later with `update_business_profile`. Send an `Idempotency-Key` to make a retry safe.  Returns `data`, the stored profile, whose `id` (starts `biz_`) is the `business_profile_id` to pass on.
 
         :param business_profile_create: (required)
         :type business_profile_create: BusinessProfileCreate
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -336,7 +336,7 @@ class BusinessProfilesApi:
     @validate_call
     def delete_business_profile(
         self,
-        business_profile_id: StrictStr,
+        business_profile_id: Annotated[StrictStr, Field(description="The business profile's `id` (starts `biz_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -354,7 +354,7 @@ class BusinessProfilesApi:
 
         Remove a business profile.  `409` if any document was issued under it, naming what still points at it.
 
-        :param business_profile_id: (required)
+        :param business_profile_id: The business profile's `id` (starts `biz_`), as returned when it was created or listed. (required)
         :type business_profile_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -405,7 +405,7 @@ class BusinessProfilesApi:
     @validate_call
     def delete_business_profile_with_http_info(
         self,
-        business_profile_id: StrictStr,
+        business_profile_id: Annotated[StrictStr, Field(description="The business profile's `id` (starts `biz_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -423,7 +423,7 @@ class BusinessProfilesApi:
 
         Remove a business profile.  `409` if any document was issued under it, naming what still points at it.
 
-        :param business_profile_id: (required)
+        :param business_profile_id: The business profile's `id` (starts `biz_`), as returned when it was created or listed. (required)
         :type business_profile_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -474,7 +474,7 @@ class BusinessProfilesApi:
     @validate_call
     def delete_business_profile_without_preload_content(
         self,
-        business_profile_id: StrictStr,
+        business_profile_id: Annotated[StrictStr, Field(description="The business profile's `id` (starts `biz_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -492,7 +492,7 @@ class BusinessProfilesApi:
 
         Remove a business profile.  `409` if any document was issued under it, naming what still points at it.
 
-        :param business_profile_id: (required)
+        :param business_profile_id: The business profile's `id` (starts `biz_`), as returned when it was created or listed. (required)
         :type business_profile_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -601,7 +601,7 @@ class BusinessProfilesApi:
     @validate_call
     def get_business_profile(
         self,
-        business_profile_id: StrictStr,
+        business_profile_id: Annotated[StrictStr, Field(description="The business profile's `id` (starts `biz_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -619,7 +619,7 @@ class BusinessProfilesApi:
 
         One business profile.
 
-        :param business_profile_id: (required)
+        :param business_profile_id: The business profile's `id` (starts `biz_`), as returned when it was created or listed. (required)
         :type business_profile_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -669,7 +669,7 @@ class BusinessProfilesApi:
     @validate_call
     def get_business_profile_with_http_info(
         self,
-        business_profile_id: StrictStr,
+        business_profile_id: Annotated[StrictStr, Field(description="The business profile's `id` (starts `biz_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -687,7 +687,7 @@ class BusinessProfilesApi:
 
         One business profile.
 
-        :param business_profile_id: (required)
+        :param business_profile_id: The business profile's `id` (starts `biz_`), as returned when it was created or listed. (required)
         :type business_profile_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -737,7 +737,7 @@ class BusinessProfilesApi:
     @validate_call
     def get_business_profile_without_preload_content(
         self,
-        business_profile_id: StrictStr,
+        business_profile_id: Annotated[StrictStr, Field(description="The business profile's `id` (starts `biz_`), as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -755,7 +755,7 @@ class BusinessProfilesApi:
 
         One business profile.
 
-        :param business_profile_id: (required)
+        :param business_profile_id: The business profile's `id` (starts `biz_`), as returned when it was created or listed. (required)
         :type business_profile_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -863,8 +863,8 @@ class BusinessProfilesApi:
     @validate_call
     def list_business_profiles(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -880,11 +880,11 @@ class BusinessProfilesApi:
     ) -> BusinessProfilesListResponse:
         """List Business Profiles
 
-        The identities you issue documents *as*, newest first.  One per entity you bill from — a business with two trading names or two tax registrations needs two. For how documents *look* rather than who issues them, see the branding profiles.
+        List the identities you issue documents as — the seller side — newest first.  Use it to find the `business_profile_id` that creating a document or a recurring schedule needs; create one with `create_business_profile` if the list is empty. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns `data`, a page of full profiles (legal name, tax id, address, bank account, electronic address), and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -935,8 +935,8 @@ class BusinessProfilesApi:
     @validate_call
     def list_business_profiles_with_http_info(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -952,11 +952,11 @@ class BusinessProfilesApi:
     ) -> ApiResponse[BusinessProfilesListResponse]:
         """List Business Profiles
 
-        The identities you issue documents *as*, newest first.  One per entity you bill from — a business with two trading names or two tax registrations needs two. For how documents *look* rather than who issues them, see the branding profiles.
+        List the identities you issue documents as — the seller side — newest first.  Use it to find the `business_profile_id` that creating a document or a recurring schedule needs; create one with `create_business_profile` if the list is empty. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns `data`, a page of full profiles (legal name, tax id, address, bank account, electronic address), and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1007,8 +1007,8 @@ class BusinessProfilesApi:
     @validate_call
     def list_business_profiles_without_preload_content(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1024,11 +1024,11 @@ class BusinessProfilesApi:
     ) -> RESTResponseType:
         """List Business Profiles
 
-        The identities you issue documents *as*, newest first.  One per entity you bill from — a business with two trading names or two tax registrations needs two. For how documents *look* rather than who issues them, see the branding profiles.
+        List the identities you issue documents as — the seller side — newest first.  Use it to find the `business_profile_id` that creating a document or a recurring schedule needs; create one with `create_business_profile` if the list is empty. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns `data`, a page of full profiles (legal name, tax id, address, bank account, electronic address), and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1144,9 +1144,9 @@ class BusinessProfilesApi:
     @validate_call
     def update_business_profile(
         self,
-        business_profile_id: StrictStr,
+        business_profile_id: Annotated[StrictStr, Field(description="The business profile's `id` (starts `biz_`), as returned when it was created or listed.")],
         business_profile_patch: BusinessProfilePatch,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1164,11 +1164,11 @@ class BusinessProfilesApi:
 
         Change a business profile.  Only the fields you send are changed. Documents already issued keep the issuer details they carried at the time.
 
-        :param business_profile_id: (required)
+        :param business_profile_id: The business profile's `id` (starts `biz_`), as returned when it was created or listed. (required)
         :type business_profile_id: str
         :param business_profile_patch: (required)
         :type business_profile_patch: BusinessProfilePatch
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1220,9 +1220,9 @@ class BusinessProfilesApi:
     @validate_call
     def update_business_profile_with_http_info(
         self,
-        business_profile_id: StrictStr,
+        business_profile_id: Annotated[StrictStr, Field(description="The business profile's `id` (starts `biz_`), as returned when it was created or listed.")],
         business_profile_patch: BusinessProfilePatch,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1240,11 +1240,11 @@ class BusinessProfilesApi:
 
         Change a business profile.  Only the fields you send are changed. Documents already issued keep the issuer details they carried at the time.
 
-        :param business_profile_id: (required)
+        :param business_profile_id: The business profile's `id` (starts `biz_`), as returned when it was created or listed. (required)
         :type business_profile_id: str
         :param business_profile_patch: (required)
         :type business_profile_patch: BusinessProfilePatch
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1296,9 +1296,9 @@ class BusinessProfilesApi:
     @validate_call
     def update_business_profile_without_preload_content(
         self,
-        business_profile_id: StrictStr,
+        business_profile_id: Annotated[StrictStr, Field(description="The business profile's `id` (starts `biz_`), as returned when it was created or listed.")],
         business_profile_patch: BusinessProfilePatch,
-        idempotency_key: Optional[StrictStr] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1316,11 +1316,11 @@ class BusinessProfilesApi:
 
         Change a business profile.  Only the fields you send are changed. Documents already issued keep the issuer details they carried at the time.
 
-        :param business_profile_id: (required)
+        :param business_profile_id: The business profile's `id` (starts `biz_`), as returned when it was created or listed. (required)
         :type business_profile_id: str
         :param business_profile_patch: (required)
         :type business_profile_patch: BusinessProfilePatch
-        :param idempotency_key:
+        :param idempotency_key: Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

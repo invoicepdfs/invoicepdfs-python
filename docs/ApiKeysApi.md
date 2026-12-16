@@ -129,7 +129,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.ApiKeysApi(api_client)
-    api_key_id = 'api_key_id_example' # str | 
+    api_key_id = 'api_key_id_example' # str | The API key's `id` — not the secret key itself — as returned when it was created or listed.
 
     try:
         # Get Api Key
@@ -147,7 +147,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **api_key_id** | **str**|  | 
+ **api_key_id** | **str**| The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. | 
 
 ### Return type
 
@@ -282,7 +282,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.ApiKeysApi(api_client)
-    api_key_id = 'api_key_id_example' # str | 
+    api_key_id = 'api_key_id_example' # str | The API key's `id` — not the secret key itself — as returned when it was created or listed.
 
     try:
         # Revoke Api Key
@@ -300,7 +300,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **api_key_id** | **str**|  | 
+ **api_key_id** | **str**| The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. | 
 
 ### Return type
 
@@ -361,7 +361,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.ApiKeysApi(api_client)
-    api_key_id = 'api_key_id_example' # str | 
+    api_key_id = 'api_key_id_example' # str | The API key's `id` — not the secret key itself — as returned when it was created or listed.
 
     try:
         # Rotate Api Key
@@ -379,7 +379,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **api_key_id** | **str**|  | 
+ **api_key_id** | **str**| The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. | 
 
 ### Return type
 
@@ -441,7 +441,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.ApiKeysApi(api_client)
-    api_key_id = 'api_key_id_example' # str | 
+    api_key_id = 'api_key_id_example' # str | The API key's `id` — not the secret key itself — as returned when it was created or listed.
     api_key_patch_request = invoicepdfs.ApiKeyPatchRequest() # ApiKeyPatchRequest | 
 
     try:
@@ -460,7 +460,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **api_key_id** | **str**|  | 
+ **api_key_id** | **str**| The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. | 
  **api_key_patch_request** | [**ApiKeyPatchRequest**](ApiKeyPatchRequest.md)|  | 
 
 ### Return type

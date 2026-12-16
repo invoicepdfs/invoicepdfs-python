@@ -53,9 +53,9 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.WorkspacesApi(api_client)
-    workspace_id = 'workspace_id_example' # str | 
+    workspace_id = 'workspace_id_example' # str | The workspace's `id`, as returned when it was created or listed.
     workspace_member_create_request = invoicepdfs.WorkspaceMemberCreateRequest() # WorkspaceMemberCreateRequest | 
-    idempotency_key = 'idempotency_key_example' # str |  (optional)
+    idempotency_key = 'idempotency_key_example' # str | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
 
     try:
         # Add Workspace Member
@@ -73,9 +73,9 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **workspace_id** | **str**|  | 
+ **workspace_id** | **str**| The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
  **workspace_member_create_request** | [**WorkspaceMemberCreateRequest**](WorkspaceMemberCreateRequest.md)|  | 
- **idempotency_key** | **str**|  | [optional] 
+ **idempotency_key** | **str**| Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | [optional] 
 
 ### Return type
 
@@ -138,7 +138,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.WorkspacesApi(api_client)
     workspace_create_request = invoicepdfs.WorkspaceCreateRequest() # WorkspaceCreateRequest | 
-    idempotency_key = 'idempotency_key_example' # str |  (optional)
+    idempotency_key = 'idempotency_key_example' # str | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
 
     try:
         # Create Workspace
@@ -157,7 +157,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **workspace_create_request** | [**WorkspaceCreateRequest**](WorkspaceCreateRequest.md)|  | 
- **idempotency_key** | **str**|  | [optional] 
+ **idempotency_key** | **str**| Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | [optional] 
 
 ### Return type
 
@@ -218,7 +218,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.WorkspacesApi(api_client)
-    workspace_id = 'workspace_id_example' # str | 
+    workspace_id = 'workspace_id_example' # str | The workspace's `id`, as returned when it was created or listed.
 
     try:
         # Delete Workspace
@@ -236,7 +236,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **workspace_id** | **str**|  | 
+ **workspace_id** | **str**| The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Return type
 
@@ -297,7 +297,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.WorkspacesApi(api_client)
-    workspace_id = 'workspace_id_example' # str | 
+    workspace_id = 'workspace_id_example' # str | The workspace's `id`, as returned when it was created or listed.
 
     try:
         # Get Workspace
@@ -315,7 +315,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **workspace_id** | **str**|  | 
+ **workspace_id** | **str**| The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Return type
 
@@ -376,7 +376,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.WorkspacesApi(api_client)
-    workspace_id = 'workspace_id_example' # str | 
+    workspace_id = 'workspace_id_example' # str | The workspace's `id`, as returned when it was created or listed.
 
     try:
         # List Workspace Members
@@ -394,7 +394,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **workspace_id** | **str**|  | 
+ **workspace_id** | **str**| The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Return type
 
@@ -455,8 +455,8 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.WorkspacesApi(api_client)
-    limit = 50 # int |  (optional) (default to 50)
-    cursor = 'cursor_example' # str |  (optional)
+    limit = 50 # int | How many items to return in this page. Fewer come back on the last page. (optional) (default to 50)
+    cursor = 'cursor_example' # str | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional)
 
     try:
         # List Workspaces
@@ -474,8 +474,8 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **int**|  | [optional] [default to 50]
- **cursor** | **str**|  | [optional] 
+ **limit** | **int**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50]
+ **cursor** | **str**| Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] 
 
 ### Return type
 
@@ -536,8 +536,8 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.WorkspacesApi(api_client)
-    workspace_id = 'workspace_id_example' # str | 
-    member_id = 'member_id_example' # str | 
+    workspace_id = 'workspace_id_example' # str | The workspace's `id`, as returned when it was created or listed.
+    member_id = 'member_id_example' # str | The workspace member's `id`, from the workspace's member list.
 
     try:
         # Remove Workspace Member
@@ -555,8 +555,8 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **workspace_id** | **str**|  | 
- **member_id** | **str**|  | 
+ **workspace_id** | **str**| The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
+ **member_id** | **str**| The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list. | 
 
 ### Return type
 
@@ -618,9 +618,9 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.WorkspacesApi(api_client)
-    workspace_id = 'workspace_id_example' # str | 
+    workspace_id = 'workspace_id_example' # str | The workspace's `id`, as returned when it was created or listed.
     workspace_patch_request = invoicepdfs.WorkspacePatchRequest() # WorkspacePatchRequest | 
-    idempotency_key = 'idempotency_key_example' # str |  (optional)
+    idempotency_key = 'idempotency_key_example' # str | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
 
     try:
         # Update Workspace
@@ -638,9 +638,9 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **workspace_id** | **str**|  | 
+ **workspace_id** | **str**| The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
  **workspace_patch_request** | [**WorkspacePatchRequest**](WorkspacePatchRequest.md)|  | 
- **idempotency_key** | **str**|  | [optional] 
+ **idempotency_key** | **str**| Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | [optional] 
 
 ### Return type
 
@@ -702,8 +702,8 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.WorkspacesApi(api_client)
-    workspace_id = 'workspace_id_example' # str | 
-    member_id = 'member_id_example' # str | 
+    workspace_id = 'workspace_id_example' # str | The workspace's `id`, as returned when it was created or listed.
+    member_id = 'member_id_example' # str | The workspace member's `id`, from the workspace's member list.
     workspace_member_patch_request = invoicepdfs.WorkspaceMemberPatchRequest() # WorkspaceMemberPatchRequest | 
 
     try:
@@ -722,8 +722,8 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **workspace_id** | **str**|  | 
- **member_id** | **str**|  | 
+ **workspace_id** | **str**| The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
+ **member_id** | **str**| The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list. | 
  **workspace_member_patch_request** | [**WorkspaceMemberPatchRequest**](WorkspaceMemberPatchRequest.md)|  | 
 
 ### Return type

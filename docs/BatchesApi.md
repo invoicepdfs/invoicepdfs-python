@@ -49,7 +49,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.BatchesApi(api_client)
-    batch_id = 'batch_id_example' # str | 
+    batch_id = 'batch_id_example' # str | The batch's `id`, as returned when the batch was submitted.
 
     try:
         # Cancel Batch
@@ -67,7 +67,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **batch_id** | **str**|  | 
+ **batch_id** | **str**| The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted. | 
 
 ### Return type
 
@@ -207,7 +207,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.BatchesApi(api_client)
-    batch_id = 'batch_id_example' # str | 
+    batch_id = 'batch_id_example' # str | The batch's `id`, as returned when the batch was submitted.
 
     try:
         # Download Batch
@@ -225,7 +225,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **batch_id** | **str**|  | 
+ **batch_id** | **str**| The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted. | 
 
 ### Return type
 
@@ -286,7 +286,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.BatchesApi(api_client)
-    batch_id = 'batch_id_example' # str | 
+    batch_id = 'batch_id_example' # str | The batch's `id`, as returned when the batch was submitted.
 
     try:
         # Get Batch
@@ -304,7 +304,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **batch_id** | **str**|  | 
+ **batch_id** | **str**| The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted. | 
 
 ### Return type
 
@@ -365,9 +365,9 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.BatchesApi(api_client)
-    batch_id = 'batch_id_example' # str | 
-    limit = 50 # int |  (optional) (default to 50)
-    cursor = 'cursor_example' # str |  (optional)
+    batch_id = 'batch_id_example' # str | The batch's `id`, as returned when the batch was submitted.
+    limit = 50 # int | How many items to return in this page. Fewer come back on the last page. (optional) (default to 50)
+    cursor = 'cursor_example' # str | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional)
 
     try:
         # List Batch Items
@@ -385,9 +385,9 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **batch_id** | **str**|  | 
- **limit** | **int**|  | [optional] [default to 50]
- **cursor** | **str**|  | [optional] 
+ **batch_id** | **str**| The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted. | 
+ **limit** | **int**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50]
+ **cursor** | **str**| Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] 
 
 ### Return type
 
@@ -448,8 +448,8 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.BatchesApi(api_client)
-    limit = 50 # int |  (optional) (default to 50)
-    cursor = 'cursor_example' # str |  (optional)
+    limit = 50 # int | How many items to return in this page. Fewer come back on the last page. (optional) (default to 50)
+    cursor = 'cursor_example' # str | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional)
 
     try:
         # List Batches
@@ -467,8 +467,8 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **int**|  | [optional] [default to 50]
- **cursor** | **str**|  | [optional] 
+ **limit** | **int**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50]
+ **cursor** | **str**| Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] 
 
 ### Return type
 

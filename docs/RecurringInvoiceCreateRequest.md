@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**business_profile_id** | **str** |  | 
-**customer_id** | **str** |  | 
+**business_profile_id** | **str** | The &#x60;id&#x60; of the business profile each invoice is issued as (starts &#x60;biz_&#x60;). | 
+**customer_id** | **str** | The &#x60;id&#x60; of the stored customer each invoice bills (starts &#x60;cus_&#x60;). | 
 **frequency** | **str** | daily, weekly, monthly, quarterly, or yearly | 
 **interval** | **int** | Every N periods | [optional] [default to 1]
 **start_date** | **date** | Date of the first invoice | 

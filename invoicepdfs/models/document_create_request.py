@@ -37,26 +37,26 @@ class DocumentCreateRequest(BaseModel):
     """
     DocumentCreateRequest
     """ # noqa: E501
-    document_type: Optional[StrictStr] = 'invoice'
-    number: StrictStr
-    issue_date: date
+    document_type: Optional[StrictStr] = Field(default='invoice', description="Which kind of document: `invoice`, `credit_note`, `debit_note`, `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`. Types differ in title, numbering and lifecycle, not in the shape of the data.")
+    number: StrictStr = Field(description="The document number as printed, such as `INV-2026-001`. Unique within your account: a number another document already holds is refused with 409.")
+    issue_date: date = Field(description="The date the document is issued, `YYYY-MM-DD`.")
     due_date: Optional[date] = None
-    currency: Annotated[str, Field(min_length=3, strict=True, max_length=3)]
+    currency: Annotated[str, Field(min_length=3, strict=True, max_length=3)] = Field(description="Three-letter ISO 4217 code, such as `USD` or `EUR`. Every amount on the document is in this currency.")
     locale: Optional[StrictStr] = None
-    business_profile_id: StrictStr
-    customer_id: StrictStr
+    business_profile_id: StrictStr = Field(description="The `id` of the business profile to issue as (starts `biz_`): the seller printed on the document. An id not on your account is refused with 404.")
+    customer_id: StrictStr = Field(description="The `id` of the stored customer to bill (starts `cus_`): the buyer printed on the document, with their billing address. An id not on your account is refused with 404.")
     source_document_id: Optional[StrictStr] = None
     reason: Optional[StrictStr] = None
     ship_to: Optional[PostalAddress] = None
     buyer_reference: Optional[StrictStr] = None
     tax_scheme: Optional[StrictStr] = None
     delivery_date: Optional[date] = None
-    line_items: List[StandardLineItemInput]
-    discounts: Optional[List[LineItemDiscountInput]] = None
+    line_items: List[StandardLineItemInput] = Field(description="What is being billed, one entry per line: `name`, `quantity` and `unit_price` as decimal strings, with optional per-line taxes and discounts. Send prices only — every total is computed from these.")
+    discounts: Optional[List[LineItemDiscountInput]] = Field(default=None, description="Discounts on the whole document, each `percentage` or a `fixed` amount. They reduce the taxable value, spread across the lines in proportion, before tax. A discount on one line goes on that line item instead.")
     shipping: Optional[InvoiceShippingInput] = None
-    notes: Optional[List[InvoiceNoteInput]] = None
-    terms: Optional[List[InvoiceTermInput]] = None
-    custom_fields: Optional[List[InvoiceCustomFieldInput]] = None
+    notes: Optional[List[InvoiceNoteInput]] = Field(default=None, description="Free-text notes printed on the document, such as a thank-you.")
+    terms: Optional[List[InvoiceTermInput]] = Field(default=None, description="Terms printed on the document, such as payment terms.")
+    custom_fields: Optional[List[InvoiceCustomFieldInput]] = Field(default=None, description="Extra labelled values printed on the document, such as a PO number.")
     payment: Optional[InvoicePaymentInput] = None
     branding: Optional[InvoiceBrandingInput] = None
     branding_profile_id: Optional[StrictStr] = None

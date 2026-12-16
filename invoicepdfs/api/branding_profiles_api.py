@@ -16,8 +16,9 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import StrictBytes, StrictStr
+from pydantic import Field, StrictBytes, StrictStr
 from typing import Union
+from typing_extensions import Annotated
 from invoicepdfs.models.branding_profile_create_request import BrandingProfileCreateRequest
 from invoicepdfs.models.branding_profile_patch_request import BrandingProfilePatchRequest
 from invoicepdfs.models.branding_profile_response import BrandingProfileResponse
@@ -320,7 +321,7 @@ class BrandingProfilesApi:
     @validate_call
     def delete_branding_logo(
         self,
-        profile_id: StrictStr,
+        profile_id: Annotated[StrictStr, Field(description="The branding profile's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -338,7 +339,7 @@ class BrandingProfilesApi:
 
         Remove this profile's logo, leaving its colours and text intact.
 
-        :param profile_id: (required)
+        :param profile_id: The branding profile's `id`, as returned when it was created or listed. (required)
         :type profile_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -388,7 +389,7 @@ class BrandingProfilesApi:
     @validate_call
     def delete_branding_logo_with_http_info(
         self,
-        profile_id: StrictStr,
+        profile_id: Annotated[StrictStr, Field(description="The branding profile's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -406,7 +407,7 @@ class BrandingProfilesApi:
 
         Remove this profile's logo, leaving its colours and text intact.
 
-        :param profile_id: (required)
+        :param profile_id: The branding profile's `id`, as returned when it was created or listed. (required)
         :type profile_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -456,7 +457,7 @@ class BrandingProfilesApi:
     @validate_call
     def delete_branding_logo_without_preload_content(
         self,
-        profile_id: StrictStr,
+        profile_id: Annotated[StrictStr, Field(description="The branding profile's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -474,7 +475,7 @@ class BrandingProfilesApi:
 
         Remove this profile's logo, leaving its colours and text intact.
 
-        :param profile_id: (required)
+        :param profile_id: The branding profile's `id`, as returned when it was created or listed. (required)
         :type profile_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -582,7 +583,7 @@ class BrandingProfilesApi:
     @validate_call
     def delete_branding_profile(
         self,
-        profile_id: StrictStr,
+        profile_id: Annotated[StrictStr, Field(description="The branding profile's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -600,7 +601,7 @@ class BrandingProfilesApi:
 
         Remove a branding profile.  Deleting the default is allowed: the oldest remaining profile becomes the default in its place, so documents that name no profile keep rendering.
 
-        :param profile_id: (required)
+        :param profile_id: The branding profile's `id`, as returned when it was created or listed. (required)
         :type profile_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -650,7 +651,7 @@ class BrandingProfilesApi:
     @validate_call
     def delete_branding_profile_with_http_info(
         self,
-        profile_id: StrictStr,
+        profile_id: Annotated[StrictStr, Field(description="The branding profile's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -668,7 +669,7 @@ class BrandingProfilesApi:
 
         Remove a branding profile.  Deleting the default is allowed: the oldest remaining profile becomes the default in its place, so documents that name no profile keep rendering.
 
-        :param profile_id: (required)
+        :param profile_id: The branding profile's `id`, as returned when it was created or listed. (required)
         :type profile_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -718,7 +719,7 @@ class BrandingProfilesApi:
     @validate_call
     def delete_branding_profile_without_preload_content(
         self,
-        profile_id: StrictStr,
+        profile_id: Annotated[StrictStr, Field(description="The branding profile's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -736,7 +737,7 @@ class BrandingProfilesApi:
 
         Remove a branding profile.  Deleting the default is allowed: the oldest remaining profile becomes the default in its place, so documents that name no profile keep rendering.
 
-        :param profile_id: (required)
+        :param profile_id: The branding profile's `id`, as returned when it was created or listed. (required)
         :type profile_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -844,7 +845,7 @@ class BrandingProfilesApi:
     @validate_call
     def get_branding_profile(
         self,
-        profile_id: StrictStr,
+        profile_id: Annotated[StrictStr, Field(description="The branding profile's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -862,7 +863,7 @@ class BrandingProfilesApi:
 
         One branding profile.
 
-        :param profile_id: (required)
+        :param profile_id: The branding profile's `id`, as returned when it was created or listed. (required)
         :type profile_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -912,7 +913,7 @@ class BrandingProfilesApi:
     @validate_call
     def get_branding_profile_with_http_info(
         self,
-        profile_id: StrictStr,
+        profile_id: Annotated[StrictStr, Field(description="The branding profile's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -930,7 +931,7 @@ class BrandingProfilesApi:
 
         One branding profile.
 
-        :param profile_id: (required)
+        :param profile_id: The branding profile's `id`, as returned when it was created or listed. (required)
         :type profile_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -980,7 +981,7 @@ class BrandingProfilesApi:
     @validate_call
     def get_branding_profile_without_preload_content(
         self,
-        profile_id: StrictStr,
+        profile_id: Annotated[StrictStr, Field(description="The branding profile's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -998,7 +999,7 @@ class BrandingProfilesApi:
 
         One branding profile.
 
-        :param profile_id: (required)
+        :param profile_id: The branding profile's `id`, as returned when it was created or listed. (required)
         :type profile_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1350,7 +1351,7 @@ class BrandingProfilesApi:
     @validate_call
     def set_default_branding_profile(
         self,
-        profile_id: StrictStr,
+        profile_id: Annotated[StrictStr, Field(description="The branding profile's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1368,7 +1369,7 @@ class BrandingProfilesApi:
 
         Make this the profile used when a document names none.  Exactly one profile is the default; setting a new one clears the previous.
 
-        :param profile_id: (required)
+        :param profile_id: The branding profile's `id`, as returned when it was created or listed. (required)
         :type profile_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1418,7 +1419,7 @@ class BrandingProfilesApi:
     @validate_call
     def set_default_branding_profile_with_http_info(
         self,
-        profile_id: StrictStr,
+        profile_id: Annotated[StrictStr, Field(description="The branding profile's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1436,7 +1437,7 @@ class BrandingProfilesApi:
 
         Make this the profile used when a document names none.  Exactly one profile is the default; setting a new one clears the previous.
 
-        :param profile_id: (required)
+        :param profile_id: The branding profile's `id`, as returned when it was created or listed. (required)
         :type profile_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1486,7 +1487,7 @@ class BrandingProfilesApi:
     @validate_call
     def set_default_branding_profile_without_preload_content(
         self,
-        profile_id: StrictStr,
+        profile_id: Annotated[StrictStr, Field(description="The branding profile's `id`, as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1504,7 +1505,7 @@ class BrandingProfilesApi:
 
         Make this the profile used when a document names none.  Exactly one profile is the default; setting a new one clears the previous.
 
-        :param profile_id: (required)
+        :param profile_id: The branding profile's `id`, as returned when it was created or listed. (required)
         :type profile_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1612,7 +1613,7 @@ class BrandingProfilesApi:
     @validate_call
     def update_branding_profile(
         self,
-        profile_id: StrictStr,
+        profile_id: Annotated[StrictStr, Field(description="The branding profile's `id`, as returned when it was created or listed.")],
         branding_profile_patch_request: BrandingProfilePatchRequest,
         _request_timeout: Union[
             None,
@@ -1631,7 +1632,7 @@ class BrandingProfilesApi:
 
         Change a branding profile.  Only the fields you send are changed. `hide_invoicepdfs_branding` is stored on any plan but only honoured on a plan that includes it — it is applied when a document renders, not validated here, so setting it on a plan without it is accepted and has no effect.
 
-        :param profile_id: (required)
+        :param profile_id: The branding profile's `id`, as returned when it was created or listed. (required)
         :type profile_id: str
         :param branding_profile_patch_request: (required)
         :type branding_profile_patch_request: BrandingProfilePatchRequest
@@ -1684,7 +1685,7 @@ class BrandingProfilesApi:
     @validate_call
     def update_branding_profile_with_http_info(
         self,
-        profile_id: StrictStr,
+        profile_id: Annotated[StrictStr, Field(description="The branding profile's `id`, as returned when it was created or listed.")],
         branding_profile_patch_request: BrandingProfilePatchRequest,
         _request_timeout: Union[
             None,
@@ -1703,7 +1704,7 @@ class BrandingProfilesApi:
 
         Change a branding profile.  Only the fields you send are changed. `hide_invoicepdfs_branding` is stored on any plan but only honoured on a plan that includes it — it is applied when a document renders, not validated here, so setting it on a plan without it is accepted and has no effect.
 
-        :param profile_id: (required)
+        :param profile_id: The branding profile's `id`, as returned when it was created or listed. (required)
         :type profile_id: str
         :param branding_profile_patch_request: (required)
         :type branding_profile_patch_request: BrandingProfilePatchRequest
@@ -1756,7 +1757,7 @@ class BrandingProfilesApi:
     @validate_call
     def update_branding_profile_without_preload_content(
         self,
-        profile_id: StrictStr,
+        profile_id: Annotated[StrictStr, Field(description="The branding profile's `id`, as returned when it was created or listed.")],
         branding_profile_patch_request: BrandingProfilePatchRequest,
         _request_timeout: Union[
             None,
@@ -1775,7 +1776,7 @@ class BrandingProfilesApi:
 
         Change a branding profile.  Only the fields you send are changed. `hide_invoicepdfs_branding` is stored on any plan but only honoured on a plan that includes it — it is applied when a document renders, not validated here, so setting it on a plan without it is accepted and has no effect.
 
-        :param profile_id: (required)
+        :param profile_id: The branding profile's `id`, as returned when it was created or listed. (required)
         :type profile_id: str
         :param branding_profile_patch_request: (required)
         :type branding_profile_patch_request: BrandingProfilePatchRequest
@@ -1902,7 +1903,7 @@ class BrandingProfilesApi:
     @validate_call
     def upload_branding_logo(
         self,
-        profile_id: StrictStr,
+        profile_id: Annotated[StrictStr, Field(description="The branding profile's `id`, as returned when it was created or listed.")],
         file: Union[StrictBytes, StrictStr],
         _request_timeout: Union[
             None,
@@ -1921,7 +1922,7 @@ class BrandingProfilesApi:
 
         Attach a logo image to this branding profile.  Replaces whatever logo the profile carried. The image is embedded when a document renders, so a later change applies to future renders and leaves PDFs already produced as they were.
 
-        :param profile_id: (required)
+        :param profile_id: The branding profile's `id`, as returned when it was created or listed. (required)
         :type profile_id: str
         :param file: (required)
         :type file: bytearray
@@ -1974,7 +1975,7 @@ class BrandingProfilesApi:
     @validate_call
     def upload_branding_logo_with_http_info(
         self,
-        profile_id: StrictStr,
+        profile_id: Annotated[StrictStr, Field(description="The branding profile's `id`, as returned when it was created or listed.")],
         file: Union[StrictBytes, StrictStr],
         _request_timeout: Union[
             None,
@@ -1993,7 +1994,7 @@ class BrandingProfilesApi:
 
         Attach a logo image to this branding profile.  Replaces whatever logo the profile carried. The image is embedded when a document renders, so a later change applies to future renders and leaves PDFs already produced as they were.
 
-        :param profile_id: (required)
+        :param profile_id: The branding profile's `id`, as returned when it was created or listed. (required)
         :type profile_id: str
         :param file: (required)
         :type file: bytearray
@@ -2046,7 +2047,7 @@ class BrandingProfilesApi:
     @validate_call
     def upload_branding_logo_without_preload_content(
         self,
-        profile_id: StrictStr,
+        profile_id: Annotated[StrictStr, Field(description="The branding profile's `id`, as returned when it was created or listed.")],
         file: Union[StrictBytes, StrictStr],
         _request_timeout: Union[
             None,
@@ -2065,7 +2066,7 @@ class BrandingProfilesApi:
 
         Attach a logo image to this branding profile.  Replaces whatever logo the profile carried. The image is embedded when a document renders, so a later change applies to future renders and leaves PDFs already produced as they were.
 
-        :param profile_id: (required)
+        :param profile_id: The branding profile's `id`, as returned when it was created or listed. (required)
         :type profile_id: str
         :param file: (required)
         :type file: bytearray

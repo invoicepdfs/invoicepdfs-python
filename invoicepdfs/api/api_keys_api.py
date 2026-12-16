@@ -16,7 +16,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import StrictStr
+from pydantic import Field, StrictStr
+from typing_extensions import Annotated
 from invoicepdfs.models.api_key_create_request import ApiKeyCreateRequest
 from invoicepdfs.models.api_key_create_response import ApiKeyCreateResponse
 from invoicepdfs.models.api_key_detail_response import ApiKeyDetailResponse
@@ -321,7 +322,7 @@ class ApiKeysApi:
     @validate_call
     def get_api_key(
         self,
-        api_key_id: StrictStr,
+        api_key_id: Annotated[StrictStr, Field(description="The API key's `id` — not the secret key itself — as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -339,7 +340,7 @@ class ApiKeysApi:
 
         One API key's details by id, without the key itself.
 
-        :param api_key_id: (required)
+        :param api_key_id: The API key's `id` — not the secret key itself — as returned when it was created or listed. (required)
         :type api_key_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -389,7 +390,7 @@ class ApiKeysApi:
     @validate_call
     def get_api_key_with_http_info(
         self,
-        api_key_id: StrictStr,
+        api_key_id: Annotated[StrictStr, Field(description="The API key's `id` — not the secret key itself — as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -407,7 +408,7 @@ class ApiKeysApi:
 
         One API key's details by id, without the key itself.
 
-        :param api_key_id: (required)
+        :param api_key_id: The API key's `id` — not the secret key itself — as returned when it was created or listed. (required)
         :type api_key_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -457,7 +458,7 @@ class ApiKeysApi:
     @validate_call
     def get_api_key_without_preload_content(
         self,
-        api_key_id: StrictStr,
+        api_key_id: Annotated[StrictStr, Field(description="The API key's `id` — not the secret key itself — as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -475,7 +476,7 @@ class ApiKeysApi:
 
         One API key's details by id, without the key itself.
 
-        :param api_key_id: (required)
+        :param api_key_id: The API key's `id` — not the secret key itself — as returned when it was created or listed. (required)
         :type api_key_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -827,7 +828,7 @@ class ApiKeysApi:
     @validate_call
     def revoke_api_key(
         self,
-        api_key_id: StrictStr,
+        api_key_id: Annotated[StrictStr, Field(description="The API key's `id` — not the secret key itself — as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -845,7 +846,7 @@ class ApiKeysApi:
 
         Stop an API key working, permanently.  Takes effect immediately and cannot be undone — issue a new key with `create_api_key` instead. The record is kept, so the key still appears in `list_api_keys` with a revoked date and the audit log stays readable.  Revoking an already-revoked key succeeds and changes nothing.
 
-        :param api_key_id: (required)
+        :param api_key_id: The API key's `id` — not the secret key itself — as returned when it was created or listed. (required)
         :type api_key_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -895,7 +896,7 @@ class ApiKeysApi:
     @validate_call
     def revoke_api_key_with_http_info(
         self,
-        api_key_id: StrictStr,
+        api_key_id: Annotated[StrictStr, Field(description="The API key's `id` — not the secret key itself — as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -913,7 +914,7 @@ class ApiKeysApi:
 
         Stop an API key working, permanently.  Takes effect immediately and cannot be undone — issue a new key with `create_api_key` instead. The record is kept, so the key still appears in `list_api_keys` with a revoked date and the audit log stays readable.  Revoking an already-revoked key succeeds and changes nothing.
 
-        :param api_key_id: (required)
+        :param api_key_id: The API key's `id` — not the secret key itself — as returned when it was created or listed. (required)
         :type api_key_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -963,7 +964,7 @@ class ApiKeysApi:
     @validate_call
     def revoke_api_key_without_preload_content(
         self,
-        api_key_id: StrictStr,
+        api_key_id: Annotated[StrictStr, Field(description="The API key's `id` — not the secret key itself — as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -981,7 +982,7 @@ class ApiKeysApi:
 
         Stop an API key working, permanently.  Takes effect immediately and cannot be undone — issue a new key with `create_api_key` instead. The record is kept, so the key still appears in `list_api_keys` with a revoked date and the audit log stays readable.  Revoking an already-revoked key succeeds and changes nothing.
 
-        :param api_key_id: (required)
+        :param api_key_id: The API key's `id` — not the secret key itself — as returned when it was created or listed. (required)
         :type api_key_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1089,7 +1090,7 @@ class ApiKeysApi:
     @validate_call
     def rotate_api_key(
         self,
-        api_key_id: StrictStr,
+        api_key_id: Annotated[StrictStr, Field(description="The API key's `id` — not the secret key itself — as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1107,7 +1108,7 @@ class ApiKeysApi:
 
         Revoke the existing key and create a new one with the same name.
 
-        :param api_key_id: (required)
+        :param api_key_id: The API key's `id` — not the secret key itself — as returned when it was created or listed. (required)
         :type api_key_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1157,7 +1158,7 @@ class ApiKeysApi:
     @validate_call
     def rotate_api_key_with_http_info(
         self,
-        api_key_id: StrictStr,
+        api_key_id: Annotated[StrictStr, Field(description="The API key's `id` — not the secret key itself — as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1175,7 +1176,7 @@ class ApiKeysApi:
 
         Revoke the existing key and create a new one with the same name.
 
-        :param api_key_id: (required)
+        :param api_key_id: The API key's `id` — not the secret key itself — as returned when it was created or listed. (required)
         :type api_key_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1225,7 +1226,7 @@ class ApiKeysApi:
     @validate_call
     def rotate_api_key_without_preload_content(
         self,
-        api_key_id: StrictStr,
+        api_key_id: Annotated[StrictStr, Field(description="The API key's `id` — not the secret key itself — as returned when it was created or listed.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1243,7 +1244,7 @@ class ApiKeysApi:
 
         Revoke the existing key and create a new one with the same name.
 
-        :param api_key_id: (required)
+        :param api_key_id: The API key's `id` — not the secret key itself — as returned when it was created or listed. (required)
         :type api_key_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1351,7 +1352,7 @@ class ApiKeysApi:
     @validate_call
     def update_api_key(
         self,
-        api_key_id: StrictStr,
+        api_key_id: Annotated[StrictStr, Field(description="The API key's `id` — not the secret key itself — as returned when it was created or listed.")],
         api_key_patch_request: ApiKeyPatchRequest,
         _request_timeout: Union[
             None,
@@ -1370,7 +1371,7 @@ class ApiKeysApi:
 
         Rename an API key.  The key itself is unchanged and keeps working. To replace the secret while keeping the record, use `rotate_api_key`.
 
-        :param api_key_id: (required)
+        :param api_key_id: The API key's `id` — not the secret key itself — as returned when it was created or listed. (required)
         :type api_key_id: str
         :param api_key_patch_request: (required)
         :type api_key_patch_request: ApiKeyPatchRequest
@@ -1423,7 +1424,7 @@ class ApiKeysApi:
     @validate_call
     def update_api_key_with_http_info(
         self,
-        api_key_id: StrictStr,
+        api_key_id: Annotated[StrictStr, Field(description="The API key's `id` — not the secret key itself — as returned when it was created or listed.")],
         api_key_patch_request: ApiKeyPatchRequest,
         _request_timeout: Union[
             None,
@@ -1442,7 +1443,7 @@ class ApiKeysApi:
 
         Rename an API key.  The key itself is unchanged and keeps working. To replace the secret while keeping the record, use `rotate_api_key`.
 
-        :param api_key_id: (required)
+        :param api_key_id: The API key's `id` — not the secret key itself — as returned when it was created or listed. (required)
         :type api_key_id: str
         :param api_key_patch_request: (required)
         :type api_key_patch_request: ApiKeyPatchRequest
@@ -1495,7 +1496,7 @@ class ApiKeysApi:
     @validate_call
     def update_api_key_without_preload_content(
         self,
-        api_key_id: StrictStr,
+        api_key_id: Annotated[StrictStr, Field(description="The API key's `id` — not the secret key itself — as returned when it was created or listed.")],
         api_key_patch_request: ApiKeyPatchRequest,
         _request_timeout: Union[
             None,
@@ -1514,7 +1515,7 @@ class ApiKeysApi:
 
         Rename an API key.  The key itself is unchanged and keeps working. To replace the secret while keeping the record, use `rotate_api_key`.
 
-        :param api_key_id: (required)
+        :param api_key_id: The API key's `id` — not the secret key itself — as returned when it was created or listed. (required)
         :type api_key_id: str
         :param api_key_patch_request: (required)
         :type api_key_patch_request: ApiKeyPatchRequest

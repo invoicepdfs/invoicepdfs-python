@@ -46,7 +46,7 @@ class PaymentsApi:
     @validate_call
     def create_document_payment(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         payment_create_request: PaymentCreateRequest,
         _request_timeout: Union[
             None,
@@ -65,7 +65,7 @@ class PaymentsApi:
 
         Record a payment received against an invoice.  The currency is taken from the invoice rather than from the request, so a payment can never disagree with what was billed.  Refused with 409 while the invoice is still a draft. Recording a payment does not move the invoice to `paid` — use `mark_paid` for that.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param payment_create_request: (required)
         :type payment_create_request: PaymentCreateRequest
@@ -118,7 +118,7 @@ class PaymentsApi:
     @validate_call
     def create_document_payment_with_http_info(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         payment_create_request: PaymentCreateRequest,
         _request_timeout: Union[
             None,
@@ -137,7 +137,7 @@ class PaymentsApi:
 
         Record a payment received against an invoice.  The currency is taken from the invoice rather than from the request, so a payment can never disagree with what was billed.  Refused with 409 while the invoice is still a draft. Recording a payment does not move the invoice to `paid` — use `mark_paid` for that.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param payment_create_request: (required)
         :type payment_create_request: PaymentCreateRequest
@@ -190,7 +190,7 @@ class PaymentsApi:
     @validate_call
     def create_document_payment_without_preload_content(
         self,
-        document_id: StrictStr,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
         payment_create_request: PaymentCreateRequest,
         _request_timeout: Union[
             None,
@@ -209,7 +209,7 @@ class PaymentsApi:
 
         Record a payment received against an invoice.  The currency is taken from the invoice rather than from the request, so a payment can never disagree with what was billed.  Refused with 409 while the invoice is still a draft. Recording a payment does not move the invoice to `paid` — use `mark_paid` for that.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
         :param payment_create_request: (required)
         :type payment_create_request: PaymentCreateRequest
@@ -336,7 +336,7 @@ class PaymentsApi:
     @validate_call
     def delete_payment(
         self,
-        payment_id: StrictStr,
+        payment_id: Annotated[StrictStr, Field(description="The payment's `id`, as returned when it was recorded.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -354,7 +354,7 @@ class PaymentsApi:
 
         Remove a recorded payment.  The payment is deleted outright rather than reversed, and the invoice's status is left alone. The deletion is kept in the audit log.
 
-        :param payment_id: (required)
+        :param payment_id: The payment's `id`, as returned when it was recorded. (required)
         :type payment_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -404,7 +404,7 @@ class PaymentsApi:
     @validate_call
     def delete_payment_with_http_info(
         self,
-        payment_id: StrictStr,
+        payment_id: Annotated[StrictStr, Field(description="The payment's `id`, as returned when it was recorded.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -422,7 +422,7 @@ class PaymentsApi:
 
         Remove a recorded payment.  The payment is deleted outright rather than reversed, and the invoice's status is left alone. The deletion is kept in the audit log.
 
-        :param payment_id: (required)
+        :param payment_id: The payment's `id`, as returned when it was recorded. (required)
         :type payment_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -472,7 +472,7 @@ class PaymentsApi:
     @validate_call
     def delete_payment_without_preload_content(
         self,
-        payment_id: StrictStr,
+        payment_id: Annotated[StrictStr, Field(description="The payment's `id`, as returned when it was recorded.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -490,7 +490,7 @@ class PaymentsApi:
 
         Remove a recorded payment.  The payment is deleted outright rather than reversed, and the invoice's status is left alone. The deletion is kept in the audit log.
 
-        :param payment_id: (required)
+        :param payment_id: The payment's `id`, as returned when it was recorded. (required)
         :type payment_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -598,7 +598,7 @@ class PaymentsApi:
     @validate_call
     def get_payment(
         self,
-        payment_id: StrictStr,
+        payment_id: Annotated[StrictStr, Field(description="The payment's `id`, as returned when it was recorded.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -616,7 +616,7 @@ class PaymentsApi:
 
         One recorded payment by id.
 
-        :param payment_id: (required)
+        :param payment_id: The payment's `id`, as returned when it was recorded. (required)
         :type payment_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -666,7 +666,7 @@ class PaymentsApi:
     @validate_call
     def get_payment_with_http_info(
         self,
-        payment_id: StrictStr,
+        payment_id: Annotated[StrictStr, Field(description="The payment's `id`, as returned when it was recorded.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -684,7 +684,7 @@ class PaymentsApi:
 
         One recorded payment by id.
 
-        :param payment_id: (required)
+        :param payment_id: The payment's `id`, as returned when it was recorded. (required)
         :type payment_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -734,7 +734,7 @@ class PaymentsApi:
     @validate_call
     def get_payment_without_preload_content(
         self,
-        payment_id: StrictStr,
+        payment_id: Annotated[StrictStr, Field(description="The payment's `id`, as returned when it was recorded.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -752,7 +752,7 @@ class PaymentsApi:
 
         One recorded payment by id.
 
-        :param payment_id: (required)
+        :param payment_id: The payment's `id`, as returned when it was recorded. (required)
         :type payment_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -860,9 +860,9 @@ class PaymentsApi:
     @validate_call
     def list_document_payments(
         self,
-        document_id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -880,11 +880,11 @@ class PaymentsApi:
 
         Payments recorded against one document, newest first.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -936,9 +936,9 @@ class PaymentsApi:
     @validate_call
     def list_document_payments_with_http_info(
         self,
-        document_id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -956,11 +956,11 @@ class PaymentsApi:
 
         Payments recorded against one document, newest first.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1012,9 +1012,9 @@ class PaymentsApi:
     @validate_call
     def list_document_payments_without_preload_content(
         self,
-        document_id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        document_id: Annotated[StrictStr, Field(description="The document's `id`, as returned when it was created or listed.")],
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1032,11 +1032,11 @@ class PaymentsApi:
 
         Payments recorded against one document, newest first.
 
-        :param document_id: (required)
+        :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1156,7 +1156,7 @@ class PaymentsApi:
     @validate_call
     def update_payment(
         self,
-        payment_id: StrictStr,
+        payment_id: Annotated[StrictStr, Field(description="The payment's `id`, as returned when it was recorded.")],
         payment_patch_request: PaymentPatchRequest,
         _request_timeout: Union[
             None,
@@ -1175,7 +1175,7 @@ class PaymentsApi:
 
         Correct a payment that was already recorded.  Only the fields you send are changed. The invoice's status and totals are left alone.
 
-        :param payment_id: (required)
+        :param payment_id: The payment's `id`, as returned when it was recorded. (required)
         :type payment_id: str
         :param payment_patch_request: (required)
         :type payment_patch_request: PaymentPatchRequest
@@ -1228,7 +1228,7 @@ class PaymentsApi:
     @validate_call
     def update_payment_with_http_info(
         self,
-        payment_id: StrictStr,
+        payment_id: Annotated[StrictStr, Field(description="The payment's `id`, as returned when it was recorded.")],
         payment_patch_request: PaymentPatchRequest,
         _request_timeout: Union[
             None,
@@ -1247,7 +1247,7 @@ class PaymentsApi:
 
         Correct a payment that was already recorded.  Only the fields you send are changed. The invoice's status and totals are left alone.
 
-        :param payment_id: (required)
+        :param payment_id: The payment's `id`, as returned when it was recorded. (required)
         :type payment_id: str
         :param payment_patch_request: (required)
         :type payment_patch_request: PaymentPatchRequest
@@ -1300,7 +1300,7 @@ class PaymentsApi:
     @validate_call
     def update_payment_without_preload_content(
         self,
-        payment_id: StrictStr,
+        payment_id: Annotated[StrictStr, Field(description="The payment's `id`, as returned when it was recorded.")],
         payment_patch_request: PaymentPatchRequest,
         _request_timeout: Union[
             None,
@@ -1319,7 +1319,7 @@ class PaymentsApi:
 
         Correct a payment that was already recorded.  Only the fields you send are changed. The invoice's status and totals are left alone.
 
-        :param payment_id: (required)
+        :param payment_id: The payment's `id`, as returned when it was recorded. (required)
         :type payment_id: str
         :param payment_patch_request: (required)
         :type payment_patch_request: PaymentPatchRequest

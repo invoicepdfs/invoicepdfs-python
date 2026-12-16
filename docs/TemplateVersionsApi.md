@@ -48,7 +48,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.TemplateVersionsApi(api_client)
-    template_id = 'template_id_example' # str | 
+    template_id = 'template_id_example' # str | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
     template_version_create_request = invoicepdfs.TemplateVersionCreateRequest() # TemplateVersionCreateRequest | 
 
     try:
@@ -67,7 +67,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **template_id** | **str**|  | 
+ **template_id** | **str**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
  **template_version_create_request** | [**TemplateVersionCreateRequest**](TemplateVersionCreateRequest.md)|  | 
 
 ### Return type
@@ -129,8 +129,8 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.TemplateVersionsApi(api_client)
-    template_id = 'template_id_example' # str | 
-    version = 56 # int | 
+    template_id = 'template_id_example' # str | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+    version = 56 # int | The template version's number, from the template's version list.
 
     try:
         # Get Template Version
@@ -148,8 +148,8 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **template_id** | **str**|  | 
- **version** | **int**|  | 
+ **template_id** | **str**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
+ **version** | **int**| The template version&#39;s number, from the template&#39;s version list. | 
 
 ### Return type
 
@@ -210,7 +210,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.TemplateVersionsApi(api_client)
-    template_id = 'template_id_example' # str | 
+    template_id = 'template_id_example' # str | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
 
     try:
         # List Template Versions
@@ -228,7 +228,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **template_id** | **str**|  | 
+ **template_id** | **str**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
 
 ### Return type
 
@@ -289,8 +289,8 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.TemplateVersionsApi(api_client)
-    template_id = 'template_id_example' # str | 
-    version = 56 # int | 
+    template_id = 'template_id_example' # str | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+    version = 56 # int | The template version's number, from the template's version list.
 
     try:
         # Restore Template Version
@@ -308,8 +308,8 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **template_id** | **str**|  | 
- **version** | **int**|  | 
+ **template_id** | **str**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
+ **version** | **int**| The template version&#39;s number, from the template&#39;s version list. | 
 
 ### Return type
 

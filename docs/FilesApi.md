@@ -46,7 +46,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.FilesApi(api_client)
-    file_id = 'file_id_example' # str | 
+    file_id = 'file_id_example' # str | The file's `id`, as returned when it was uploaded.
 
     try:
         # Delete File
@@ -64,7 +64,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **file_id** | **str**|  | 
+ **file_id** | **str**| The file&#39;s &#x60;id&#x60;, as returned when it was uploaded. | 
 
 ### Return type
 
@@ -125,7 +125,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.FilesApi(api_client)
-    file_id = 'file_id_example' # str | 
+    file_id = 'file_id_example' # str | The file's `id`, as returned when it was uploaded.
 
     try:
         # Get File
@@ -143,7 +143,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **file_id** | **str**|  | 
+ **file_id** | **str**| The file&#39;s &#x60;id&#x60;, as returned when it was uploaded. | 
 
 ### Return type
 
@@ -205,7 +205,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.FilesApi(api_client)
     file = None # bytearray | 
-    idempotency_key = 'idempotency_key_example' # str |  (optional)
+    idempotency_key = 'idempotency_key_example' # str | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
 
     try:
         # Upload File
@@ -224,7 +224,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **file** | **bytearray**|  | 
- **idempotency_key** | **str**|  | [optional] 
+ **idempotency_key** | **str**| Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | [optional] 
 
 ### Return type
 

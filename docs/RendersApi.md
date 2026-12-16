@@ -44,7 +44,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.RendersApi(api_client)
-    render_id = 'render_id_example' # str | 
+    render_id = 'render_id_example' # str | The render's `id`, as returned when the render was requested.
     token = 'token_example' # str | The signature from this render's `download_url`. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally. (optional)
 
     try:
@@ -63,7 +63,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **render_id** | **str**|  | 
+ **render_id** | **str**| The render&#39;s &#x60;id&#x60;, as returned when the render was requested. | 
  **token** | **str**| The signature from this render&#39;s &#x60;download_url&#x60;. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally. | [optional] 
 
 ### Return type
@@ -93,7 +93,7 @@ Name | Type | Description  | Notes
 
 Get Render
 
-One render: its status, its totals, and how to download it.  `download_url` and `expires_at` are `null` until the render is `completed`, and a `failed` render carries a `failure` explaining why. Poll this after an asynchronous render.
+Fetch one render by its id: its status, totals, and how to download it.  Use it to follow a render that was started asynchronously, or to get a fresh look at one made earlier. The `id` is the one returned when the render was requested. Poll every second or two until `status` is `completed` or `failed`.  Returns `data`, the render: `status`, `document_type`, `template_id`, `format`, the `calculation` it printed, and — once `completed` — a signed `download_url` that needs no API key, valid until `expires_at`. Both are `null` before then, and a `failed` render carries a `failure` saying why. An unknown id is a 404.
 
 ### Example
 
@@ -125,7 +125,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.RendersApi(api_client)
-    render_id = 'render_id_example' # str | 
+    render_id = 'render_id_example' # str | The render's `id`, as returned when the render was requested.
 
     try:
         # Get Render
@@ -143,7 +143,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **render_id** | **str**|  | 
+ **render_id** | **str**| The render&#39;s &#x60;id&#x60;, as returned when the render was requested. | 
 
 ### Return type
 

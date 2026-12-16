@@ -27,8 +27,8 @@ class DocumentOutputOptions(BaseModel):
     """
     DocumentOutputOptions
     """ # noqa: E501
-    format: Optional[StrictStr] = 'pdf'
-    delivery: Optional[StrictStr] = 'url'
+    format: Optional[StrictStr] = Field(default='pdf', description="`pdf` for a plain PDF. `facturx_pdf` embeds the EN 16931 CII XML in a PDF/A-3 (Factur-X / ZUGFeRD); only invoices and credit notes can be hybrid, and the document must pass the e-invoicing rules.")
+    delivery: Optional[StrictStr] = Field(default='url', description="`url` answers with JSON carrying a signed `download_url`. `binary` answers with the PDF bytes themselves; it cannot be combined with `async` mode.")
     mode: Optional[StrictStr] = Field(default='sync', description="`sync` renders inside the request and answers with the finished document. `async` returns `202` with a `queued` render a worker picks up; follow it with `GET /renders/{id}`. Use it for bursts — rendering is CPU-bound, so a hundred at once queue behind each other whichever mode you ask for, and only one of the two holds a connection open while they do.")
     expires_in: Optional[Annotated[int, Field(le=604800, strict=True, ge=60)]] = Field(default=3600, description="How long the render stays downloadable, in seconds (1 minute to 7 days). It is also the lifetime of the signature in `download_url`, which is why it is bounded: an unbounded value meant an unbounded grant. A value below the floor used to be accepted and produced a render that had already expired.")
     __properties: ClassVar[List[str]] = ["format", "delivery", "mode", "expires_in"]

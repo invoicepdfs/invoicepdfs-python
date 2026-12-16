@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from invoicepdfs.models.electronic_address import ElectronicAddress
 from invoicepdfs.models.postal_address import PostalAddress
@@ -28,7 +28,7 @@ class CustomerOut(BaseModel):
     """
     CustomerOut
     """ # noqa: E501
-    name: StrictStr
+    name: StrictStr = Field(description="The customer's name as it prints on documents: a person or a company.")
     contact_name: Optional[StrictStr] = None
     email: Optional[StrictStr] = None
     phone: Optional[StrictStr] = None

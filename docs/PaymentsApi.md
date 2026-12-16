@@ -49,7 +49,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.PaymentsApi(api_client)
-    document_id = 'document_id_example' # str | 
+    document_id = 'document_id_example' # str | The document's `id`, as returned when it was created or listed.
     payment_create_request = invoicepdfs.PaymentCreateRequest() # PaymentCreateRequest | 
 
     try:
@@ -68,7 +68,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **document_id** | **str**|  | 
+ **document_id** | **str**| The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
  **payment_create_request** | [**PaymentCreateRequest**](PaymentCreateRequest.md)|  | 
 
 ### Return type
@@ -130,7 +130,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.PaymentsApi(api_client)
-    payment_id = 'payment_id_example' # str | 
+    payment_id = 'payment_id_example' # str | The payment's `id`, as returned when it was recorded.
 
     try:
         # Delete Payment
@@ -148,7 +148,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **payment_id** | **str**|  | 
+ **payment_id** | **str**| The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. | 
 
 ### Return type
 
@@ -209,7 +209,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.PaymentsApi(api_client)
-    payment_id = 'payment_id_example' # str | 
+    payment_id = 'payment_id_example' # str | The payment's `id`, as returned when it was recorded.
 
     try:
         # Get Payment
@@ -227,7 +227,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **payment_id** | **str**|  | 
+ **payment_id** | **str**| The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. | 
 
 ### Return type
 
@@ -288,9 +288,9 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.PaymentsApi(api_client)
-    document_id = 'document_id_example' # str | 
-    limit = 50 # int |  (optional) (default to 50)
-    cursor = 'cursor_example' # str |  (optional)
+    document_id = 'document_id_example' # str | The document's `id`, as returned when it was created or listed.
+    limit = 50 # int | How many items to return in this page. Fewer come back on the last page. (optional) (default to 50)
+    cursor = 'cursor_example' # str | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional)
 
     try:
         # List Document Payments
@@ -308,9 +308,9 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **document_id** | **str**|  | 
- **limit** | **int**|  | [optional] [default to 50]
- **cursor** | **str**|  | [optional] 
+ **document_id** | **str**| The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
+ **limit** | **int**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50]
+ **cursor** | **str**| Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] 
 
 ### Return type
 
@@ -372,7 +372,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.PaymentsApi(api_client)
-    payment_id = 'payment_id_example' # str | 
+    payment_id = 'payment_id_example' # str | The payment's `id`, as returned when it was recorded.
     payment_patch_request = invoicepdfs.PaymentPatchRequest() # PaymentPatchRequest | 
 
     try:
@@ -391,7 +391,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **payment_id** | **str**|  | 
+ **payment_id** | **str**| The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. | 
  **payment_patch_request** | [**PaymentPatchRequest**](PaymentPatchRequest.md)|  | 
 
 ### Return type

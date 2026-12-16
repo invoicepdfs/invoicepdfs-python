@@ -45,7 +45,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.DeliveriesApi(api_client)
-    delivery_id = 'delivery_id_example' # str | 
+    delivery_id = 'delivery_id_example' # str | The delivery's `id`, from the list of deliveries.
 
     try:
         # Get Delivery
@@ -63,7 +63,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **delivery_id** | **str**|  | 
+ **delivery_id** | **str**| The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. | 
 
 ### Return type
 
@@ -124,7 +124,7 @@ configuration = invoicepdfs.Configuration(
 with invoicepdfs.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = invoicepdfs.DeliveriesApi(api_client)
-    delivery_id = 'delivery_id_example' # str | 
+    delivery_id = 'delivery_id_example' # str | The delivery's `id`, from the list of deliveries.
 
     try:
         # Retry Delivery
@@ -142,7 +142,7 @@ with invoicepdfs.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **delivery_id** | **str**|  | 
+ **delivery_id** | **str**| The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. | 
 
 ### Return type
 

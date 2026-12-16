@@ -43,7 +43,7 @@ class JobsApi:
     @validate_call
     def cancel_job(
         self,
-        job_id: StrictStr,
+        job_id: Annotated[StrictStr, Field(description="The job's `id`, as returned when the job was started.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -61,7 +61,7 @@ class JobsApi:
 
         Stop a job that has not finished.
 
-        :param job_id: (required)
+        :param job_id: The job's `id`, as returned when the job was started. (required)
         :type job_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -111,7 +111,7 @@ class JobsApi:
     @validate_call
     def cancel_job_with_http_info(
         self,
-        job_id: StrictStr,
+        job_id: Annotated[StrictStr, Field(description="The job's `id`, as returned when the job was started.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -129,7 +129,7 @@ class JobsApi:
 
         Stop a job that has not finished.
 
-        :param job_id: (required)
+        :param job_id: The job's `id`, as returned when the job was started. (required)
         :type job_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -179,7 +179,7 @@ class JobsApi:
     @validate_call
     def cancel_job_without_preload_content(
         self,
-        job_id: StrictStr,
+        job_id: Annotated[StrictStr, Field(description="The job's `id`, as returned when the job was started.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -197,7 +197,7 @@ class JobsApi:
 
         Stop a job that has not finished.
 
-        :param job_id: (required)
+        :param job_id: The job's `id`, as returned when the job was started. (required)
         :type job_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -305,7 +305,7 @@ class JobsApi:
     @validate_call
     def get_job(
         self,
-        job_id: StrictStr,
+        job_id: Annotated[StrictStr, Field(description="The job's `id`, as returned when the job was started.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -323,7 +323,7 @@ class JobsApi:
 
         One job's status and progress.
 
-        :param job_id: (required)
+        :param job_id: The job's `id`, as returned when the job was started. (required)
         :type job_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -373,7 +373,7 @@ class JobsApi:
     @validate_call
     def get_job_with_http_info(
         self,
-        job_id: StrictStr,
+        job_id: Annotated[StrictStr, Field(description="The job's `id`, as returned when the job was started.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -391,7 +391,7 @@ class JobsApi:
 
         One job's status and progress.
 
-        :param job_id: (required)
+        :param job_id: The job's `id`, as returned when the job was started. (required)
         :type job_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -441,7 +441,7 @@ class JobsApi:
     @validate_call
     def get_job_without_preload_content(
         self,
-        job_id: StrictStr,
+        job_id: Annotated[StrictStr, Field(description="The job's `id`, as returned when the job was started.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -459,7 +459,7 @@ class JobsApi:
 
         One job's status and progress.
 
-        :param job_id: (required)
+        :param job_id: The job's `id`, as returned when the job was started. (required)
         :type job_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -567,8 +567,8 @@ class JobsApi:
     @validate_call
     def list_jobs(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -586,9 +586,9 @@ class JobsApi:
 
         This account's jobs, newest first.  Without it the other three routes here were unreachable: a job id was never returned by anything, so there was no way to arrive at one.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -639,8 +639,8 @@ class JobsApi:
     @validate_call
     def list_jobs_with_http_info(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -658,9 +658,9 @@ class JobsApi:
 
         This account's jobs, newest first.  Without it the other three routes here were unreachable: a job id was never returned by anything, so there was no way to arrive at one.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -711,8 +711,8 @@ class JobsApi:
     @validate_call
     def list_jobs_without_preload_content(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -730,9 +730,9 @@ class JobsApi:
 
         This account's jobs, newest first.  Without it the other three routes here were unreachable: a job id was never returned by anything, so there was no way to arrive at one.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -848,7 +848,7 @@ class JobsApi:
     @validate_call
     def retry_job(
         self,
-        job_id: StrictStr,
+        job_id: Annotated[StrictStr, Field(description="The job's `id`, as returned when the job was started.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -866,7 +866,7 @@ class JobsApi:
 
         Return a `failed` or `cancelled` job to `queued`, clearing its progress and error.  `409` from any other status.
 
-        :param job_id: (required)
+        :param job_id: The job's `id`, as returned when the job was started. (required)
         :type job_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -916,7 +916,7 @@ class JobsApi:
     @validate_call
     def retry_job_with_http_info(
         self,
-        job_id: StrictStr,
+        job_id: Annotated[StrictStr, Field(description="The job's `id`, as returned when the job was started.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -934,7 +934,7 @@ class JobsApi:
 
         Return a `failed` or `cancelled` job to `queued`, clearing its progress and error.  `409` from any other status.
 
-        :param job_id: (required)
+        :param job_id: The job's `id`, as returned when the job was started. (required)
         :type job_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -984,7 +984,7 @@ class JobsApi:
     @validate_call
     def retry_job_without_preload_content(
         self,
-        job_id: StrictStr,
+        job_id: Annotated[StrictStr, Field(description="The job's `id`, as returned when the job was started.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1002,7 +1002,7 @@ class JobsApi:
 
         Return a `failed` or `cancelled` job to `queued`, clearing its progress and error.  `409` from any other status.
 
-        :param job_id: (required)
+        :param job_id: The job's `id`, as returned when the job was started. (required)
         :type job_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

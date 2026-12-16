@@ -45,7 +45,7 @@ class BatchesApi:
     @validate_call
     def cancel_batch(
         self,
-        batch_id: StrictStr,
+        batch_id: Annotated[StrictStr, Field(description="The batch's `id`, as returned when the batch was submitted.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -63,7 +63,7 @@ class BatchesApi:
 
         Stop a batch that has not finished.  Items not yet started are cancelled. An item already rendering completes — the work is done and cancelling it would waste it.
 
-        :param batch_id: (required)
+        :param batch_id: The batch's `id`, as returned when the batch was submitted. (required)
         :type batch_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -113,7 +113,7 @@ class BatchesApi:
     @validate_call
     def cancel_batch_with_http_info(
         self,
-        batch_id: StrictStr,
+        batch_id: Annotated[StrictStr, Field(description="The batch's `id`, as returned when the batch was submitted.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -131,7 +131,7 @@ class BatchesApi:
 
         Stop a batch that has not finished.  Items not yet started are cancelled. An item already rendering completes — the work is done and cancelling it would waste it.
 
-        :param batch_id: (required)
+        :param batch_id: The batch's `id`, as returned when the batch was submitted. (required)
         :type batch_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -181,7 +181,7 @@ class BatchesApi:
     @validate_call
     def cancel_batch_without_preload_content(
         self,
-        batch_id: StrictStr,
+        batch_id: Annotated[StrictStr, Field(description="The batch's `id`, as returned when the batch was submitted.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -199,7 +199,7 @@ class BatchesApi:
 
         Stop a batch that has not finished.  Items not yet started are cancelled. An item already rendering completes — the work is done and cancelling it would waste it.
 
-        :param batch_id: (required)
+        :param batch_id: The batch's `id`, as returned when the batch was submitted. (required)
         :type batch_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -582,7 +582,7 @@ class BatchesApi:
     @validate_call
     def download_batch(
         self,
-        batch_id: StrictStr,
+        batch_id: Annotated[StrictStr, Field(description="The batch's `id`, as returned when the batch was submitted.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -600,7 +600,7 @@ class BatchesApi:
 
         Every completed render in the batch, as a ZIP.  `409` until the batch is `completed`. Items that failed are simply absent, so check `failed_items` rather than counting files.
 
-        :param batch_id: (required)
+        :param batch_id: The batch's `id`, as returned when the batch was submitted. (required)
         :type batch_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -650,7 +650,7 @@ class BatchesApi:
     @validate_call
     def download_batch_with_http_info(
         self,
-        batch_id: StrictStr,
+        batch_id: Annotated[StrictStr, Field(description="The batch's `id`, as returned when the batch was submitted.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -668,7 +668,7 @@ class BatchesApi:
 
         Every completed render in the batch, as a ZIP.  `409` until the batch is `completed`. Items that failed are simply absent, so check `failed_items` rather than counting files.
 
-        :param batch_id: (required)
+        :param batch_id: The batch's `id`, as returned when the batch was submitted. (required)
         :type batch_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -718,7 +718,7 @@ class BatchesApi:
     @validate_call
     def download_batch_without_preload_content(
         self,
-        batch_id: StrictStr,
+        batch_id: Annotated[StrictStr, Field(description="The batch's `id`, as returned when the batch was submitted.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -736,7 +736,7 @@ class BatchesApi:
 
         Every completed render in the batch, as a ZIP.  `409` until the batch is `completed`. Items that failed are simply absent, so check `failed_items` rather than counting files.
 
-        :param batch_id: (required)
+        :param batch_id: The batch's `id`, as returned when the batch was submitted. (required)
         :type batch_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -845,7 +845,7 @@ class BatchesApi:
     @validate_call
     def get_batch(
         self,
-        batch_id: StrictStr,
+        batch_id: Annotated[StrictStr, Field(description="The batch's `id`, as returned when the batch was submitted.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -863,7 +863,7 @@ class BatchesApi:
 
         A batch's status and its per-item counts.  The poll surface: `total_items`, `completed_items` and `failed_items` say how far it has got without listing every item.
 
-        :param batch_id: (required)
+        :param batch_id: The batch's `id`, as returned when the batch was submitted. (required)
         :type batch_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -913,7 +913,7 @@ class BatchesApi:
     @validate_call
     def get_batch_with_http_info(
         self,
-        batch_id: StrictStr,
+        batch_id: Annotated[StrictStr, Field(description="The batch's `id`, as returned when the batch was submitted.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -931,7 +931,7 @@ class BatchesApi:
 
         A batch's status and its per-item counts.  The poll surface: `total_items`, `completed_items` and `failed_items` say how far it has got without listing every item.
 
-        :param batch_id: (required)
+        :param batch_id: The batch's `id`, as returned when the batch was submitted. (required)
         :type batch_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -981,7 +981,7 @@ class BatchesApi:
     @validate_call
     def get_batch_without_preload_content(
         self,
-        batch_id: StrictStr,
+        batch_id: Annotated[StrictStr, Field(description="The batch's `id`, as returned when the batch was submitted.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -999,7 +999,7 @@ class BatchesApi:
 
         A batch's status and its per-item counts.  The poll surface: `total_items`, `completed_items` and `failed_items` say how far it has got without listing every item.
 
-        :param batch_id: (required)
+        :param batch_id: The batch's `id`, as returned when the batch was submitted. (required)
         :type batch_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1107,9 +1107,9 @@ class BatchesApi:
     @validate_call
     def list_batch_items(
         self,
-        batch_id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        batch_id: Annotated[StrictStr, Field(description="The batch's `id`, as returned when the batch was submitted.")],
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1127,11 +1127,11 @@ class BatchesApi:
 
         Every item in a batch with its own status, newest first.  Where to look when `failed_items` is not zero: each row carries its error and, once rendered, its `render_id`.
 
-        :param batch_id: (required)
+        :param batch_id: The batch's `id`, as returned when the batch was submitted. (required)
         :type batch_id: str
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1183,9 +1183,9 @@ class BatchesApi:
     @validate_call
     def list_batch_items_with_http_info(
         self,
-        batch_id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        batch_id: Annotated[StrictStr, Field(description="The batch's `id`, as returned when the batch was submitted.")],
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1203,11 +1203,11 @@ class BatchesApi:
 
         Every item in a batch with its own status, newest first.  Where to look when `failed_items` is not zero: each row carries its error and, once rendered, its `render_id`.
 
-        :param batch_id: (required)
+        :param batch_id: The batch's `id`, as returned when the batch was submitted. (required)
         :type batch_id: str
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1259,9 +1259,9 @@ class BatchesApi:
     @validate_call
     def list_batch_items_without_preload_content(
         self,
-        batch_id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        batch_id: Annotated[StrictStr, Field(description="The batch's `id`, as returned when the batch was submitted.")],
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1279,11 +1279,11 @@ class BatchesApi:
 
         Every item in a batch with its own status, newest first.  Where to look when `failed_items` is not zero: each row carries its error and, once rendered, its `render_id`.
 
-        :param batch_id: (required)
+        :param batch_id: The batch's `id`, as returned when the batch was submitted. (required)
         :type batch_id: str
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1403,8 +1403,8 @@ class BatchesApi:
     @validate_call
     def list_batches(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1422,9 +1422,9 @@ class BatchesApi:
 
         Batch jobs on this account, newest first.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1475,8 +1475,8 @@ class BatchesApi:
     @validate_call
     def list_batches_with_http_info(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1494,9 +1494,9 @@ class BatchesApi:
 
         Batch jobs on this account, newest first.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1547,8 +1547,8 @@ class BatchesApi:
     @validate_call
     def list_batches_without_preload_content(
         self,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1566,9 +1566,9 @@ class BatchesApi:
 
         Batch jobs on this account, newest first.
 
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
-        :param cursor:
+        :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

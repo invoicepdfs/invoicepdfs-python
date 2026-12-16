@@ -16,7 +16,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import StrictStr
+from pydantic import Field, StrictStr
+from typing_extensions import Annotated
 from invoicepdfs.models.import_create_request import ImportCreateRequest
 from invoicepdfs.models.import_response import ImportResponse
 
@@ -41,7 +42,7 @@ class ImportsApi:
     @validate_call
     def cancel_import(
         self,
-        import_id: StrictStr,
+        import_id: Annotated[StrictStr, Field(description="The import's `id`, as returned when the file was uploaded.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -59,7 +60,7 @@ class ImportsApi:
 
         Discard an import without creating anything. Only while it is `pending` or `processing`.
 
-        :param import_id: (required)
+        :param import_id: The import's `id`, as returned when the file was uploaded. (required)
         :type import_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -109,7 +110,7 @@ class ImportsApi:
     @validate_call
     def cancel_import_with_http_info(
         self,
-        import_id: StrictStr,
+        import_id: Annotated[StrictStr, Field(description="The import's `id`, as returned when the file was uploaded.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -127,7 +128,7 @@ class ImportsApi:
 
         Discard an import without creating anything. Only while it is `pending` or `processing`.
 
-        :param import_id: (required)
+        :param import_id: The import's `id`, as returned when the file was uploaded. (required)
         :type import_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -177,7 +178,7 @@ class ImportsApi:
     @validate_call
     def cancel_import_without_preload_content(
         self,
-        import_id: StrictStr,
+        import_id: Annotated[StrictStr, Field(description="The import's `id`, as returned when the file was uploaded.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -195,7 +196,7 @@ class ImportsApi:
 
         Discard an import without creating anything. Only while it is `pending` or `processing`.
 
-        :param import_id: (required)
+        :param import_id: The import's `id`, as returned when the file was uploaded. (required)
         :type import_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -303,7 +304,7 @@ class ImportsApi:
     @validate_call
     def confirm_import(
         self,
-        import_id: StrictStr,
+        import_id: Annotated[StrictStr, Field(description="The import's `id`, as returned when the file was uploaded.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -321,7 +322,7 @@ class ImportsApi:
 
         Commit a reviewed import, creating its documents.  Only from `pending` — an import already confirmed or cancelled returns `409`.
 
-        :param import_id: (required)
+        :param import_id: The import's `id`, as returned when the file was uploaded. (required)
         :type import_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -371,7 +372,7 @@ class ImportsApi:
     @validate_call
     def confirm_import_with_http_info(
         self,
-        import_id: StrictStr,
+        import_id: Annotated[StrictStr, Field(description="The import's `id`, as returned when the file was uploaded.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -389,7 +390,7 @@ class ImportsApi:
 
         Commit a reviewed import, creating its documents.  Only from `pending` — an import already confirmed or cancelled returns `409`.
 
-        :param import_id: (required)
+        :param import_id: The import's `id`, as returned when the file was uploaded. (required)
         :type import_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -439,7 +440,7 @@ class ImportsApi:
     @validate_call
     def confirm_import_without_preload_content(
         self,
-        import_id: StrictStr,
+        import_id: Annotated[StrictStr, Field(description="The import's `id`, as returned when the file was uploaded.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -457,7 +458,7 @@ class ImportsApi:
 
         Commit a reviewed import, creating its documents.  Only from `pending` — an import already confirmed or cancelled returns `409`.
 
-        :param import_id: (required)
+        :param import_id: The import's `id`, as returned when the file was uploaded. (required)
         :type import_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -840,7 +841,7 @@ class ImportsApi:
     @validate_call
     def get_import(
         self,
-        import_id: StrictStr,
+        import_id: Annotated[StrictStr, Field(description="The import's `id`, as returned when the file was uploaded.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -858,7 +859,7 @@ class ImportsApi:
 
         An import's status and how many rows it holds.
 
-        :param import_id: (required)
+        :param import_id: The import's `id`, as returned when the file was uploaded. (required)
         :type import_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -908,7 +909,7 @@ class ImportsApi:
     @validate_call
     def get_import_with_http_info(
         self,
-        import_id: StrictStr,
+        import_id: Annotated[StrictStr, Field(description="The import's `id`, as returned when the file was uploaded.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -926,7 +927,7 @@ class ImportsApi:
 
         An import's status and how many rows it holds.
 
-        :param import_id: (required)
+        :param import_id: The import's `id`, as returned when the file was uploaded. (required)
         :type import_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -976,7 +977,7 @@ class ImportsApi:
     @validate_call
     def get_import_without_preload_content(
         self,
-        import_id: StrictStr,
+        import_id: Annotated[StrictStr, Field(description="The import's `id`, as returned when the file was uploaded.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -994,7 +995,7 @@ class ImportsApi:
 
         An import's status and how many rows it holds.
 
-        :param import_id: (required)
+        :param import_id: The import's `id`, as returned when the file was uploaded. (required)
         :type import_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

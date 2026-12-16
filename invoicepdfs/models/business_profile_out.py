@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from invoicepdfs.models.electronic_address import ElectronicAddress
 from invoicepdfs.models.invoice_bank_account_input import InvoiceBankAccountInput
@@ -29,7 +29,7 @@ class BusinessProfileOut(BaseModel):
     """
     BusinessProfileOut
     """ # noqa: E501
-    legal_name: StrictStr
+    legal_name: StrictStr = Field(description="Your registered company name. Printed as the seller's legal name, and as the name too unless `display_name` is set.")
     display_name: Optional[StrictStr] = None
     contact_name: Optional[StrictStr] = None
     email: Optional[StrictStr] = None

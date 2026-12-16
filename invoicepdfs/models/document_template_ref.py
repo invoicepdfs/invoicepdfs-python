@@ -27,7 +27,7 @@ class DocumentTemplateRef(BaseModel):
     """
     DocumentTemplateRef
     """ # noqa: E501
-    id: StrictStr
+    id: StrictStr = Field(description="Which design to print with: a built-in template such as `tpl_modern` or `tpl_classic`, or the `id` of a custom template.")
     version: Optional[Annotated[int, Field(strict=True, ge=1)]] = None
     __properties: ClassVar[List[str]] = ["id", "version"]
 

@@ -42,8 +42,8 @@ class LogsApi:
     @validate_call
     def list_logs(
         self,
-        status: Optional[Annotated[str, Field(strict=True)]] = None,
-        limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
+        status: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="`success` for requests answered below 400, `error` for 400 and above. Omit it for both.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -61,9 +61,9 @@ class LogsApi:
 
         Recent API requests made with your keys, newest first.  Method, path, status, duration and the request and response bodies, so you can see what an integration actually sent rather than what it meant to.  Filter to `success` or `error` with `status`. How long these are kept depends on the plan — `get_usage_limits` reports the retention.
 
-        :param status:
+        :param status: `success` for requests answered below 400, `error` for 400 and above. Omit it for both.
         :type status: str
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -114,8 +114,8 @@ class LogsApi:
     @validate_call
     def list_logs_with_http_info(
         self,
-        status: Optional[Annotated[str, Field(strict=True)]] = None,
-        limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
+        status: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="`success` for requests answered below 400, `error` for 400 and above. Omit it for both.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -133,9 +133,9 @@ class LogsApi:
 
         Recent API requests made with your keys, newest first.  Method, path, status, duration and the request and response bodies, so you can see what an integration actually sent rather than what it meant to.  Filter to `success` or `error` with `status`. How long these are kept depends on the plan — `get_usage_limits` reports the retention.
 
-        :param status:
+        :param status: `success` for requests answered below 400, `error` for 400 and above. Omit it for both.
         :type status: str
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -186,8 +186,8 @@ class LogsApi:
     @validate_call
     def list_logs_without_preload_content(
         self,
-        status: Optional[Annotated[str, Field(strict=True)]] = None,
-        limit: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = None,
+        status: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="`success` for requests answered below 400, `error` for 400 and above. Omit it for both.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -205,9 +205,9 @@ class LogsApi:
 
         Recent API requests made with your keys, newest first.  Method, path, status, duration and the request and response bodies, so you can see what an integration actually sent rather than what it meant to.  Filter to `success` or `error` with `status`. How long these are kept depends on the plan — `get_usage_limits` reports the retention.
 
-        :param status:
+        :param status: `success` for requests answered below 400, `error` for 400 and above. Omit it for both.
         :type status: str
-        :param limit:
+        :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

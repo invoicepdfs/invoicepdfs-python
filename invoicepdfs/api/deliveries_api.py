@@ -16,7 +16,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import StrictStr
+from pydantic import Field, StrictStr
+from typing_extensions import Annotated
 from invoicepdfs.models.delivery_response import DeliveryResponse
 
 from invoicepdfs.api_client import ApiClient, RequestSerialized
@@ -40,7 +41,7 @@ class DeliveriesApi:
     @validate_call
     def get_delivery(
         self,
-        delivery_id: StrictStr,
+        delivery_id: Annotated[StrictStr, Field(description="The delivery's `id`, from the list of deliveries.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -58,7 +59,7 @@ class DeliveriesApi:
 
         One email delivery by id — an email sent to a customer.  Not to be confused with `get_webhook_delivery`, which is an HTTP POST to one of your webhook endpoints.
 
-        :param delivery_id: (required)
+        :param delivery_id: The delivery's `id`, from the list of deliveries. (required)
         :type delivery_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -108,7 +109,7 @@ class DeliveriesApi:
     @validate_call
     def get_delivery_with_http_info(
         self,
-        delivery_id: StrictStr,
+        delivery_id: Annotated[StrictStr, Field(description="The delivery's `id`, from the list of deliveries.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -126,7 +127,7 @@ class DeliveriesApi:
 
         One email delivery by id — an email sent to a customer.  Not to be confused with `get_webhook_delivery`, which is an HTTP POST to one of your webhook endpoints.
 
-        :param delivery_id: (required)
+        :param delivery_id: The delivery's `id`, from the list of deliveries. (required)
         :type delivery_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -176,7 +177,7 @@ class DeliveriesApi:
     @validate_call
     def get_delivery_without_preload_content(
         self,
-        delivery_id: StrictStr,
+        delivery_id: Annotated[StrictStr, Field(description="The delivery's `id`, from the list of deliveries.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -194,7 +195,7 @@ class DeliveriesApi:
 
         One email delivery by id — an email sent to a customer.  Not to be confused with `get_webhook_delivery`, which is an HTTP POST to one of your webhook endpoints.
 
-        :param delivery_id: (required)
+        :param delivery_id: The delivery's `id`, from the list of deliveries. (required)
         :type delivery_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -302,7 +303,7 @@ class DeliveriesApi:
     @validate_call
     def retry_delivery(
         self,
-        delivery_id: StrictStr,
+        delivery_id: Annotated[StrictStr, Field(description="The delivery's `id`, from the list of deliveries.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -320,7 +321,7 @@ class DeliveriesApi:
 
         Queue a fresh delivery copying a failed one.  Returns 202 with the new delivery in `queued`. Transient failures are already retried automatically; this is for after those are exhausted.
 
-        :param delivery_id: (required)
+        :param delivery_id: The delivery's `id`, from the list of deliveries. (required)
         :type delivery_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -370,7 +371,7 @@ class DeliveriesApi:
     @validate_call
     def retry_delivery_with_http_info(
         self,
-        delivery_id: StrictStr,
+        delivery_id: Annotated[StrictStr, Field(description="The delivery's `id`, from the list of deliveries.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -388,7 +389,7 @@ class DeliveriesApi:
 
         Queue a fresh delivery copying a failed one.  Returns 202 with the new delivery in `queued`. Transient failures are already retried automatically; this is for after those are exhausted.
 
-        :param delivery_id: (required)
+        :param delivery_id: The delivery's `id`, from the list of deliveries. (required)
         :type delivery_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -438,7 +439,7 @@ class DeliveriesApi:
     @validate_call
     def retry_delivery_without_preload_content(
         self,
-        delivery_id: StrictStr,
+        delivery_id: Annotated[StrictStr, Field(description="The delivery's `id`, from the list of deliveries.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -456,7 +457,7 @@ class DeliveriesApi:
 
         Queue a fresh delivery copying a failed one.  Returns 202 with the new delivery in `queued`. Transient failures are already retried automatically; this is for after those are exhausted.
 
-        :param delivery_id: (required)
+        :param delivery_id: The delivery's `id`, from the list of deliveries. (required)
         :type delivery_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
