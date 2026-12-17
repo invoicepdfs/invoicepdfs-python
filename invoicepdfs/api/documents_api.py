@@ -334,7 +334,7 @@ class DocumentsApi:
     ) -> DocumentCalculateResponse:
         """Calculate Document
 
-        Compute a document's totals without storing or rendering it.  Use it to show or check a figure before committing to a document — a checkout total, or a sanity check of tax and discounts. It costs no render and stores nothing. Takes the same body as `render_document`, minus the template and output options.  Returns `data.calculation`: `subtotal`, `discount_total`, `document_discount_total`, `tax_total`, `shipping_total` and `total`, each with its currency — the same figures a render prints. Invalid input is a 422 naming the field.
+        Compute a document's totals without saving or rendering it.  Use it to show or check a figure before committing to a document — a checkout total, or a sanity check of tax and discounts. It costs no render and creates no document. Like every API call, the request and response are kept in your account's API log. Takes the same body as `render_document`, minus the template and output options.  Returns `data.calculation`: `subtotal`, `discount_total`, `document_discount_total`, `tax_total`, `shipping_total` and `total`, each with its currency — the same figures a render prints. Invalid input is a 422 naming the field.
 
         :param document_calculate_request: (required)
         :type document_calculate_request: DocumentCalculateRequest
@@ -402,7 +402,7 @@ class DocumentsApi:
     ) -> ApiResponse[DocumentCalculateResponse]:
         """Calculate Document
 
-        Compute a document's totals without storing or rendering it.  Use it to show or check a figure before committing to a document — a checkout total, or a sanity check of tax and discounts. It costs no render and stores nothing. Takes the same body as `render_document`, minus the template and output options.  Returns `data.calculation`: `subtotal`, `discount_total`, `document_discount_total`, `tax_total`, `shipping_total` and `total`, each with its currency — the same figures a render prints. Invalid input is a 422 naming the field.
+        Compute a document's totals without saving or rendering it.  Use it to show or check a figure before committing to a document — a checkout total, or a sanity check of tax and discounts. It costs no render and creates no document. Like every API call, the request and response are kept in your account's API log. Takes the same body as `render_document`, minus the template and output options.  Returns `data.calculation`: `subtotal`, `discount_total`, `document_discount_total`, `tax_total`, `shipping_total` and `total`, each with its currency — the same figures a render prints. Invalid input is a 422 naming the field.
 
         :param document_calculate_request: (required)
         :type document_calculate_request: DocumentCalculateRequest
@@ -470,7 +470,7 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """Calculate Document
 
-        Compute a document's totals without storing or rendering it.  Use it to show or check a figure before committing to a document — a checkout total, or a sanity check of tax and discounts. It costs no render and stores nothing. Takes the same body as `render_document`, minus the template and output options.  Returns `data.calculation`: `subtotal`, `discount_total`, `document_discount_total`, `tax_total`, `shipping_total` and `total`, each with its currency — the same figures a render prints. Invalid input is a 422 naming the field.
+        Compute a document's totals without saving or rendering it.  Use it to show or check a figure before committing to a document — a checkout total, or a sanity check of tax and discounts. It costs no render and creates no document. Like every API call, the request and response are kept in your account's API log. Takes the same body as `render_document`, minus the template and output options.  Returns `data.calculation`: `subtotal`, `discount_total`, `document_discount_total`, `tax_total`, `shipping_total` and `total`, each with its currency — the same figures a render prints. Invalid input is a 422 naming the field.
 
         :param document_calculate_request: (required)
         :type document_calculate_request: DocumentCalculateRequest
@@ -901,7 +901,7 @@ class DocumentsApi:
     ) -> RenderResponse:
         """Create Document Render
 
-        Render a stored document to a PDF, and return a link to download it.  Use it for a document that lives here (created with `create_document`); to render one you hold yourself, without storing it, use `render_document`. A render is also what `send_document` attaches. Each call produces a new PDF and counts one render against the monthly quota; at the limit it is refused with 429 `quota_exceeded`. `format: facturx_pdf` makes a Factur-X / ZUGFeRD invoice, which must pass the e-invoicing rules first.  Returns `data`, the render: its `id`, `status`, `download_url` — signed, so it needs no API key — and `expires_at`, after which the link stops working (`expires_in`, default one hour). An unknown document id is a 404.
+        Render a stored document to a PDF, and return a link to download it.  Use it for a document that lives here (created with `create_document`); to render one you hold yourself, without saving it here, use `render_document`. A render is also what `send_document` attaches. Each call produces a new PDF and counts one render against the monthly quota; at the limit it is refused with 429 `quota_exceeded`. `format: facturx_pdf` makes a Factur-X / ZUGFeRD invoice, which must pass the e-invoicing rules first.  Returns `data`, the render: its `id`, `status`, `download_url` — signed, so it needs no API key — and `expires_at`, after which the link stops working (`expires_in`, default one hour). An unknown document id is a 404.
 
         :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
@@ -977,7 +977,7 @@ class DocumentsApi:
     ) -> ApiResponse[RenderResponse]:
         """Create Document Render
 
-        Render a stored document to a PDF, and return a link to download it.  Use it for a document that lives here (created with `create_document`); to render one you hold yourself, without storing it, use `render_document`. A render is also what `send_document` attaches. Each call produces a new PDF and counts one render against the monthly quota; at the limit it is refused with 429 `quota_exceeded`. `format: facturx_pdf` makes a Factur-X / ZUGFeRD invoice, which must pass the e-invoicing rules first.  Returns `data`, the render: its `id`, `status`, `download_url` — signed, so it needs no API key — and `expires_at`, after which the link stops working (`expires_in`, default one hour). An unknown document id is a 404.
+        Render a stored document to a PDF, and return a link to download it.  Use it for a document that lives here (created with `create_document`); to render one you hold yourself, without saving it here, use `render_document`. A render is also what `send_document` attaches. Each call produces a new PDF and counts one render against the monthly quota; at the limit it is refused with 429 `quota_exceeded`. `format: facturx_pdf` makes a Factur-X / ZUGFeRD invoice, which must pass the e-invoicing rules first.  Returns `data`, the render: its `id`, `status`, `download_url` — signed, so it needs no API key — and `expires_at`, after which the link stops working (`expires_in`, default one hour). An unknown document id is a 404.
 
         :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
@@ -1053,7 +1053,7 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """Create Document Render
 
-        Render a stored document to a PDF, and return a link to download it.  Use it for a document that lives here (created with `create_document`); to render one you hold yourself, without storing it, use `render_document`. A render is also what `send_document` attaches. Each call produces a new PDF and counts one render against the monthly quota; at the limit it is refused with 429 `quota_exceeded`. `format: facturx_pdf` makes a Factur-X / ZUGFeRD invoice, which must pass the e-invoicing rules first.  Returns `data`, the render: its `id`, `status`, `download_url` — signed, so it needs no API key — and `expires_at`, after which the link stops working (`expires_in`, default one hour). An unknown document id is a 404.
+        Render a stored document to a PDF, and return a link to download it.  Use it for a document that lives here (created with `create_document`); to render one you hold yourself, without saving it here, use `render_document`. A render is also what `send_document` attaches. Each call produces a new PDF and counts one render against the monthly quota; at the limit it is refused with 429 `quota_exceeded`. `format: facturx_pdf` makes a Factur-X / ZUGFeRD invoice, which must pass the e-invoicing rules first.  Returns `data`, the render: its `id`, `status`, `download_url` — signed, so it needs no API key — and `expires_at`, after which the link stops working (`expires_in`, default one hour). An unknown document id is a 404.
 
         :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
@@ -3653,7 +3653,7 @@ class DocumentsApi:
     ) -> RenderResponse:
         """Render Document
 
-        Render a document supplied inline to a PDF, storing nothing but the PDF.  Use it when you hold the document yourself: pass the whole document — seller, buyer, line items — in `data` and the design in `template`, with no customer, business profile or stored document needed. To render a document stored here, use `create_document_render`. Each call counts one render against the monthly quota; at the limit it is refused with 429 `quota_exceeded`. Check a body first with `validate_document` or `calculate_document`, which cost nothing.  Returns JSON with the render's `id`, `status`, `download_url` — signed, so it needs no API key — and `expires_at`. Ask for the PDF bytes instead with `output.delivery: \"binary\"` or `Accept: application/pdf`. Invalid input is a 422 naming the field.
+        Render a document supplied inline to a PDF, without saving the document.  Use it when you hold the document yourself: pass the whole document — seller, buyer, line items — in `data` and the design in `template`, with no customer, business profile or stored document needed. To render a document stored here, use `create_document_render`. Each call counts one render against the monthly quota; at the limit it is refused with 429 `quota_exceeded`. Check a body first with `validate_document` or `calculate_document`, which cost nothing.  Returns JSON with the render's `id`, `status`, `download_url` — signed, so it needs no API key — and `expires_at`. Ask for the PDF bytes instead with `output.delivery: \"binary\"` or `Accept: application/pdf`. Invalid input is a 422 naming the field.
 
         :param document_render_request: (required)
         :type document_render_request: DocumentRenderRequest
@@ -3726,7 +3726,7 @@ class DocumentsApi:
     ) -> ApiResponse[RenderResponse]:
         """Render Document
 
-        Render a document supplied inline to a PDF, storing nothing but the PDF.  Use it when you hold the document yourself: pass the whole document — seller, buyer, line items — in `data` and the design in `template`, with no customer, business profile or stored document needed. To render a document stored here, use `create_document_render`. Each call counts one render against the monthly quota; at the limit it is refused with 429 `quota_exceeded`. Check a body first with `validate_document` or `calculate_document`, which cost nothing.  Returns JSON with the render's `id`, `status`, `download_url` — signed, so it needs no API key — and `expires_at`. Ask for the PDF bytes instead with `output.delivery: \"binary\"` or `Accept: application/pdf`. Invalid input is a 422 naming the field.
+        Render a document supplied inline to a PDF, without saving the document.  Use it when you hold the document yourself: pass the whole document — seller, buyer, line items — in `data` and the design in `template`, with no customer, business profile or stored document needed. To render a document stored here, use `create_document_render`. Each call counts one render against the monthly quota; at the limit it is refused with 429 `quota_exceeded`. Check a body first with `validate_document` or `calculate_document`, which cost nothing.  Returns JSON with the render's `id`, `status`, `download_url` — signed, so it needs no API key — and `expires_at`. Ask for the PDF bytes instead with `output.delivery: \"binary\"` or `Accept: application/pdf`. Invalid input is a 422 naming the field.
 
         :param document_render_request: (required)
         :type document_render_request: DocumentRenderRequest
@@ -3799,7 +3799,7 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """Render Document
 
-        Render a document supplied inline to a PDF, storing nothing but the PDF.  Use it when you hold the document yourself: pass the whole document — seller, buyer, line items — in `data` and the design in `template`, with no customer, business profile or stored document needed. To render a document stored here, use `create_document_render`. Each call counts one render against the monthly quota; at the limit it is refused with 429 `quota_exceeded`. Check a body first with `validate_document` or `calculate_document`, which cost nothing.  Returns JSON with the render's `id`, `status`, `download_url` — signed, so it needs no API key — and `expires_at`. Ask for the PDF bytes instead with `output.delivery: \"binary\"` or `Accept: application/pdf`. Invalid input is a 422 naming the field.
+        Render a document supplied inline to a PDF, without saving the document.  Use it when you hold the document yourself: pass the whole document — seller, buyer, line items — in `data` and the design in `template`, with no customer, business profile or stored document needed. To render a document stored here, use `create_document_render`. Each call counts one render against the monthly quota; at the limit it is refused with 429 `quota_exceeded`. Check a body first with `validate_document` or `calculate_document`, which cost nothing.  Returns JSON with the render's `id`, `status`, `download_url` — signed, so it needs no API key — and `expires_at`. Ask for the PDF bytes instead with `output.delivery: \"binary\"` or `Accept: application/pdf`. Invalid input is a 422 naming the field.
 
         :param document_render_request: (required)
         :type document_render_request: DocumentRenderRequest
@@ -4788,7 +4788,7 @@ class DocumentsApi:
     ) -> DocumentValidateResponse:
         """Validate Document
 
-        Check that a document body is well-formed, without pricing, storing or rendering it.  Use it to test a payload before `render_document` — it is the cheapest of the three stateless operations and costs no render. It checks structure and arithmetic inputs: required fields, decimal strings, non-negative quantities. It does not check e-invoicing rules; use `validate_compliance` for those. For the totals, use `calculate_document`.  Returns `data: {\"valid\": true}` when the body is well-formed. When it is not, the answer is a 422 error naming the field and what is wrong with it.
+        Check that a document body is well-formed, without pricing, saving or rendering it.  Use it to test a payload before `render_document` — it is the cheapest of the three stateless operations and costs no render. It checks structure and arithmetic inputs: required fields, decimal strings, non-negative quantities. It does not check e-invoicing rules; use `validate_compliance` for those. For the totals, use `calculate_document`.  Returns `data: {\"valid\": true}` when the body is well-formed. When it is not, the answer is a 422 error naming the field and what is wrong with it.
 
         :param document_validate_request: (required)
         :type document_validate_request: DocumentValidateRequest
@@ -4856,7 +4856,7 @@ class DocumentsApi:
     ) -> ApiResponse[DocumentValidateResponse]:
         """Validate Document
 
-        Check that a document body is well-formed, without pricing, storing or rendering it.  Use it to test a payload before `render_document` — it is the cheapest of the three stateless operations and costs no render. It checks structure and arithmetic inputs: required fields, decimal strings, non-negative quantities. It does not check e-invoicing rules; use `validate_compliance` for those. For the totals, use `calculate_document`.  Returns `data: {\"valid\": true}` when the body is well-formed. When it is not, the answer is a 422 error naming the field and what is wrong with it.
+        Check that a document body is well-formed, without pricing, saving or rendering it.  Use it to test a payload before `render_document` — it is the cheapest of the three stateless operations and costs no render. It checks structure and arithmetic inputs: required fields, decimal strings, non-negative quantities. It does not check e-invoicing rules; use `validate_compliance` for those. For the totals, use `calculate_document`.  Returns `data: {\"valid\": true}` when the body is well-formed. When it is not, the answer is a 422 error naming the field and what is wrong with it.
 
         :param document_validate_request: (required)
         :type document_validate_request: DocumentValidateRequest
@@ -4924,7 +4924,7 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """Validate Document
 
-        Check that a document body is well-formed, without pricing, storing or rendering it.  Use it to test a payload before `render_document` — it is the cheapest of the three stateless operations and costs no render. It checks structure and arithmetic inputs: required fields, decimal strings, non-negative quantities. It does not check e-invoicing rules; use `validate_compliance` for those. For the totals, use `calculate_document`.  Returns `data: {\"valid\": true}` when the body is well-formed. When it is not, the answer is a 422 error naming the field and what is wrong with it.
+        Check that a document body is well-formed, without pricing, saving or rendering it.  Use it to test a payload before `render_document` — it is the cheapest of the three stateless operations and costs no render. It checks structure and arithmetic inputs: required fields, decimal strings, non-negative quantities. It does not check e-invoicing rules; use `validate_compliance` for those. For the totals, use `calculate_document`.  Returns `data: {\"valid\": true}` when the body is well-formed. When it is not, the answer is a 422 error naming the field and what is wrong with it.
 
         :param document_validate_request: (required)
         :type document_validate_request: DocumentValidateRequest
