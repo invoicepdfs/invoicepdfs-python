@@ -19,7 +19,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictStr
 from typing import Optional
 from typing_extensions import Annotated
-from invoicepdfs.models.invoices_list_response import InvoicesListResponse
+from invoicepdfs.models.documents_list_response import DocumentsListResponse
 from invoicepdfs.models.recurring_invoice_create_request import RecurringInvoiceCreateRequest
 from invoicepdfs.models.recurring_invoice_patch_request import RecurringInvoicePatchRequest
 from invoicepdfs.models.recurring_invoice_response import RecurringInvoiceResponse
@@ -860,7 +860,7 @@ class RecurringInvoicesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> InvoicesListResponse:
+    ) -> DocumentsListResponse:
         """List Generated Invoices
 
         List the invoices one schedule has actually issued, newest first.  Use it to see what a schedule has billed so far. These are the documents it produced; `list_recurring_invoices` lists the schedules themselves. Each item is a full document record, the same shape `get_document` returns — number, status, dates and totals — so there is no need to fetch them one by one.  Returns `data`, a page of documents, and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page. An unknown schedule id is a 404.
@@ -904,7 +904,7 @@ class RecurringInvoicesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "InvoicesListResponse",
+            '200': "DocumentsListResponse",
             '422': "ApiErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -936,7 +936,7 @@ class RecurringInvoicesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[InvoicesListResponse]:
+    ) -> ApiResponse[DocumentsListResponse]:
         """List Generated Invoices
 
         List the invoices one schedule has actually issued, newest first.  Use it to see what a schedule has billed so far. These are the documents it produced; `list_recurring_invoices` lists the schedules themselves. Each item is a full document record, the same shape `get_document` returns — number, status, dates and totals — so there is no need to fetch them one by one.  Returns `data`, a page of documents, and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page. An unknown schedule id is a 404.
@@ -980,7 +980,7 @@ class RecurringInvoicesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "InvoicesListResponse",
+            '200': "DocumentsListResponse",
             '422': "ApiErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -1056,7 +1056,7 @@ class RecurringInvoicesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "InvoicesListResponse",
+            '200': "DocumentsListResponse",
             '422': "ApiErrorResponse",
         }
         response_data = self.api_client.call_api(

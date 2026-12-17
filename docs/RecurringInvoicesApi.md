@@ -253,7 +253,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_generated_invoices**
-> InvoicesListResponse list_generated_invoices(recurring_id, limit=limit, cursor=cursor)
+> DocumentsListResponse list_generated_invoices(recurring_id, limit=limit, cursor=cursor)
 
 List Generated Invoices
 
@@ -265,7 +265,7 @@ List the invoices one schedule has actually issued, newest first.  Use it to see
 
 ```python
 import invoicepdfs
-from invoicepdfs.models.invoices_list_response import InvoicesListResponse
+from invoicepdfs.models.documents_list_response import DocumentsListResponse
 from invoicepdfs.rest import ApiException
 from pprint import pprint
 
@@ -315,7 +315,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InvoicesListResponse**](InvoicesListResponse.md)
+[**DocumentsListResponse**](DocumentsListResponse.md)
 
 ### Authorization
 
