@@ -3946,7 +3946,7 @@ class DocumentsApi:
     ) -> DocumentResponse:
         """Restore Document
 
-        Bring an archived document back to `finalized`.
+        Bring an archived document back to the status it was archived from.  A voided document comes back `void` and a paid one `paid`: archiving files a document away, it does not change what happened to it.
 
         :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
@@ -4014,7 +4014,7 @@ class DocumentsApi:
     ) -> ApiResponse[DocumentResponse]:
         """Restore Document
 
-        Bring an archived document back to `finalized`.
+        Bring an archived document back to the status it was archived from.  A voided document comes back `void` and a paid one `paid`: archiving files a document away, it does not change what happened to it.
 
         :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
@@ -4082,7 +4082,7 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """Restore Document
 
-        Bring an archived document back to `finalized`.
+        Bring an archived document back to the status it was archived from.  A voided document comes back `void` and a paid one `paid`: archiving files a document away, it does not change what happened to it.
 
         :param document_id: The document's `id`, as returned when it was created or listed. (required)
         :type document_id: str
