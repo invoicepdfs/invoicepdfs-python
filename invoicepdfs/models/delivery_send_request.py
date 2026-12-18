@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -26,11 +27,11 @@ class DeliverySendRequest(BaseModel):
     """
     DeliverySendRequest
     """ # noqa: E501
-    to: List[StrictStr] = Field(description="Recipient email addresses. Not taken from the customer record, so pass the customer's email here.")
+    to: Annotated[List[StrictStr], Field(min_length=1)] = Field(description="Recipient email addresses. Not taken from the customer record, so pass the customer's email here. `to`, `cc` and `bcc` together hold at most 10 addresses.")
     cc: Optional[List[StrictStr]] = Field(default=None, description="Addresses to copy.")
     bcc: Optional[List[StrictStr]] = Field(default=None, description="Addresses to copy unseen.")
-    subject: Optional[StrictStr] = None
-    message: Optional[StrictStr] = None
+    subject: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
+    message: Optional[Annotated[str, Field(strict=True, max_length=5000)]] = None
     attach_pdf: Optional[StrictBool] = Field(default=True, description="Attach the document's most recent render as a PDF. True needs a render to exist already; false sends the email without one.")
     __properties: ClassVar[List[str]] = ["to", "cc", "bcc", "subject", "message", "attach_pdf"]
 
