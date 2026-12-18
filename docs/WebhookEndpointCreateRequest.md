@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**url** | **str** |  | 
+**url** | **str** | A public https:// URL. Private and local addresses are refused. | 
 **description** | **str** |  | [optional] 
 **events** | **List[str]** |  | 
 

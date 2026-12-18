@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -26,7 +26,7 @@ class WebhookEndpointCreateRequest(BaseModel):
     """
     WebhookEndpointCreateRequest
     """ # noqa: E501
-    url: StrictStr
+    url: StrictStr = Field(description="A public https:// URL. Private and local addresses are refused.")
     description: Optional[StrictStr] = None
     events: List[StrictStr]
     __properties: ClassVar[List[str]] = ["url", "description", "events"]
