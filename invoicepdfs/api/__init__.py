@@ -29,5 +29,4 @@ from invoicepdfs.api.template_versions_api import TemplateVersionsApi
 from invoicepdfs.api.templates_api import TemplatesApi
 from invoicepdfs.api.usage_api import UsageApi
 from invoicepdfs.api.webhooks_api import WebhooksApi
-from invoicepdfs.api.workspaces_api import WorkspacesApi
 
