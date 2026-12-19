@@ -27,12 +27,12 @@ class NumberingSequencePatchRequest(BaseModel):
     """
     NumberingSequencePatchRequest
     """ # noqa: E501
-    name: Optional[StrictStr] = None
-    prefix: Optional[StrictStr] = None
-    date_pattern: Optional[StrictStr] = None
-    padding: Optional[Annotated[int, Field(le=10, strict=True, ge=1)]] = None
-    next_number: Optional[Annotated[int, Field(strict=True, ge=1)]] = None
-    reset: Optional[StrictStr] = None
+    name: Optional[StrictStr] = Field(default=None, description="A label for the sequence, shown when sequences are listed; it is not part of the numbers.")
+    prefix: Optional[StrictStr] = Field(default=None, description="Text at the start of every number, before the date part and counter, such as `INV-`.")
+    date_pattern: Optional[StrictStr] = Field(default=None, description="Text between the prefix and the counter, in which `{YYYY}`, `{YY}` and `{MM}` (braces optional) become the UTC year or month the number is issued in; empty for no date part.")
+    padding: Optional[Annotated[int, Field(le=10, strict=True, ge=1)]] = Field(default=None, description="The counter's minimum number of digits, padded with leading zeros: 5 prints 13 as `00013`.")
+    next_number: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="The counter the next number uses; moving it backwards can reissue a number already used. A `yearly` or `monthly` sequence that has not yet issued a number in the current period still restarts at 1 when it does.")
+    reset: Optional[StrictStr] = Field(default=None, description="When the counter restarts at 1: `never`, `yearly` at the first number of each UTC calendar year, or `monthly` at the first number of each UTC month.")
     __properties: ClassVar[List[str]] = ["name", "prefix", "date_pattern", "padding", "next_number", "reset"]
 
     @field_validator('reset')

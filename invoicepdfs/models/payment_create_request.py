@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -27,8 +27,8 @@ class PaymentCreateRequest(BaseModel):
     """
     PaymentCreateRequest
     """ # noqa: E501
-    amount: StrictStr
-    paid_at: datetime
+    amount: StrictStr = Field(description="The amount received, as a decimal string in major units such as `53.10`. Its currency is always the invoice's, so none is sent.")
+    paid_at: datetime = Field(description="When the payment was received, as an ISO 8601 date-time. Send it in UTC: a UTC offset is dropped rather than converted.")
     method: Optional[StrictStr] = None
     reference: Optional[StrictStr] = None
     notes: Optional[StrictStr] = None

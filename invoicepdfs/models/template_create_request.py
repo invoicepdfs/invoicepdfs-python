@@ -28,9 +28,9 @@ class TemplateCreateRequest(BaseModel):
     """
     TemplateCreateRequest
     """ # noqa: E501
-    name: Annotated[str, Field(min_length=1, strict=True, max_length=256)]
+    name: Annotated[str, Field(min_length=1, strict=True, max_length=256)] = Field(description="A name for the template, shown when templates are listed; it is not printed on documents.")
     description: Optional[StrictStr] = None
-    base_template_id: Optional[StrictStr] = 'tpl_modern'
+    base_template_id: Optional[StrictStr] = Field(default='tpl_modern', description="The built-in design this template adjusts: `tpl_modern` (the default), `tpl_classic`, `tpl_minimal`, `tpl_bold`, `tpl_compact` or `tpl_refined`. Any other id is refused, and it cannot be changed later.")
     config: Optional[TemplateConfig] = None
     __properties: ClassVar[List[str]] = ["name", "description", "base_template_id", "config"]
 

@@ -27,7 +27,7 @@ class ApiKeyPatchRequest(BaseModel):
     """
     ApiKeyPatchRequest
     """ # noqa: E501
-    name: Annotated[str, Field(strict=True, max_length=128)]
+    name: Annotated[str, Field(strict=True, max_length=128)] = Field(description="The key's new label, up to 128 characters. The key itself is unchanged and keeps working.")
     __properties: ClassVar[List[str]] = ["name"]
 
     model_config = ConfigDict(

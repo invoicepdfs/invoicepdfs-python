@@ -37,12 +37,12 @@ class TestWebhookEndpointCreateRequest(unittest.TestCase):
             return WebhookEndpointCreateRequest(
                 url = 'https://example.com/webhooks',
                 description = '',
-                events = ["invoice.created","invoice.paid"]
+                events = ["document.created","document.paid"]
             )
         else:
             return WebhookEndpointCreateRequest(
                 url = 'https://example.com/webhooks',
-                events = ["invoice.created","invoice.paid"],
+                events = ["document.created","document.paid"],
         )
         """
 

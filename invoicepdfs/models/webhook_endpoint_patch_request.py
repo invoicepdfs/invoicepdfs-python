@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -26,10 +26,10 @@ class WebhookEndpointPatchRequest(BaseModel):
     """
     WebhookEndpointPatchRequest
     """ # noqa: E501
-    url: Optional[StrictStr] = None
+    url: Optional[StrictStr] = Field(default=None, description="A public https:// URL to deliver to. Private and local addresses are refused.")
     description: Optional[StrictStr] = None
-    events: Optional[List[StrictStr]] = None
-    is_active: Optional[StrictBool] = None
+    events: Optional[List[StrictStr]] = Field(default=None, description="Event types to deliver here, each matched exactly against an event's `type`, or `*` for every event. Names are not checked; the types sent are `document.created`, `document.finalize`, `document.sent`, `document.paid`, `document.unpaid`, `document.void`, `document.archive`, `document.restore`, `render.queued`, `render.completed`, `render.failed`, `delivery.sent`, `delivery.failed`, `batch.completed`, `batch.failed` and `recurring_invoice.invoice_generated`. Replaces the stored list whole.")
+    is_active: Optional[StrictBool] = Field(default=None, description="false stops new events being delivered here while keeping the endpoint and its history; true resumes.")
     __properties: ClassVar[List[str]] = ["url", "description", "events", "is_active"]
 
     model_config = ConfigDict(

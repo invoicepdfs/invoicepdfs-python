@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **str** |  | [optional] [default to 'default']
+**name** | **str** | A label to tell keys apart in lists, up to 128 characters; it grants nothing. Defaults to &#x60;default&#x60;. | [optional] [default to 'default']
 
 ## Example
 

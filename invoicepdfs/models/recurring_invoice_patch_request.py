@@ -29,12 +29,12 @@ class RecurringInvoicePatchRequest(BaseModel):
     """
     RecurringInvoicePatchRequest
     """ # noqa: E501
-    frequency: Optional[StrictStr] = None
-    interval: Optional[Annotated[int, Field(strict=True, ge=1)]] = None
+    frequency: Optional[StrictStr] = Field(default=None, description="How often an invoice is issued: `daily`, `weekly`, `monthly`, `quarterly` or `yearly`. The occurrence already scheduled is not moved; the new rhythm counts from it.")
+    interval: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="Issue every N periods of the frequency: 2 with `monthly` is every other month. Counts from the occurrence already scheduled, which is not moved.")
     end_date: Optional[date] = None
     max_occurrences: Optional[Annotated[int, Field(strict=True, ge=1)]] = None
     numbering_sequence_id: Optional[StrictStr] = None
-    auto_finalize: Optional[StrictBool] = None
+    auto_finalize: Optional[StrictBool] = Field(default=None, description="true creates each generated invoice as `finalized` rather than `draft`. Nothing is emailed either way.")
     invoice_template: Optional[InvoiceDraftRequest] = None
     __properties: ClassVar[List[str]] = ["frequency", "interval", "end_date", "max_occurrences", "numbering_sequence_id", "auto_finalize", "invoice_template"]
 

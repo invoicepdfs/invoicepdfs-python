@@ -28,7 +28,7 @@ class TemplatePatchRequest(BaseModel):
     """
     TemplatePatchRequest
     """ # noqa: E501
-    name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=256)]] = None
+    name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=256)]] = Field(default=None, description="A name for the template, shown when templates are listed; it is not printed on documents.")
     description: Optional[StrictStr] = None
     config: Optional[TemplateConfig] = None
     __properties: ClassVar[List[str]] = ["name", "description", "config"]

@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **str** |  | [optional] 
+**name** | **str** | A name for the template, shown when templates are listed; it is not printed on documents. | [optional] 
 **description** | **str** |  | [optional] 
 **config** | [**TemplateConfig**](TemplateConfig.md) |  | [optional] 
 

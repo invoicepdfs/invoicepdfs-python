@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -26,7 +26,7 @@ class InvoiceAttachmentCreateRequest(BaseModel):
     """
     InvoiceAttachmentCreateRequest
     """ # noqa: E501
-    file_id: StrictStr
+    file_id: StrictStr = Field(description="The `id` of a file already uploaded to this account (starts `fil_`). The attachment is a record kept with the document; the file is not added to its PDF or to emails.")
     label: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["file_id", "label"]
 

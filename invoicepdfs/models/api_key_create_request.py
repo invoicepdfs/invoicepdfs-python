@@ -27,7 +27,7 @@ class ApiKeyCreateRequest(BaseModel):
     """
     ApiKeyCreateRequest
     """ # noqa: E501
-    name: Optional[Annotated[str, Field(strict=True, max_length=128)]] = 'default'
+    name: Optional[Annotated[str, Field(strict=True, max_length=128)]] = Field(default='default', description="A label to tell keys apart in lists, up to 128 characters; it grants nothing. Defaults to `default`.")
     __properties: ClassVar[List[str]] = ["name"]
 
     model_config = ConfigDict(

@@ -28,7 +28,7 @@ class WebhookEndpointCreateRequest(BaseModel):
     """ # noqa: E501
     url: StrictStr = Field(description="A public https:// URL. Private and local addresses are refused.")
     description: Optional[StrictStr] = None
-    events: List[StrictStr]
+    events: List[StrictStr] = Field(description="Event types to deliver here, each matched exactly against an event's `type`, or `*` for every event. Names are not checked; the types sent are `document.created`, `document.finalize`, `document.sent`, `document.paid`, `document.unpaid`, `document.void`, `document.archive`, `document.restore`, `render.queued`, `render.completed`, `render.failed`, `delivery.sent`, `delivery.failed`, `batch.completed`, `batch.failed` and `recurring_invoice.invoice_generated`.")
     __properties: ClassVar[List[str]] = ["url", "description", "events"]
 
     model_config = ConfigDict(

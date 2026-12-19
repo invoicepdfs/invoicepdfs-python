@@ -29,9 +29,9 @@ class BatchCreateRequest(BaseModel):
     """
     BatchCreateRequest
     """ # noqa: E501
-    operation: Optional[StrictStr] = 'render'
-    items: Annotated[List[BatchItemInput], Field(min_length=1, max_length=500)]
-    template_id: Optional[StrictStr] = 'tpl_modern'
+    operation: Optional[StrictStr] = Field(default='render', description="What to do with each item: `render`, the only value, makes one PDF per item.")
+    items: Annotated[List[BatchItemInput], Field(min_length=1, max_length=500)] = Field(description="The documents to render, 1 to 500. Each one that renders becomes one PDF in the batch's ZIP, named after its `external_id`, or its item id when it has none.")
+    template_id: Optional[StrictStr] = Field(default='tpl_modern', description="The template every item renders with: a built-in id such as `tpl_modern` (the default) or one of your `ctpl_` templates. An unknown id refuses the whole batch.")
     template_version: Optional[Annotated[int, Field(strict=True, ge=1)]] = None
     output: Optional[BatchOutputOptions] = None
     __properties: ClassVar[List[str]] = ["operation", "items", "template_id", "template_version", "output"]

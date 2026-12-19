@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from invoicepdfs.models.tax_category import TaxCategory
 from typing import Optional, Set
@@ -27,11 +27,11 @@ class TaxRatePatchRequest(BaseModel):
     """
     TaxRatePatchRequest
     """ # noqa: E501
-    name: Optional[StrictStr] = None
-    rate: Optional[StrictStr] = None
-    inclusive: Optional[StrictBool] = None
+    name: Optional[StrictStr] = Field(default=None, description="The tax name a document line takes from this rate unless the line gives its own, such as `UK VAT 20%`.")
+    rate: Optional[StrictStr] = Field(default=None, description="The rate as a percent in a decimal string: `20` is 20% and `8.375` is 8.375%, never `0.2`. A line that states its own rate uses that instead.")
+    inclusive: Optional[StrictBool] = Field(default=None, description="Whether the rate is already inside the unit price (true) or added on top of it (false). A line that states its own rate decides this itself.")
     jurisdiction: Optional[StrictStr] = None
-    is_active: Optional[StrictBool] = None
+    is_active: Optional[StrictBool] = Field(default=None, description="false retires the rate: a document line that references it is then refused with 409. Documents already stored are unaffected.")
     category: Optional[TaxCategory] = None
     __properties: ClassVar[List[str]] = ["name", "rate", "inclusive", "jurisdiction", "is_active", "category"]
 
