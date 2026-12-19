@@ -59,7 +59,7 @@ class JobsApi:
     ) -> JobResponse:
         """Cancel Job
 
-        Stop a job that has not finished.
+        Stop a job that has not finished, and the work it tracks.  For a batch job this cancels the batch: items not yet started are cancelled, and an item already rendering completes. `409` once the job has finished.
 
         :param job_id: The job's `id`, as returned when the job was started. (required)
         :type job_id: str
@@ -127,7 +127,7 @@ class JobsApi:
     ) -> ApiResponse[JobResponse]:
         """Cancel Job
 
-        Stop a job that has not finished.
+        Stop a job that has not finished, and the work it tracks.  For a batch job this cancels the batch: items not yet started are cancelled, and an item already rendering completes. `409` once the job has finished.
 
         :param job_id: The job's `id`, as returned when the job was started. (required)
         :type job_id: str
@@ -195,7 +195,7 @@ class JobsApi:
     ) -> RESTResponseType:
         """Cancel Job
 
-        Stop a job that has not finished.
+        Stop a job that has not finished, and the work it tracks.  For a batch job this cancels the batch: items not yet started are cancelled, and an item already rendering completes. `409` once the job has finished.
 
         :param job_id: The job's `id`, as returned when the job was started. (required)
         :type job_id: str
@@ -864,7 +864,7 @@ class JobsApi:
     ) -> JobResponse:
         """Retry Job
 
-        Return a `failed` or `cancelled` job to `queued`, clearing its progress and error.  `409` from any other status.
+        Run again the items of a batch job that did not complete.  Items that completed keep their render and are not charged again; failed and cancelled items return to the queue, and the job to `queued`. Works on a `failed`, `cancelled` or `completed` job with failed items, and is admitted against the monthly quota like a new batch of that size (`429` if it does not fit).  `409` while the batch is still queued or running, while a cancelled batch is still finishing its current item, when every item completed, or for a job with no batch behind it (an import), which has nothing of its own to rerun.
 
         :param job_id: The job's `id`, as returned when the job was started. (required)
         :type job_id: str
@@ -932,7 +932,7 @@ class JobsApi:
     ) -> ApiResponse[JobResponse]:
         """Retry Job
 
-        Return a `failed` or `cancelled` job to `queued`, clearing its progress and error.  `409` from any other status.
+        Run again the items of a batch job that did not complete.  Items that completed keep their render and are not charged again; failed and cancelled items return to the queue, and the job to `queued`. Works on a `failed`, `cancelled` or `completed` job with failed items, and is admitted against the monthly quota like a new batch of that size (`429` if it does not fit).  `409` while the batch is still queued or running, while a cancelled batch is still finishing its current item, when every item completed, or for a job with no batch behind it (an import), which has nothing of its own to rerun.
 
         :param job_id: The job's `id`, as returned when the job was started. (required)
         :type job_id: str
@@ -1000,7 +1000,7 @@ class JobsApi:
     ) -> RESTResponseType:
         """Retry Job
 
-        Return a `failed` or `cancelled` job to `queued`, clearing its progress and error.  `409` from any other status.
+        Run again the items of a batch job that did not complete.  Items that completed keep their render and are not charged again; failed and cancelled items return to the queue, and the job to `queued`. Works on a `failed`, `cancelled` or `completed` job with failed items, and is admitted against the monthly quota like a new batch of that size (`429` if it does not fit).  `409` while the batch is still queued or running, while a cancelled batch is still finishing its current item, when every item completed, or for a job with no batch behind it (an import), which has nothing of its own to rerun.
 
         :param job_id: The job's `id`, as returned when the job was started. (required)
         :type job_id: str
