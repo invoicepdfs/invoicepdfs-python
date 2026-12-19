@@ -97,6 +97,7 @@ from invoicepdfs.models.customer_patch import CustomerPatch
 from invoicepdfs.models.customer_response import CustomerResponse
 from invoicepdfs.models.customers_list_response import CustomersListResponse
 from invoicepdfs.models.deliveries_list_response import DeliveriesListResponse
+from invoicepdfs.models.delivery_email import DeliveryEmail
 from invoicepdfs.models.delivery_out import DeliveryOut
 from invoicepdfs.models.delivery_response import DeliveryResponse
 from invoicepdfs.models.delivery_send_request import DeliverySendRequest
@@ -110,6 +111,11 @@ from invoicepdfs.models.document_create_request import DocumentCreateRequest
 from invoicepdfs.models.document_custom_field_input import DocumentCustomFieldInput
 from invoicepdfs.models.document_discount_input import DocumentDiscountInput
 from invoicepdfs.models.document_invoice_data_input import DocumentInvoiceDataInput
+from invoicepdfs.models.document_issue_out import DocumentIssueOut
+from invoicepdfs.models.document_issue_payee import DocumentIssuePayee
+from invoicepdfs.models.document_issue_request import DocumentIssueRequest
+from invoicepdfs.models.document_issue_response import DocumentIssueResponse
+from invoicepdfs.models.document_issue_step import DocumentIssueStep
 from invoicepdfs.models.document_line_item_input import DocumentLineItemInput
 from invoicepdfs.models.document_line_item_tax_input import DocumentLineItemTaxInput
 from invoicepdfs.models.document_out import DocumentOut

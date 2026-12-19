@@ -82,6 +82,13 @@ class TestDocumentsApi(unittest.TestCase):
         """
         pass
 
+    def test_issue_document(self) -> None:
+        """Test case for issue_document
+
+        Issue Document
+        """
+        pass
+
     def test_list_document_deliveries(self) -> None:
         """Test case for list_document_deliveries
 

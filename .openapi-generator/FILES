@@ -94,6 +94,7 @@ docs/CustomersApi.md
 docs/CustomersListResponse.md
 docs/DeliveriesApi.md
 docs/DeliveriesListResponse.md
+docs/DeliveryEmail.md
 docs/DeliveryOut.md
 docs/DeliveryResponse.md
 docs/DeliverySendRequest.md
@@ -108,6 +109,11 @@ docs/DocumentCreateRequest.md
 docs/DocumentCustomFieldInput.md
 docs/DocumentDiscountInput.md
 docs/DocumentInvoiceDataInput.md
+docs/DocumentIssueOut.md
+docs/DocumentIssuePayee.md
+docs/DocumentIssueRequest.md
+docs/DocumentIssueResponse.md
+docs/DocumentIssueStep.md
 docs/DocumentLineItemInput.md
 docs/DocumentLineItemTaxInput.md
 docs/DocumentOut.md
@@ -385,6 +391,7 @@ invoicepdfs/models/customer_patch.py
 invoicepdfs/models/customer_response.py
 invoicepdfs/models/customers_list_response.py
 invoicepdfs/models/deliveries_list_response.py
+invoicepdfs/models/delivery_email.py
 invoicepdfs/models/delivery_out.py
 invoicepdfs/models/delivery_response.py
 invoicepdfs/models/delivery_send_request.py
@@ -398,6 +405,11 @@ invoicepdfs/models/document_create_request.py
 invoicepdfs/models/document_custom_field_input.py
 invoicepdfs/models/document_discount_input.py
 invoicepdfs/models/document_invoice_data_input.py
+invoicepdfs/models/document_issue_out.py
+invoicepdfs/models/document_issue_payee.py
+invoicepdfs/models/document_issue_request.py
+invoicepdfs/models/document_issue_response.py
+invoicepdfs/models/document_issue_step.py
 invoicepdfs/models/document_line_item_input.py
 invoicepdfs/models/document_line_item_tax_input.py
 invoicepdfs/models/document_out.py
@@ -638,6 +650,7 @@ test/test_customers_api.py
 test/test_customers_list_response.py
 test/test_deliveries_api.py
 test/test_deliveries_list_response.py
+test/test_delivery_email.py
 test/test_delivery_out.py
 test/test_delivery_response.py
 test/test_delivery_send_request.py
@@ -652,6 +665,11 @@ test/test_document_create_request.py
 test/test_document_custom_field_input.py
 test/test_document_discount_input.py
 test/test_document_invoice_data_input.py
+test/test_document_issue_out.py
+test/test_document_issue_payee.py
+test/test_document_issue_request.py
+test/test_document_issue_response.py
+test/test_document_issue_step.py
 test/test_document_line_item_input.py
 test/test_document_line_item_tax_input.py
 test/test_document_out.py
