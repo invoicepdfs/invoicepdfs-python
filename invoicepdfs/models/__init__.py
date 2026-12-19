@@ -138,10 +138,6 @@ from invoicepdfs.models.electronic_address import ElectronicAddress
 from invoicepdfs.models.file_out import FileOut
 from invoicepdfs.models.file_response import FileResponse
 from invoicepdfs.models.health_response import HealthResponse
-from invoicepdfs.models.import_create_request import ImportCreateRequest
-from invoicepdfs.models.import_out import ImportOut
-from invoicepdfs.models.import_response import ImportResponse
-from invoicepdfs.models.import_status import ImportStatus
 from invoicepdfs.models.invoice_attachment_create_request import InvoiceAttachmentCreateRequest
 from invoicepdfs.models.invoice_attachment_out import InvoiceAttachmentOut
 from invoicepdfs.models.invoice_attachment_response import InvoiceAttachmentResponse

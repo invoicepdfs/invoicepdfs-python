@@ -139,11 +139,6 @@ docs/FileResponse.md
 docs/FilesApi.md
 docs/HealthApi.md
 docs/HealthResponse.md
-docs/ImportCreateRequest.md
-docs/ImportOut.md
-docs/ImportResponse.md
-docs/ImportStatus.md
-docs/ImportsApi.md
 docs/InvoiceAttachmentCreateRequest.md
 docs/InvoiceAttachmentOut.md
 docs/InvoiceAttachmentResponse.md
@@ -279,7 +274,6 @@ invoicepdfs/api/document_attachments_api.py
 invoicepdfs/api/documents_api.py
 invoicepdfs/api/files_api.py
 invoicepdfs/api/health_api.py
-invoicepdfs/api/imports_api.py
 invoicepdfs/api/jobs_api.py
 invoicepdfs/api/logs_api.py
 invoicepdfs/api/numbering_sequences_api.py
@@ -422,10 +416,6 @@ invoicepdfs/models/electronic_address.py
 invoicepdfs/models/file_out.py
 invoicepdfs/models/file_response.py
 invoicepdfs/models/health_response.py
-invoicepdfs/models/import_create_request.py
-invoicepdfs/models/import_out.py
-invoicepdfs/models/import_response.py
-invoicepdfs/models/import_status.py
 invoicepdfs/models/invoice_attachment_create_request.py
 invoicepdfs/models/invoice_attachment_out.py
 invoicepdfs/models/invoice_attachment_response.py
@@ -677,11 +667,6 @@ test/test_file_response.py
 test/test_files_api.py
 test/test_health_api.py
 test/test_health_response.py
-test/test_import_create_request.py
-test/test_import_out.py
-test/test_import_response.py
-test/test_import_status.py
-test/test_imports_api.py
 test/test_invoice_attachment_create_request.py
 test/test_invoice_attachment_out.py
 test/test_invoice_attachment_response.py
