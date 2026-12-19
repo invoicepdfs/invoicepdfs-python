@@ -45,7 +45,9 @@ class TestBatchOut(unittest.TestCase):
                 failed_items = 56,
                 created_at = '',
                 updated_at = '',
-                completed_at = ''
+                completed_at = '',
+                download_url = '',
+                expires_at = ''
             )
         else:
             return BatchOut(

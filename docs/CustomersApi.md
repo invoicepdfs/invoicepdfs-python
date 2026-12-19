@@ -253,11 +253,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_customers**
-> CustomersListResponse list_customers(limit=limit, cursor=cursor)
+> CustomersListResponse list_customers(limit=limit, cursor=cursor, search=search)
 
 List Customers
 
-List the people and companies you bill, newest first.  Use it to find a customer's `id` before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, `get_customer` is cheaper.  Returns `data`, a page of full customer records — the same shape `get_customer` returns — and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
+List the people and companies you bill, newest first.  Use it to find a customer's `id` before creating a document or schedule for them, or to check whether a customer already exists before creating one — pass `search` with their name or email rather than paging through them all. For a single customer whose id you know, `get_customer` is cheaper.  Returns `data`, a page of full customer records — the same shape `get_customer` returns — and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
 
 ### Example
 
@@ -291,10 +291,11 @@ with invoicepdfs.ApiClient(configuration) as api_client:
     api_instance = invoicepdfs.CustomersApi(api_client)
     limit = 50 # int | How many items to return in this page. Fewer come back on the last page. (optional) (default to 50)
     cursor = 'cursor_example' # str | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional)
+    search = 'search_example' # str | Only customers whose name, contact name, email or tax id contains this text, ignoring case — `acme` finds `Acme Corp` and `billing@acme.com`. Use it to check whether a customer exists before creating one. Omit it to list every customer. (optional)
 
     try:
         # List Customers
-        api_response = api_instance.list_customers(limit=limit, cursor=cursor)
+        api_response = api_instance.list_customers(limit=limit, cursor=cursor, search=search)
         print("The response of CustomersApi->list_customers:\n")
         pprint(api_response)
     except Exception as e:
@@ -310,6 +311,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **limit** | **int**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50]
  **cursor** | **str**| Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] 
+ **search** | **str**| Only customers whose name, contact name, email or tax id contains this text, ignoring case — &#x60;acme&#x60; finds &#x60;Acme Corp&#x60; and &#x60;billing@acme.com&#x60;. Use it to check whether a customer exists before creating one. Omit it to list every customer. | [optional] 
 
 ### Return type
 

@@ -865,6 +865,7 @@ class BusinessProfilesApi:
         self,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
         cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
+        search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="Only profiles whose name, legal name, email or tax id contains this text, ignoring case. Use it to check whether a profile exists before creating one. Omit it to list every profile.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -880,12 +881,14 @@ class BusinessProfilesApi:
     ) -> BusinessProfilesListResponse:
         """List Business Profiles
 
-        List the identities you issue documents as — the seller side — newest first.  Use it to find the `business_profile_id` that creating a document or a recurring schedule needs; create one with `create_business_profile` if the list is empty. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns `data`, a page of full profiles (legal name, tax id, address, bank account, electronic address), and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
+        List the identities you issue documents as — the seller side — newest first.  Use it to find the `business_profile_id` that creating a document or a recurring schedule needs; create one with `create_business_profile` if the list is empty, and `search` by name to find a particular one. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns `data`, a page of full profiles (legal name, tax id, address, bank account, electronic address), and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
 
         :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
         :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
+        :param search: Only profiles whose name, legal name, email or tax id contains this text, ignoring case. Use it to check whether a profile exists before creating one. Omit it to list every profile.
+        :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -911,6 +914,7 @@ class BusinessProfilesApi:
         _param = self._list_business_profiles_serialize(
             limit=limit,
             cursor=cursor,
+            search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -937,6 +941,7 @@ class BusinessProfilesApi:
         self,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
         cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
+        search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="Only profiles whose name, legal name, email or tax id contains this text, ignoring case. Use it to check whether a profile exists before creating one. Omit it to list every profile.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -952,12 +957,14 @@ class BusinessProfilesApi:
     ) -> ApiResponse[BusinessProfilesListResponse]:
         """List Business Profiles
 
-        List the identities you issue documents as — the seller side — newest first.  Use it to find the `business_profile_id` that creating a document or a recurring schedule needs; create one with `create_business_profile` if the list is empty. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns `data`, a page of full profiles (legal name, tax id, address, bank account, electronic address), and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
+        List the identities you issue documents as — the seller side — newest first.  Use it to find the `business_profile_id` that creating a document or a recurring schedule needs; create one with `create_business_profile` if the list is empty, and `search` by name to find a particular one. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns `data`, a page of full profiles (legal name, tax id, address, bank account, electronic address), and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
 
         :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
         :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
+        :param search: Only profiles whose name, legal name, email or tax id contains this text, ignoring case. Use it to check whether a profile exists before creating one. Omit it to list every profile.
+        :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -983,6 +990,7 @@ class BusinessProfilesApi:
         _param = self._list_business_profiles_serialize(
             limit=limit,
             cursor=cursor,
+            search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1009,6 +1017,7 @@ class BusinessProfilesApi:
         self,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="How many items to return in this page. Fewer come back on the last page.")] = None,
         cursor: Annotated[Optional[StrictStr], Field(description="Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.")] = None,
+        search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="Only profiles whose name, legal name, email or tax id contains this text, ignoring case. Use it to check whether a profile exists before creating one. Omit it to list every profile.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1024,12 +1033,14 @@ class BusinessProfilesApi:
     ) -> RESTResponseType:
         """List Business Profiles
 
-        List the identities you issue documents as — the seller side — newest first.  Use it to find the `business_profile_id` that creating a document or a recurring schedule needs; create one with `create_business_profile` if the list is empty. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns `data`, a page of full profiles (legal name, tax id, address, bank account, electronic address), and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
+        List the identities you issue documents as — the seller side — newest first.  Use it to find the `business_profile_id` that creating a document or a recurring schedule needs; create one with `create_business_profile` if the list is empty, and `search` by name to find a particular one. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns `data`, a page of full profiles (legal name, tax id, address, bank account, electronic address), and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
 
         :param limit: How many items to return in this page. Fewer come back on the last page.
         :type limit: int
         :param cursor: Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
         :type cursor: str
+        :param search: Only profiles whose name, legal name, email or tax id contains this text, ignoring case. Use it to check whether a profile exists before creating one. Omit it to list every profile.
+        :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1055,6 +1066,7 @@ class BusinessProfilesApi:
         _param = self._list_business_profiles_serialize(
             limit=limit,
             cursor=cursor,
+            search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1076,6 +1088,7 @@ class BusinessProfilesApi:
         self,
         limit,
         cursor,
+        search,
         _request_auth,
         _content_type,
         _headers,
@@ -1103,6 +1116,10 @@ class BusinessProfilesApi:
         if cursor is not None:
             
             _query_params.append(('cursor', cursor))
+            
+        if search is not None:
+            
+            _query_params.append(('search', search))
             
         # process the header parameters
         # process the form parameters

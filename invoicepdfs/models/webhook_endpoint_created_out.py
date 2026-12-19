@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -33,8 +33,20 @@ class WebhookEndpointCreatedOut(BaseModel):
     is_active: StrictBool
     created_at: StrictStr
     updated_at: StrictStr
-    secret: StrictStr
-    __properties: ClassVar[List[str]] = ["id", "url", "description", "events", "is_active", "created_at", "updated_at", "secret"]
+    secret: Optional[StrictStr]
+    secret_delivery: Optional[StrictStr] = Field(default='response', description="Where the signing secret is: `response` — in `secret`, above; `dashboard` — withheld from a connector sign-in, and shown by rotating the secret on the dashboard's Webhooks page; `api_key` — withheld, and obtained by rotating it with an API key.")
+    secret_note: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["id", "url", "description", "events", "is_active", "created_at", "updated_at", "secret", "secret_delivery", "secret_note"]
+
+    @field_validator('secret_delivery')
+    def secret_delivery_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['response', 'dashboard', 'api_key']):
+            raise ValueError("must be one of enum values ('response', 'dashboard', 'api_key')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -80,6 +92,16 @@ class WebhookEndpointCreatedOut(BaseModel):
         if self.description is None and "description" in self.model_fields_set:
             _dict['description'] = None
 
+        # set to None if secret (nullable) is None
+        # and model_fields_set contains the field
+        if self.secret is None and "secret" in self.model_fields_set:
+            _dict['secret'] = None
+
+        # set to None if secret_note (nullable) is None
+        # and model_fields_set contains the field
+        if self.secret_note is None and "secret_note" in self.model_fields_set:
+            _dict['secret_note'] = None
+
         return _dict
 
     @classmethod
@@ -99,7 +121,9 @@ class WebhookEndpointCreatedOut(BaseModel):
             "is_active": obj.get("is_active"),
             "created_at": obj.get("created_at"),
             "updated_at": obj.get("updated_at"),
-            "secret": obj.get("secret")
+            "secret": obj.get("secret"),
+            "secret_delivery": obj.get("secret_delivery") if obj.get("secret_delivery") is not None else 'response',
+            "secret_note": obj.get("secret_note")
         })
         return _obj
 

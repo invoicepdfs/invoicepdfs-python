@@ -583,6 +583,7 @@ class BatchesApi:
     def download_batch(
         self,
         batch_id: Annotated[StrictStr, Field(description="The batch's `id`, as returned when the batch was submitted.")],
+        token: Annotated[Optional[StrictStr], Field(description="The signature from this batch's `download_url`. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -598,10 +599,12 @@ class BatchesApi:
     ) -> bytearray:
         """Download Batch
 
-        Every completed render in the batch, as a ZIP.  `409` until the batch is `completed`. Items that failed are simply absent, so check `failed_items` rather than counting files.
+        Every completed render in the batch, as a ZIP, by signature or by API key.  `409` until the batch is `completed`. Items that failed are simply absent, so check `failed_items` rather than counting files. The signed `download_url` on a completed batch reaches this without an API key; as with a render, the signature is checked before the batch is looked up, so a forged link cannot tell a real batch id from an invented one.
 
         :param batch_id: The batch's `id`, as returned when the batch was submitted. (required)
         :type batch_id: str
+        :param token: The signature from this batch's `download_url`. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally.
+        :type token: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -626,6 +629,7 @@ class BatchesApi:
 
         _param = self._download_batch_serialize(
             batch_id=batch_id,
+            token=token,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -651,6 +655,7 @@ class BatchesApi:
     def download_batch_with_http_info(
         self,
         batch_id: Annotated[StrictStr, Field(description="The batch's `id`, as returned when the batch was submitted.")],
+        token: Annotated[Optional[StrictStr], Field(description="The signature from this batch's `download_url`. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -666,10 +671,12 @@ class BatchesApi:
     ) -> ApiResponse[bytearray]:
         """Download Batch
 
-        Every completed render in the batch, as a ZIP.  `409` until the batch is `completed`. Items that failed are simply absent, so check `failed_items` rather than counting files.
+        Every completed render in the batch, as a ZIP, by signature or by API key.  `409` until the batch is `completed`. Items that failed are simply absent, so check `failed_items` rather than counting files. The signed `download_url` on a completed batch reaches this without an API key; as with a render, the signature is checked before the batch is looked up, so a forged link cannot tell a real batch id from an invented one.
 
         :param batch_id: The batch's `id`, as returned when the batch was submitted. (required)
         :type batch_id: str
+        :param token: The signature from this batch's `download_url`. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally.
+        :type token: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -694,6 +701,7 @@ class BatchesApi:
 
         _param = self._download_batch_serialize(
             batch_id=batch_id,
+            token=token,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -719,6 +727,7 @@ class BatchesApi:
     def download_batch_without_preload_content(
         self,
         batch_id: Annotated[StrictStr, Field(description="The batch's `id`, as returned when the batch was submitted.")],
+        token: Annotated[Optional[StrictStr], Field(description="The signature from this batch's `download_url`. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -734,10 +743,12 @@ class BatchesApi:
     ) -> RESTResponseType:
         """Download Batch
 
-        Every completed render in the batch, as a ZIP.  `409` until the batch is `completed`. Items that failed are simply absent, so check `failed_items` rather than counting files.
+        Every completed render in the batch, as a ZIP, by signature or by API key.  `409` until the batch is `completed`. Items that failed are simply absent, so check `failed_items` rather than counting files. The signed `download_url` on a completed batch reaches this without an API key; as with a render, the signature is checked before the batch is looked up, so a forged link cannot tell a real batch id from an invented one.
 
         :param batch_id: The batch's `id`, as returned when the batch was submitted. (required)
         :type batch_id: str
+        :param token: The signature from this batch's `download_url`. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally.
+        :type token: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -762,6 +773,7 @@ class BatchesApi:
 
         _param = self._download_batch_serialize(
             batch_id=batch_id,
+            token=token,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -782,6 +794,7 @@ class BatchesApi:
     def _download_batch_serialize(
         self,
         batch_id,
+        token,
         _request_auth,
         _content_type,
         _headers,
@@ -804,6 +817,10 @@ class BatchesApi:
         if batch_id is not None:
             _path_params['batch_id'] = batch_id
         # process the query parameters
+        if token is not None:
+            
+            _query_params.append(('token', token))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -861,7 +878,7 @@ class BatchesApi:
     ) -> BatchResponse:
         """Get Batch
 
-        A batch's status and its per-item counts.  The poll surface: `total_items`, `completed_items` and `failed_items` say how far it has got without listing every item.
+        A batch's status and its per-item counts.  The poll surface: `total_items`, `completed_items` and `failed_items` say how far it has got without listing every item. Once `completed`, `download_url` is a signed link to the ZIP of its PDFs that needs no API key — something to hand to a person — valid until `expires_at`.
 
         :param batch_id: The batch's `id`, as returned when the batch was submitted. (required)
         :type batch_id: str
@@ -929,7 +946,7 @@ class BatchesApi:
     ) -> ApiResponse[BatchResponse]:
         """Get Batch
 
-        A batch's status and its per-item counts.  The poll surface: `total_items`, `completed_items` and `failed_items` say how far it has got without listing every item.
+        A batch's status and its per-item counts.  The poll surface: `total_items`, `completed_items` and `failed_items` say how far it has got without listing every item. Once `completed`, `download_url` is a signed link to the ZIP of its PDFs that needs no API key — something to hand to a person — valid until `expires_at`.
 
         :param batch_id: The batch's `id`, as returned when the batch was submitted. (required)
         :type batch_id: str
@@ -997,7 +1014,7 @@ class BatchesApi:
     ) -> RESTResponseType:
         """Get Batch
 
-        A batch's status and its per-item counts.  The poll surface: `total_items`, `completed_items` and `failed_items` say how far it has got without listing every item.
+        A batch's status and its per-item counts.  The poll surface: `total_items`, `completed_items` and `failed_items` say how far it has got without listing every item. Once `completed`, `download_url` is a signed link to the ZIP of its PDFs that needs no API key — something to hand to a person — valid until `expires_at`.
 
         :param batch_id: The batch's `id`, as returned when the batch was submitted. (required)
         :type batch_id: str

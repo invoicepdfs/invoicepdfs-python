@@ -35,11 +35,17 @@ class TestWebhookSecretResponse(unittest.TestCase):
         model = WebhookSecretResponse()
         if include_optional:
             return WebhookSecretResponse(
-                data = { }
+                data = invoicepdfs.models.webhook_secret_out.WebhookSecretOut(
+                    secret = '', 
+                    secret_delivery = 'response', 
+                    secret_note = '', )
             )
         else:
             return WebhookSecretResponse(
-                data = { },
+                data = invoicepdfs.models.webhook_secret_out.WebhookSecretOut(
+                    secret = '', 
+                    secret_delivery = 'response', 
+                    secret_note = '', ),
         )
         """
 

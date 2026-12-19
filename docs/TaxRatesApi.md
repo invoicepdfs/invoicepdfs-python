@@ -250,7 +250,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_tax_rates**
-> TaxRatesListResponse list_tax_rates(limit=limit, cursor=cursor)
+> TaxRatesListResponse list_tax_rates(limit=limit, cursor=cursor, search=search)
 
 List Tax Rates
 
@@ -288,10 +288,11 @@ with invoicepdfs.ApiClient(configuration) as api_client:
     api_instance = invoicepdfs.TaxRatesApi(api_client)
     limit = 50 # int | How many items to return in this page. Fewer come back on the last page. (optional) (default to 50)
     cursor = 'cursor_example' # str | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional)
+    search = 'search_example' # str | Only tax rates whose name or jurisdiction contains this text, ignoring case — `vat` finds `UK VAT 20%`. Omit it to list every rate. (optional)
 
     try:
         # List Tax Rates
-        api_response = api_instance.list_tax_rates(limit=limit, cursor=cursor)
+        api_response = api_instance.list_tax_rates(limit=limit, cursor=cursor, search=search)
         print("The response of TaxRatesApi->list_tax_rates:\n")
         pprint(api_response)
     except Exception as e:
@@ -307,6 +308,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **limit** | **int**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50]
  **cursor** | **str**| Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] 
+ **search** | **str**| Only tax rates whose name or jurisdiction contains this text, ignoring case — &#x60;vat&#x60; finds &#x60;UK VAT 20%&#x60;. Omit it to list every rate. | [optional] 
 
 ### Return type
 

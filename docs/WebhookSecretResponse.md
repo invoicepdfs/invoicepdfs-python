@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | **Dict[str, object]** |  | 
+**data** | [**WebhookSecretOut**](WebhookSecretOut.md) |  | 
 
 ## Example
 

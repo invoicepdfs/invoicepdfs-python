@@ -259,6 +259,7 @@ docs/WebhookEndpointOut.md
 docs/WebhookEndpointPatchRequest.md
 docs/WebhookEndpointResponse.md
 docs/WebhookEndpointsListResponse.md
+docs/WebhookSecretOut.md
 docs/WebhookSecretResponse.md
 docs/WebhooksApi.md
 docs/WorkspaceCreateRequest.md
@@ -539,6 +540,7 @@ invoicepdfs/models/webhook_endpoint_out.py
 invoicepdfs/models/webhook_endpoint_patch_request.py
 invoicepdfs/models/webhook_endpoint_response.py
 invoicepdfs/models/webhook_endpoints_list_response.py
+invoicepdfs/models/webhook_secret_out.py
 invoicepdfs/models/webhook_secret_response.py
 invoicepdfs/models/workspace_create_request.py
 invoicepdfs/models/workspace_member_create_request.py
@@ -815,6 +817,7 @@ test/test_webhook_endpoint_out.py
 test/test_webhook_endpoint_patch_request.py
 test/test_webhook_endpoint_response.py
 test/test_webhook_endpoints_list_response.py
+test/test_webhook_secret_out.py
 test/test_webhook_secret_response.py
 test/test_webhooks_api.py
 test/test_workspace_create_request.py

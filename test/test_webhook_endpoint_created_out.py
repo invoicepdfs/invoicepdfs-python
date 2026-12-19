@@ -44,7 +44,9 @@ class TestWebhookEndpointCreatedOut(unittest.TestCase):
                 is_active = True,
                 created_at = '',
                 updated_at = '',
-                secret = ''
+                secret = '',
+                secret_delivery = 'response',
+                secret_note = ''
             )
         else:
             return WebhookEndpointCreatedOut(

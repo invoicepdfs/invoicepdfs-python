@@ -36,7 +36,7 @@ class TestDocumentCreateRequest(unittest.TestCase):
         if include_optional:
             return DocumentCreateRequest(
                 document_type = 'invoice',
-                number = 'INV-2026-001',
+                number = '',
                 issue_date = 'Mon Jul 20 00:00:00 UTC 2026',
                 due_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 currency = 'USD',
@@ -128,7 +128,6 @@ class TestDocumentCreateRequest(unittest.TestCase):
             )
         else:
             return DocumentCreateRequest(
-                number = 'INV-2026-001',
                 issue_date = 'Mon Jul 20 00:00:00 UTC 2026',
                 currency = 'USD',
                 business_profile_id = 'biz_01ABC',

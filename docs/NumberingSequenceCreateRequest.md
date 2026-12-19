@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** |  | 
-**document_type** | **str** |  | [optional] [default to 'invoice']
+**document_type** | **str** | The document type this sequence numbers. A document created without a &#x60;number&#x60; takes its number from the oldest sequence of its type. | [optional] [default to 'invoice']
 **prefix** | **str** |  | [optional] [default to 'INV-']
 **date_pattern** | **str** |  | [optional] [default to '{YYYY}-']
 **padding** | **int** |  | [optional] [default to 5]

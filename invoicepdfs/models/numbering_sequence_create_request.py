@@ -28,7 +28,7 @@ class NumberingSequenceCreateRequest(BaseModel):
     NumberingSequenceCreateRequest
     """ # noqa: E501
     name: StrictStr
-    document_type: Optional[StrictStr] = 'invoice'
+    document_type: Optional[StrictStr] = Field(default='invoice', description="The document type this sequence numbers. A document created without a `number` takes its number from the oldest sequence of its type.")
     prefix: Optional[StrictStr] = 'INV-'
     date_pattern: Optional[StrictStr] = '{YYYY}-'
     padding: Optional[Annotated[int, Field(le=10, strict=True, ge=1)]] = 5
@@ -42,8 +42,8 @@ class NumberingSequenceCreateRequest(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['invoice', 'credit_note']):
-            raise ValueError("must be one of enum values ('invoice', 'credit_note')")
+        if value not in set(['invoice', 'credit_note', 'debit_note', 'quote', 'receipt', 'proforma', 'purchase_order', 'delivery_note']):
+            raise ValueError("must be one of enum values ('invoice', 'credit_note', 'debit_note', 'quote', 'receipt', 'proforma', 'purchase_order', 'delivery_note')")
         return value
 
     @field_validator('reset')

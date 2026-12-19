@@ -38,7 +38,7 @@ class DocumentCreateRequest(BaseModel):
     DocumentCreateRequest
     """ # noqa: E501
     document_type: Optional[StrictStr] = Field(default='invoice', description="Which kind of document: `invoice`, `credit_note`, `debit_note`, `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`. Types differ in title, numbering and lifecycle, not in the shape of the data.")
-    number: StrictStr = Field(description="The document number as printed, such as `INV-2026-001`. Unique within your account: a number another document already holds is refused with 409.")
+    number: Optional[StrictStr] = None
     issue_date: date = Field(description="The date the document is issued, `YYYY-MM-DD`.")
     due_date: Optional[date] = None
     currency: Annotated[str, Field(min_length=3, strict=True, max_length=3)] = Field(description="Three-letter ISO 4217 code, such as `USD` or `EUR`. Every amount on the document is in this currency.")
@@ -158,6 +158,11 @@ class DocumentCreateRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of branding
         if self.branding:
             _dict['branding'] = self.branding.to_dict()
+        # set to None if number (nullable) is None
+        # and model_fields_set contains the field
+        if self.number is None and "number" in self.model_fields_set:
+            _dict['number'] = None
+
         # set to None if due_date (nullable) is None
         # and model_fields_set contains the field
         if self.due_date is None and "due_date" in self.model_fields_set:

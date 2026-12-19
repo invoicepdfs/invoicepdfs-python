@@ -16,6 +16,8 @@ Name | Type | Description | Notes
 **created_at** | **str** |  | 
 **updated_at** | **str** |  | 
 **completed_at** | **str** |  | [optional] 
+**download_url** | **str** |  | [optional] 
+**expires_at** | **str** |  | [optional] 
 
 ## Example
 

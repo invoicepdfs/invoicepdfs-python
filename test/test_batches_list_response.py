@@ -47,7 +47,9 @@ class TestBatchesListResponse(unittest.TestCase):
                         failed_items = 56, 
                         created_at = '', 
                         updated_at = '', 
-                        completed_at = '', )
+                        completed_at = '', 
+                        download_url = '', 
+                        expires_at = '', )
                     ],
                 pagination = invoicepdfs.models.cursor_pagination.CursorPagination(
                     has_more = True, 
@@ -67,7 +69,9 @@ class TestBatchesListResponse(unittest.TestCase):
                         failed_items = 56, 
                         created_at = '', 
                         updated_at = '', 
-                        completed_at = '', )
+                        completed_at = '', 
+                        download_url = '', 
+                        expires_at = '', )
                     ],
         )
         """

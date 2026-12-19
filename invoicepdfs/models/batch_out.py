@@ -38,7 +38,9 @@ class BatchOut(BaseModel):
     created_at: StrictStr
     updated_at: StrictStr
     completed_at: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["id", "status", "operation", "template_id", "template_version", "total_items", "completed_items", "failed_items", "created_at", "updated_at", "completed_at"]
+    download_url: Optional[StrictStr] = None
+    expires_at: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["id", "status", "operation", "template_id", "template_version", "total_items", "completed_items", "failed_items", "created_at", "updated_at", "completed_at", "download_url", "expires_at"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -89,6 +91,16 @@ class BatchOut(BaseModel):
         if self.completed_at is None and "completed_at" in self.model_fields_set:
             _dict['completed_at'] = None
 
+        # set to None if download_url (nullable) is None
+        # and model_fields_set contains the field
+        if self.download_url is None and "download_url" in self.model_fields_set:
+            _dict['download_url'] = None
+
+        # set to None if expires_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.expires_at is None and "expires_at" in self.model_fields_set:
+            _dict['expires_at'] = None
+
         return _dict
 
     @classmethod
@@ -111,7 +123,9 @@ class BatchOut(BaseModel):
             "failed_items": obj.get("failed_items"),
             "created_at": obj.get("created_at"),
             "updated_at": obj.get("updated_at"),
-            "completed_at": obj.get("completed_at")
+            "completed_at": obj.get("completed_at"),
+            "download_url": obj.get("download_url"),
+            "expires_at": obj.get("expires_at")
         })
         return _obj
 

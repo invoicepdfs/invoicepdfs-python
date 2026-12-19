@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict
 from typing import Any, ClassVar, Dict, List
+from invoicepdfs.models.webhook_secret_out import WebhookSecretOut
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -26,7 +27,7 @@ class WebhookSecretResponse(BaseModel):
     """
     WebhookSecretResponse
     """ # noqa: E501
-    data: Dict[str, Any]
+    data: WebhookSecretOut
     __properties: ClassVar[List[str]] = ["data"]
 
     model_config = ConfigDict(
@@ -68,6 +69,9 @@ class WebhookSecretResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of data
+        if self.data:
+            _dict['data'] = self.data.to_dict()
         return _dict
 
     @classmethod
@@ -80,7 +84,7 @@ class WebhookSecretResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "data": obj.get("data")
+            "data": WebhookSecretOut.from_dict(obj["data"]) if obj.get("data") is not None else None
         })
         return _obj
 
