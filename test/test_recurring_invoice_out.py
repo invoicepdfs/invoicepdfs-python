@@ -37,6 +37,7 @@ class TestRecurringInvoiceOut(unittest.TestCase):
             return RecurringInvoiceOut(
                 id = '',
                 status = 'active',
+                status_reason = '',
                 business_profile_id = '',
                 customer_id = '',
                 frequency = '',

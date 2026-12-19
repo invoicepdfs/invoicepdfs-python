@@ -32,7 +32,7 @@ class DeliverySendRequest(BaseModel):
     bcc: Optional[List[StrictStr]] = Field(default=None, description="Addresses to copy unseen.")
     subject: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
     message: Optional[Annotated[str, Field(strict=True, max_length=5000)]] = None
-    attach_pdf: Optional[StrictBool] = Field(default=True, description="Attach the document's most recent render as a PDF. True needs a render to exist already; false sends the email without one.")
+    attach_pdf: Optional[StrictBool] = Field(default=True, description="Attach the document's final PDF: the newest render since it was finalized, or one made now. false sends the email without it. Files attached to the document go with the email either way.")
     __properties: ClassVar[List[str]] = ["to", "cc", "bcc", "subject", "message", "attach_pdf"]
 
     model_config = ConfigDict(

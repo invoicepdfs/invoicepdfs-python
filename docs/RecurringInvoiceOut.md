@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** |  | 
 **status** | [**RecurringInvoiceStatus**](RecurringInvoiceStatus.md) |  | 
+**status_reason** | **str** |  | [optional] 
 **business_profile_id** | **str** |  | 
 **customer_id** | **str** |  | 
 **frequency** | **str** |  | 

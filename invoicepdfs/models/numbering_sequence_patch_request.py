@@ -31,8 +31,8 @@ class NumberingSequencePatchRequest(BaseModel):
     prefix: Optional[StrictStr] = Field(default=None, description="Text at the start of every number, before the date part and counter, such as `INV-`.")
     date_pattern: Optional[StrictStr] = Field(default=None, description="Text between the prefix and the counter, in which `{YYYY}`, `{YY}` and `{MM}` (braces optional) become the UTC year or month the number is issued in; empty for no date part.")
     padding: Optional[Annotated[int, Field(le=10, strict=True, ge=1)]] = Field(default=None, description="The counter's minimum number of digits, padded with leading zeros: 5 prints 13 as `00013`.")
-    next_number: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="The counter the next number uses; moving it backwards can reissue a number already used. A `yearly` or `monthly` sequence that has not yet issued a number in the current period still restarts at 1 when it does.")
-    reset: Optional[StrictStr] = Field(default=None, description="When the counter restarts at 1: `never`, `yearly` at the first number of each UTC calendar year, or `monthly` at the first number of each UTC month.")
+    next_number: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="The counter value the next number is built from. The first number a sequence issues uses it as given, whatever `reset` is, so a sequence can continue another system's numbering (`1001`). Moving it backwards can reissue a number already used.")
+    reset: Optional[StrictStr] = Field(default=None, description="When the counter returns to 1: `never`, `yearly` or `monthly`. A reset happens on the first number of a new year or month after a number was issued in an earlier one; it never overrides the `next_number` a sequence starts from.")
     __properties: ClassVar[List[str]] = ["name", "prefix", "date_pattern", "padding", "next_number", "reset"]
 
     @field_validator('reset')

@@ -29,8 +29,8 @@ class RecurringInvoicePatchRequest(BaseModel):
     """
     RecurringInvoicePatchRequest
     """ # noqa: E501
-    frequency: Optional[StrictStr] = Field(default=None, description="How often an invoice is issued: `daily`, `weekly`, `monthly`, `quarterly` or `yearly`. The occurrence already scheduled is not moved; the new rhythm counts from it.")
-    interval: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="Issue every N periods of the frequency: 2 with `monthly` is every other month. Counts from the occurrence already scheduled, which is not moved.")
+    frequency: Optional[StrictStr] = Field(default=None, description="How often an invoice is issued: `daily`, `weekly`, `monthly`, `quarterly` or `yearly`. Changing it moves `next_occurrence_date` to the next date on the new rhythm, counted from the last invoice issued and never before today. A schedule that has issued nothing keeps its start date.")
+    interval: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="Issue every N periods of the frequency: 2 with `monthly` is every other month. Changing it moves `next_occurrence_date` as a new `frequency` does.")
     end_date: Optional[date] = None
     max_occurrences: Optional[Annotated[int, Field(strict=True, ge=1)]] = None
     numbering_sequence_id: Optional[StrictStr] = None

@@ -28,7 +28,7 @@ class TaxRatePatchRequest(BaseModel):
     TaxRatePatchRequest
     """ # noqa: E501
     name: Optional[StrictStr] = Field(default=None, description="The tax name a document line takes from this rate unless the line gives its own, such as `UK VAT 20%`.")
-    rate: Optional[StrictStr] = Field(default=None, description="The rate as a percent in a decimal string: `20` is 20% and `8.375` is 8.375%, never `0.2`. A line that states its own rate uses that instead.")
+    rate: Optional[StrictStr] = Field(default=None, description="The rate as a percent in a decimal string: `20` is 20% and `8.375` is 8.375%, never `0.2`. Must be a finite number, zero or more, or it is refused with 422 here, by the same rule a document's calculation applies. A line that states its own rate uses that instead.")
     inclusive: Optional[StrictBool] = Field(default=None, description="Whether the rate is already inside the unit price (true) or added on top of it (false). A line that states its own rate decides this itself.")
     jurisdiction: Optional[StrictStr] = None
     is_active: Optional[StrictBool] = Field(default=None, description="false retires the rate: a document line that references it is then refused with 409. Documents already stored are unaffected.")

@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -27,7 +27,7 @@ class BatchOutputOptions(BaseModel):
     BatchOutputOptions
     """ # noqa: E501
     format: Optional[StrictStr] = 'pdf'
-    combine: Optional[StrictBool] = False
+    combine: Optional[StrictBool] = Field(default=False, description="Must be false: combining the PDFs into one file is not supported, and true is refused with 422. Each item is its own PDF in the batch's ZIP.")
     archive_format: Optional[StrictStr] = 'zip'
     __properties: ClassVar[List[str]] = ["format", "combine", "archive_format"]
 

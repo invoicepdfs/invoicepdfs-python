@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **bcc** | **List[str]** | Addresses to copy unseen. | [optional] 
 **subject** | **str** |  | [optional] 
 **message** | **str** |  | [optional] 
-**attach_pdf** | **bool** | Attach the document&#39;s most recent render as a PDF. True needs a render to exist already; false sends the email without one. | [optional] [default to True]
+**attach_pdf** | **bool** | Attach the document&#39;s final PDF: the newest render since it was finalized, or one made now. false sends the email without it. Files attached to the document go with the email either way. | [optional] [default to True]
 
 ## Example
 

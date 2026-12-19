@@ -303,7 +303,7 @@ class ReferenceApi:
     ) -> CurrenciesListResponse:
         """List Currencies
 
-        The currency codes a document may be issued in.  ISO 4217, with the minor-unit count each one uses — the amounts in this API are integers in the currency's smallest unit, so that figure is what says where the decimal point goes.
+        The currency codes a document may be issued in.  ISO 4217, with each code's minor-unit count. Amounts in this API are decimal strings in the major unit (`\"150.00\"`), and totals are calculated to two decimal places whatever the currency, so the count is reference only.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -366,7 +366,7 @@ class ReferenceApi:
     ) -> ApiResponse[CurrenciesListResponse]:
         """List Currencies
 
-        The currency codes a document may be issued in.  ISO 4217, with the minor-unit count each one uses — the amounts in this API are integers in the currency's smallest unit, so that figure is what says where the decimal point goes.
+        The currency codes a document may be issued in.  ISO 4217, with each code's minor-unit count. Amounts in this API are decimal strings in the major unit (`\"150.00\"`), and totals are calculated to two decimal places whatever the currency, so the count is reference only.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -429,7 +429,7 @@ class ReferenceApi:
     ) -> RESTResponseType:
         """List Currencies
 
-        The currency codes a document may be issued in.  ISO 4217, with the minor-unit count each one uses — the amounts in this API are integers in the currency's smallest unit, so that figure is what says where the decimal point goes.
+        The currency codes a document may be issued in.  ISO 4217, with each code's minor-unit count. Amounts in this API are decimal strings in the major unit (`\"150.00\"`), and totals are calculated to two decimal places whatever the currency, so the count is reference only.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

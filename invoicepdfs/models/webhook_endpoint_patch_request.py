@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -28,7 +29,7 @@ class WebhookEndpointPatchRequest(BaseModel):
     """ # noqa: E501
     url: Optional[StrictStr] = Field(default=None, description="A public https:// URL to deliver to. Private and local addresses are refused.")
     description: Optional[StrictStr] = None
-    events: Optional[List[StrictStr]] = Field(default=None, description="Event types to deliver here, each matched exactly against an event's `type`, or `*` for every event. Names are not checked; the types sent are `document.created`, `document.finalize`, `document.sent`, `document.paid`, `document.unpaid`, `document.void`, `document.archive`, `document.restore`, `render.queued`, `render.completed`, `render.failed`, `delivery.sent`, `delivery.failed`, `batch.completed`, `batch.failed` and `recurring_invoice.invoice_generated`. Replaces the stored list whole.")
+    events: Optional[Annotated[List[StrictStr], Field(min_length=1)]] = Field(default=None, description="Event types this endpoint receives, or `*` for all of them. Valid names: `document.created`, `document.finalized`, `document.sent`, `document.paid`, `document.unpaid`, `document.voided`, `document.archived`, `document.restored`, `render.queued`, `render.completed`, `render.failed`, `batch.completed`, `batch.failed`, `delivery.sent`, `delivery.failed`, `recurring_invoice.invoice_generated`. At least one is required: an empty list, an endpoint that would never receive anything, is refused with 422, as is an unknown name. To stop deliveries for a while, set `is_active` to false. Names from before the current list are accepted and stored as their current form (`invoice.paid` becomes `document.paid`, `document.void` becomes `document.voided`). Replaces the stored list whole.")
     is_active: Optional[StrictBool] = Field(default=None, description="false stops new events being delivered here while keeping the endpoint and its history; true resumes.")
     __properties: ClassVar[List[str]] = ["url", "description", "events", "is_active"]
 

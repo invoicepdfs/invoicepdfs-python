@@ -30,6 +30,7 @@ class RecurringInvoiceOut(BaseModel):
     """ # noqa: E501
     id: StrictStr
     status: RecurringInvoiceStatus
+    status_reason: Optional[StrictStr] = None
     business_profile_id: StrictStr
     customer_id: StrictStr
     frequency: StrictStr
@@ -42,7 +43,7 @@ class RecurringInvoiceOut(BaseModel):
     auto_finalize: StrictBool
     created_at: StrictStr
     updated_at: StrictStr
-    __properties: ClassVar[List[str]] = ["id", "status", "business_profile_id", "customer_id", "frequency", "interval", "next_occurrence_date", "end_date", "occurrences_created", "max_occurrences", "numbering_sequence_id", "auto_finalize", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["id", "status", "status_reason", "business_profile_id", "customer_id", "frequency", "interval", "next_occurrence_date", "end_date", "occurrences_created", "max_occurrences", "numbering_sequence_id", "auto_finalize", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -83,6 +84,11 @@ class RecurringInvoiceOut(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if status_reason (nullable) is None
+        # and model_fields_set contains the field
+        if self.status_reason is None and "status_reason" in self.model_fields_set:
+            _dict['status_reason'] = None
+
         # set to None if next_occurrence_date (nullable) is None
         # and model_fields_set contains the field
         if self.next_occurrence_date is None and "next_occurrence_date" in self.model_fields_set:
@@ -117,6 +123,7 @@ class RecurringInvoiceOut(BaseModel):
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "status": obj.get("status"),
+            "status_reason": obj.get("status_reason"),
             "business_profile_id": obj.get("business_profile_id"),
             "customer_id": obj.get("customer_id"),
             "frequency": obj.get("frequency"),

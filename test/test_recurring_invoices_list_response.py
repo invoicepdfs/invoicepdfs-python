@@ -39,6 +39,7 @@ class TestRecurringInvoicesListResponse(unittest.TestCase):
                     invoicepdfs.models.recurring_invoice_out.RecurringInvoiceOut(
                         id = '', 
                         status = 'active', 
+                        status_reason = '', 
                         business_profile_id = '', 
                         customer_id = '', 
                         frequency = '', 
@@ -62,6 +63,7 @@ class TestRecurringInvoicesListResponse(unittest.TestCase):
                     invoicepdfs.models.recurring_invoice_out.RecurringInvoiceOut(
                         id = '', 
                         status = 'active', 
+                        status_reason = '', 
                         business_profile_id = '', 
                         customer_id = '', 
                         frequency = '', 

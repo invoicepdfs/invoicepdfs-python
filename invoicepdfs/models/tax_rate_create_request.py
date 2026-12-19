@@ -28,7 +28,7 @@ class TaxRateCreateRequest(BaseModel):
     TaxRateCreateRequest
     """ # noqa: E501
     name: StrictStr = Field(description="The tax name a document line takes from this rate unless the line gives its own, such as `UK VAT 20%`.")
-    rate: StrictStr = Field(description="The rate as a percent in a decimal string: `20` is 20% and `8.375` is 8.375%, never `0.2`. A line that states its own rate uses that instead.")
+    rate: StrictStr = Field(description="The rate as a percent in a decimal string: `20` is 20% and `8.375` is 8.375%, never `0.2`. Must be a finite number, zero or more, or it is refused with 422 here, by the same rule a document's calculation applies. A line that states its own rate uses that instead.")
     inclusive: Optional[StrictBool] = Field(default=False, description="Whether the rate is already inside the unit price (true) or added on top of it (false). A line that states its own rate decides this itself.")
     jurisdiction: Optional[StrictStr] = None
     category: Optional[TaxCategory] = None

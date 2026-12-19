@@ -28,7 +28,7 @@ class BatchItemInput(BaseModel):
     """ # noqa: E501
     external_id: Optional[StrictStr] = None
     document_type: Optional[StrictStr] = 'invoice'
-    data: Dict[str, Any] = Field(description="Document data payload")
+    data: Dict[str, Any] = Field(description="The whole document inline, the same object `data` is when rendering one document: `invoice_number`, `issue_date`, `currency`, the `seller` and `buyer`, and `line_items`. Checked when the batch is submitted; an invalid item refuses the whole batch with 422.")
     __properties: ClassVar[List[str]] = ["external_id", "document_type", "data"]
 
     @field_validator('document_type')
