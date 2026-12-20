@@ -120,7 +120,8 @@ class TestDocumentIssueResponse(unittest.TestCase):
                         attach_pdf = True, 
                         status = 'queued', 
                         created_at = '', 
-                        sent_at = '', ), 
+                        sent_at = '', 
+                        error_message = '', ), 
                     emailed = True, 
                     payee = invoicepdfs.models.document_issue_payee.DocumentIssuePayee(
                         account_name = '', 
@@ -224,7 +225,8 @@ class TestDocumentIssueResponse(unittest.TestCase):
                         attach_pdf = True, 
                         status = 'queued', 
                         created_at = '', 
-                        sent_at = '', ), 
+                        sent_at = '', 
+                        error_message = '', ), 
                     emailed = True, 
                     payee = invoicepdfs.models.document_issue_payee.DocumentIssuePayee(
                         account_name = '', 

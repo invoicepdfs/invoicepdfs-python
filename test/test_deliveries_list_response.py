@@ -53,7 +53,8 @@ class TestDeliveriesListResponse(unittest.TestCase):
                         attach_pdf = True, 
                         status = 'queued', 
                         created_at = '', 
-                        sent_at = '', )
+                        sent_at = '', 
+                        error_message = '', )
                     ],
                 pagination = invoicepdfs.models.cursor_pagination.CursorPagination(
                     has_more = True, 
@@ -79,7 +80,8 @@ class TestDeliveriesListResponse(unittest.TestCase):
                         attach_pdf = True, 
                         status = 'queued', 
                         created_at = '', 
-                        sent_at = '', )
+                        sent_at = '', 
+                        error_message = '', )
                     ],
         )
         """

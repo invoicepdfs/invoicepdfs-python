@@ -51,7 +51,8 @@ class TestDeliveryOut(unittest.TestCase):
                 attach_pdf = True,
                 status = 'queued',
                 created_at = '',
-                sent_at = ''
+                sent_at = '',
+                error_message = ''
             )
         else:
             return DeliveryOut(

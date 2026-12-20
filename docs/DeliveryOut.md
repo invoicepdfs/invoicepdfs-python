@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **status** | [**DeliveryStatus**](DeliveryStatus.md) |  | 
 **created_at** | **str** |  | 
 **sent_at** | **str** |  | [optional] 
+**error_message** | **str** |  | [optional] 
 
 ## Example
 

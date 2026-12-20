@@ -38,7 +38,8 @@ class DeliveryOut(BaseModel):
     status: DeliveryStatus
     created_at: StrictStr
     sent_at: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["id", "invoice_id", "to", "cc", "bcc", "subject", "message", "attach_pdf", "status", "created_at", "sent_at"]
+    error_message: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["id", "invoice_id", "to", "cc", "bcc", "subject", "message", "attach_pdf", "status", "created_at", "sent_at", "error_message"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -89,6 +90,11 @@ class DeliveryOut(BaseModel):
         if self.sent_at is None and "sent_at" in self.model_fields_set:
             _dict['sent_at'] = None
 
+        # set to None if error_message (nullable) is None
+        # and model_fields_set contains the field
+        if self.error_message is None and "error_message" in self.model_fields_set:
+            _dict['error_message'] = None
+
         return _dict
 
     @classmethod
@@ -111,7 +117,8 @@ class DeliveryOut(BaseModel):
             "attach_pdf": obj.get("attach_pdf"),
             "status": obj.get("status"),
             "created_at": obj.get("created_at"),
-            "sent_at": obj.get("sent_at")
+            "sent_at": obj.get("sent_at"),
+            "error_message": obj.get("error_message")
         })
         return _obj
 

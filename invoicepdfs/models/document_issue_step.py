@@ -41,8 +41,8 @@ class DocumentIssueStep(BaseModel):
     @field_validator('outcome')
     def outcome_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['done', 'skipped']):
-            raise ValueError("must be one of enum values ('done', 'skipped')")
+        if value not in set(['done', 'pending', 'skipped']):
+            raise ValueError("must be one of enum values ('done', 'pending', 'skipped')")
         return value
 
     model_config = ConfigDict(
