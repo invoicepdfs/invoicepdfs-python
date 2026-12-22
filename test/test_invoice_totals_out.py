@@ -61,6 +61,15 @@ class TestInvoiceTotalsOut(unittest.TestCase):
                     currency = '', ),
                 totals_drift = invoicepdfs.models.money_out.MoneyOut(
                     amount = '', 
+                    currency = '', ),
+                printed_discount_total = invoicepdfs.models.money_out.MoneyOut(
+                    amount = '', 
+                    currency = '', ),
+                exclusive_tax_total = invoicepdfs.models.money_out.MoneyOut(
+                    amount = '', 
+                    currency = '', ),
+                inclusive_tax_total = invoicepdfs.models.money_out.MoneyOut(
+                    amount = '', 
                     currency = '', )
             )
         else:

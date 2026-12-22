@@ -14,6 +14,9 @@ Name | Type | Description | Notes
 **total** | [**MoneyOut**](MoneyOut.md) |  | 
 **recomputed_total** | [**MoneyOut**](MoneyOut.md) |  | [optional] 
 **totals_drift** | [**MoneyOut**](MoneyOut.md) |  | [optional] 
+**printed_discount_total** | [**MoneyOut**](MoneyOut.md) |  | [optional] 
+**exclusive_tax_total** | [**MoneyOut**](MoneyOut.md) |  | [optional] 
+**inclusive_tax_total** | [**MoneyOut**](MoneyOut.md) |  | [optional] 
 
 ## Example
 

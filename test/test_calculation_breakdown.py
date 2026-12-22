@@ -52,6 +52,18 @@ class TestCalculationBreakdown(unittest.TestCase):
                     currency = '', ),
                 total = invoicepdfs.models.money.Money(
                     amount = '', 
+                    currency = '', ),
+                gross_subtotal = invoicepdfs.models.money.Money(
+                    amount = '', 
+                    currency = '', ),
+                printed_discount_total = invoicepdfs.models.money.Money(
+                    amount = '', 
+                    currency = '', ),
+                exclusive_tax_total = invoicepdfs.models.money.Money(
+                    amount = '', 
+                    currency = '', ),
+                inclusive_tax_total = invoicepdfs.models.money.Money(
+                    amount = '', 
                     currency = '', )
             )
         else:

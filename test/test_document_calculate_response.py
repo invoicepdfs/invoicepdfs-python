@@ -46,7 +46,11 @@ class TestDocumentCalculateResponse(unittest.TestCase):
                         document_discount_total = , 
                         tax_total = , 
                         shipping_total = , 
-                        total = , )
+                        total = , 
+                        gross_subtotal = , 
+                        printed_discount_total = , 
+                        exclusive_tax_total = , 
+                        inclusive_tax_total = , )
                     }
             )
         else:
@@ -62,7 +66,11 @@ class TestDocumentCalculateResponse(unittest.TestCase):
                         document_discount_total = , 
                         tax_total = , 
                         shipping_total = , 
-                        total = , )
+                        total = , 
+                        gross_subtotal = , 
+                        printed_discount_total = , 
+                        exclusive_tax_total = , 
+                        inclusive_tax_total = , )
                     },
         )
         """

@@ -61,7 +61,10 @@ class TestDocumentOut(unittest.TestCase):
                     shipping_total = , 
                     total = , 
                     recomputed_total = , 
-                    totals_drift = , ),
+                    totals_drift = , 
+                    printed_discount_total = , 
+                    exclusive_tax_total = , 
+                    inclusive_tax_total = , ),
                 created_at = '',
                 updated_at = '',
                 finalized_at = ''
@@ -90,7 +93,10 @@ class TestDocumentOut(unittest.TestCase):
                     shipping_total = , 
                     total = , 
                     recomputed_total = , 
-                    totals_drift = , ),
+                    totals_drift = , 
+                    printed_discount_total = , 
+                    exclusive_tax_total = , 
+                    inclusive_tax_total = , ),
                 created_at = '',
                 updated_at = '',
         )

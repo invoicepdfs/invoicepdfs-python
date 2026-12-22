@@ -33,7 +33,11 @@ class CalculationBreakdown(BaseModel):
     tax_total: Money
     shipping_total: Money
     total: Money
-    __properties: ClassVar[List[str]] = ["subtotal", "discount_total", "document_discount_total", "tax_total", "shipping_total", "total"]
+    gross_subtotal: Optional[Money] = None
+    printed_discount_total: Optional[Money] = None
+    exclusive_tax_total: Optional[Money] = None
+    inclusive_tax_total: Optional[Money] = None
+    __properties: ClassVar[List[str]] = ["subtotal", "discount_total", "document_discount_total", "tax_total", "shipping_total", "total", "gross_subtotal", "printed_discount_total", "exclusive_tax_total", "inclusive_tax_total"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -92,6 +96,38 @@ class CalculationBreakdown(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of total
         if self.total:
             _dict['total'] = self.total.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of gross_subtotal
+        if self.gross_subtotal:
+            _dict['gross_subtotal'] = self.gross_subtotal.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of printed_discount_total
+        if self.printed_discount_total:
+            _dict['printed_discount_total'] = self.printed_discount_total.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of exclusive_tax_total
+        if self.exclusive_tax_total:
+            _dict['exclusive_tax_total'] = self.exclusive_tax_total.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of inclusive_tax_total
+        if self.inclusive_tax_total:
+            _dict['inclusive_tax_total'] = self.inclusive_tax_total.to_dict()
+        # set to None if gross_subtotal (nullable) is None
+        # and model_fields_set contains the field
+        if self.gross_subtotal is None and "gross_subtotal" in self.model_fields_set:
+            _dict['gross_subtotal'] = None
+
+        # set to None if printed_discount_total (nullable) is None
+        # and model_fields_set contains the field
+        if self.printed_discount_total is None and "printed_discount_total" in self.model_fields_set:
+            _dict['printed_discount_total'] = None
+
+        # set to None if exclusive_tax_total (nullable) is None
+        # and model_fields_set contains the field
+        if self.exclusive_tax_total is None and "exclusive_tax_total" in self.model_fields_set:
+            _dict['exclusive_tax_total'] = None
+
+        # set to None if inclusive_tax_total (nullable) is None
+        # and model_fields_set contains the field
+        if self.inclusive_tax_total is None and "inclusive_tax_total" in self.model_fields_set:
+            _dict['inclusive_tax_total'] = None
+
         return _dict
 
     @classmethod
@@ -109,7 +145,11 @@ class CalculationBreakdown(BaseModel):
             "document_discount_total": Money.from_dict(obj["document_discount_total"]) if obj.get("document_discount_total") is not None else None,
             "tax_total": Money.from_dict(obj["tax_total"]) if obj.get("tax_total") is not None else None,
             "shipping_total": Money.from_dict(obj["shipping_total"]) if obj.get("shipping_total") is not None else None,
-            "total": Money.from_dict(obj["total"]) if obj.get("total") is not None else None
+            "total": Money.from_dict(obj["total"]) if obj.get("total") is not None else None,
+            "gross_subtotal": Money.from_dict(obj["gross_subtotal"]) if obj.get("gross_subtotal") is not None else None,
+            "printed_discount_total": Money.from_dict(obj["printed_discount_total"]) if obj.get("printed_discount_total") is not None else None,
+            "exclusive_tax_total": Money.from_dict(obj["exclusive_tax_total"]) if obj.get("exclusive_tax_total") is not None else None,
+            "inclusive_tax_total": Money.from_dict(obj["inclusive_tax_total"]) if obj.get("inclusive_tax_total") is not None else None
         })
         return _obj
 

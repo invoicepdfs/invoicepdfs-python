@@ -11,6 +11,10 @@ Name | Type | Description | Notes
 **tax_total** | [**Money**](Money.md) |  | 
 **shipping_total** | [**Money**](Money.md) |  | 
 **total** | [**Money**](Money.md) |  | 
+**gross_subtotal** | [**Money**](Money.md) |  | [optional] 
+**printed_discount_total** | [**Money**](Money.md) |  | [optional] 
+**exclusive_tax_total** | [**Money**](Money.md) |  | [optional] 
+**inclusive_tax_total** | [**Money**](Money.md) |  | [optional] 
 
 ## Example
 
