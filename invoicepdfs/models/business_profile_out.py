@@ -21,7 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from invoicepdfs.models.electronic_address import ElectronicAddress
 from invoicepdfs.models.invoice_bank_account_input import InvoiceBankAccountInput
-from invoicepdfs.models.postal_address import PostalAddress
+from invoicepdfs.models.stored_postal_address import StoredPostalAddress
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -36,7 +36,7 @@ class BusinessProfileOut(BaseModel):
     phone: Optional[StrictStr] = None
     website: Optional[StrictStr] = None
     tax_id: Optional[StrictStr] = None
-    address: Optional[PostalAddress] = None
+    address: Optional[StoredPostalAddress] = None
     bank_account: Optional[InvoiceBankAccountInput] = None
     electronic_address: Optional[ElectronicAddress] = None
     default_currency: Optional[StrictStr] = None
@@ -180,7 +180,7 @@ class BusinessProfileOut(BaseModel):
             "phone": obj.get("phone"),
             "website": obj.get("website"),
             "tax_id": obj.get("tax_id"),
-            "address": PostalAddress.from_dict(obj["address"]) if obj.get("address") is not None else None,
+            "address": StoredPostalAddress.from_dict(obj["address"]) if obj.get("address") is not None else None,
             "bank_account": InvoiceBankAccountInput.from_dict(obj["bank_account"]) if obj.get("bank_account") is not None else None,
             "electronic_address": ElectronicAddress.from_dict(obj["electronic_address"]) if obj.get("electronic_address") is not None else None,
             "default_currency": obj.get("default_currency"),

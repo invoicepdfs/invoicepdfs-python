@@ -20,7 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from invoicepdfs.models.electronic_address import ElectronicAddress
-from invoicepdfs.models.postal_address import PostalAddress
+from invoicepdfs.models.stored_postal_address import StoredPostalAddress
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -33,8 +33,8 @@ class CustomerOut(BaseModel):
     email: Optional[StrictStr] = None
     phone: Optional[StrictStr] = None
     tax_id: Optional[StrictStr] = None
-    billing_address: Optional[PostalAddress] = None
-    shipping_address: Optional[PostalAddress] = None
+    billing_address: Optional[StoredPostalAddress] = None
+    shipping_address: Optional[StoredPostalAddress] = None
     electronic_address: Optional[ElectronicAddress] = None
     metadata: Optional[Dict[str, Any]] = None
     id: StrictStr
@@ -147,8 +147,8 @@ class CustomerOut(BaseModel):
             "email": obj.get("email"),
             "phone": obj.get("phone"),
             "tax_id": obj.get("tax_id"),
-            "billing_address": PostalAddress.from_dict(obj["billing_address"]) if obj.get("billing_address") is not None else None,
-            "shipping_address": PostalAddress.from_dict(obj["shipping_address"]) if obj.get("shipping_address") is not None else None,
+            "billing_address": StoredPostalAddress.from_dict(obj["billing_address"]) if obj.get("billing_address") is not None else None,
+            "shipping_address": StoredPostalAddress.from_dict(obj["shipping_address"]) if obj.get("shipping_address") is not None else None,
             "electronic_address": ElectronicAddress.from_dict(obj["electronic_address"]) if obj.get("electronic_address") is not None else None,
             "metadata": obj.get("metadata"),
             "id": obj.get("id"),

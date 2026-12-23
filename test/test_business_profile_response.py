@@ -43,7 +43,7 @@ class TestBusinessProfileResponse(unittest.TestCase):
                     phone = '', 
                     website = '', 
                     tax_id = '', 
-                    address = invoicepdfs.models.postal_address.PostalAddress(
+                    address = invoicepdfs.models.stored_postal_address.StoredPostalAddress(
                         line1 = '1 Main St', 
                         line2 = '', 
                         city = '', 
@@ -78,7 +78,7 @@ class TestBusinessProfileResponse(unittest.TestCase):
                     phone = '', 
                     website = '', 
                     tax_id = '', 
-                    address = invoicepdfs.models.postal_address.PostalAddress(
+                    address = invoicepdfs.models.stored_postal_address.StoredPostalAddress(
                         line1 = '1 Main St', 
                         line2 = '', 
                         city = '', 

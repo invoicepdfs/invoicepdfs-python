@@ -60,7 +60,7 @@ class ReferenceApi:
     ) -> CountriesListResponse:
         """List Countries
 
-        The country codes accepted anywhere an address is given.  ISO 3166-1 alpha-2.
+        The country codes accepted anywhere an address is given.  All 249 ISO 3166-1 alpha-2 codes, with their ISO short names. Any other value in an address's `country` is refused with a 422.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -123,7 +123,7 @@ class ReferenceApi:
     ) -> ApiResponse[CountriesListResponse]:
         """List Countries
 
-        The country codes accepted anywhere an address is given.  ISO 3166-1 alpha-2.
+        The country codes accepted anywhere an address is given.  All 249 ISO 3166-1 alpha-2 codes, with their ISO short names. Any other value in an address's `country` is refused with a 422.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -186,7 +186,7 @@ class ReferenceApi:
     ) -> RESTResponseType:
         """List Countries
 
-        The country codes accepted anywhere an address is given.  ISO 3166-1 alpha-2.
+        The country codes accepted anywhere an address is given.  All 249 ISO 3166-1 alpha-2 codes, with their ISO short names. Any other value in an address's `country` is refused with a 422.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

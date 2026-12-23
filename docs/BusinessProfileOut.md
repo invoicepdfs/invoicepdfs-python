@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **phone** | **str** |  | [optional] 
 **website** | **str** |  | [optional] 
 **tax_id** | **str** |  | [optional] 
-**address** | [**PostalAddress**](PostalAddress.md) |  | [optional] 
+**address** | [**StoredPostalAddress**](StoredPostalAddress.md) |  | [optional] 
 **bank_account** | [**InvoiceBankAccountInput**](InvoiceBankAccountInput.md) |  | [optional] 
 **electronic_address** | [**ElectronicAddress**](ElectronicAddress.md) |  | [optional] 
 **default_currency** | **str** |  | [optional] 

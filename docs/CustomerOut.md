@@ -10,8 +10,8 @@ Name | Type | Description | Notes
 **email** | **str** |  | [optional] 
 **phone** | **str** |  | [optional] 
 **tax_id** | **str** |  | [optional] 
-**billing_address** | [**PostalAddress**](PostalAddress.md) |  | [optional] 
-**shipping_address** | [**PostalAddress**](PostalAddress.md) |  | [optional] 
+**billing_address** | [**StoredPostalAddress**](StoredPostalAddress.md) |  | [optional] 
+**shipping_address** | [**StoredPostalAddress**](StoredPostalAddress.md) |  | [optional] 
 **electronic_address** | [**ElectronicAddress**](ElectronicAddress.md) |  | [optional] 
 **metadata** | **Dict[str, object]** |  | [optional] 
 **id** | **str** |  | 
