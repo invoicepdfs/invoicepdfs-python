@@ -43,8 +43,8 @@ class DocumentCreateRequest(BaseModel):
     due_date: Optional[date] = None
     currency: Annotated[str, Field(min_length=3, strict=True, max_length=3)] = Field(description="Three-letter ISO 4217 code, such as `USD` or `EUR`. Every amount on the document is in this currency.")
     locale: Optional[StrictStr] = None
-    business_profile_id: StrictStr = Field(description="The `id` of the business profile to issue as (starts `biz_`): the seller printed on the document. An id not on your account is refused with 404.")
-    customer_id: StrictStr = Field(description="The `id` of the stored customer to bill (starts `cus_`): the buyer printed on the document, with their billing address. An id not on your account is refused with 404.")
+    business_profile_id: StrictStr = Field(description="The `id` of the business profile to issue as (starts `biz_`): the seller printed on the document, or the buyer on a `purchase_order`, which you send to a supplier. An id not on your account is refused with 404.")
+    customer_id: StrictStr = Field(description="The `id` of the stored customer the document is addressed to (starts `cus_`): the buyer printed on the document, with their billing address, or the supplier on a `purchase_order`. An id not on your account is refused with 404.")
     source_document_id: Optional[StrictStr] = None
     reason: Optional[StrictStr] = None
     ship_to: Optional[PostalAddress] = None
