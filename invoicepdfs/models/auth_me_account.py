@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -28,9 +28,12 @@ class AuthMeAccount(BaseModel):
     """ # noqa: E501
     id: StrictStr
     name: StrictStr
+    email: Optional[StrictStr] = None
+    email_verified: Optional[StrictBool] = Field(default=False, description="Whether a Google or password sign-in has shown this account's email verified.")
+    created_at: StrictStr
     plan_id: StrictStr
     plan_name: StrictStr
-    __properties: ClassVar[List[str]] = ["id", "name", "plan_id", "plan_name"]
+    __properties: ClassVar[List[str]] = ["id", "name", "email", "email_verified", "created_at", "plan_id", "plan_name"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -71,6 +74,11 @@ class AuthMeAccount(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if email (nullable) is None
+        # and model_fields_set contains the field
+        if self.email is None and "email" in self.model_fields_set:
+            _dict['email'] = None
+
         return _dict
 
     @classmethod
@@ -85,6 +93,9 @@ class AuthMeAccount(BaseModel):
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "name": obj.get("name"),
+            "email": obj.get("email"),
+            "email_verified": obj.get("email_verified") if obj.get("email_verified") is not None else False,
+            "created_at": obj.get("created_at"),
             "plan_id": obj.get("plan_id"),
             "plan_name": obj.get("plan_name")
         })

@@ -7,6 +7,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** |  | 
 **name** | **str** |  | 
+**email** | **str** |  | [optional] 
+**email_verified** | **bool** | Whether a Google or password sign-in has shown this account&#39;s email verified. | [optional] [default to False]
+**created_at** | **str** |  | 
 **plan_id** | **str** |  | 
 **plan_name** | **str** |  | 
 

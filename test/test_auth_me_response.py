@@ -39,6 +39,9 @@ class TestAuthMeResponse(unittest.TestCase):
                     account = invoicepdfs.models.auth_me_account.AuthMeAccount(
                         id = '', 
                         name = '', 
+                        email = '', 
+                        email_verified = True, 
+                        created_at = '', 
                         plan_id = '', 
                         plan_name = '', ), )
             )
@@ -48,6 +51,9 @@ class TestAuthMeResponse(unittest.TestCase):
                     account = invoicepdfs.models.auth_me_account.AuthMeAccount(
                         id = '', 
                         name = '', 
+                        email = '', 
+                        email_verified = True, 
+                        created_at = '', 
                         plan_id = '', 
                         plan_name = '', ), ),
         )

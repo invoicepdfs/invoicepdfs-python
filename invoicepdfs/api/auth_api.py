@@ -1923,7 +1923,7 @@ class AuthApi:
     ) -> AuthMeResponse:
         """Update Current User
 
-        Update the authenticated account's name or email.
+        Update the authenticated account's name.  The email is the sign-in address: a request that carries `email` is refused whole with 422, and nothing in it is applied.
 
         :param auth_me_patch_request: (required)
         :type auth_me_patch_request: AuthMePatchRequest
@@ -1991,7 +1991,7 @@ class AuthApi:
     ) -> ApiResponse[AuthMeResponse]:
         """Update Current User
 
-        Update the authenticated account's name or email.
+        Update the authenticated account's name.  The email is the sign-in address: a request that carries `email` is refused whole with 422, and nothing in it is applied.
 
         :param auth_me_patch_request: (required)
         :type auth_me_patch_request: AuthMePatchRequest
@@ -2059,7 +2059,7 @@ class AuthApi:
     ) -> RESTResponseType:
         """Update Current User
 
-        Update the authenticated account's name or email.
+        Update the authenticated account's name.  The email is the sign-in address: a request that carries `email` is refused whole with 422, and nothing in it is applied.
 
         :param auth_me_patch_request: (required)
         :type auth_me_patch_request: AuthMePatchRequest

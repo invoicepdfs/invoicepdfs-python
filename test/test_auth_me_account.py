@@ -37,6 +37,9 @@ class TestAuthMeAccount(unittest.TestCase):
             return AuthMeAccount(
                 id = '',
                 name = '',
+                email = '',
+                email_verified = True,
+                created_at = '',
                 plan_id = '',
                 plan_name = ''
             )
@@ -44,6 +47,7 @@ class TestAuthMeAccount(unittest.TestCase):
             return AuthMeAccount(
                 id = '',
                 name = '',
+                created_at = '',
                 plan_id = '',
                 plan_name = '',
         )
