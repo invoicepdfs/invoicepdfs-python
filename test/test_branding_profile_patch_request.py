@@ -42,6 +42,7 @@ class TestBrandingProfilePatchRequest(unittest.TestCase):
                 header_text = '',
                 footer_text = '',
                 hide_invoicepdfs_branding = True,
+                show_header_total = True,
                 is_default = True
             )
         else:

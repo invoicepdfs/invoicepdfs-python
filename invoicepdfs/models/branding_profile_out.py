@@ -36,9 +36,10 @@ class BrandingProfileOut(BaseModel):
     header_text: Optional[StrictStr] = None
     footer_text: StrictStr
     hide_invoicepdfs_branding: StrictBool
+    show_header_total: Optional[StrictBool] = True
     created_at: StrictStr
     updated_at: StrictStr
-    __properties: ClassVar[List[str]] = ["id", "name", "is_default", "logo_file_id", "primary_color", "accent_color", "font_family", "header_text", "footer_text", "hide_invoicepdfs_branding", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["id", "name", "is_default", "logo_file_id", "primary_color", "accent_color", "font_family", "header_text", "footer_text", "hide_invoicepdfs_branding", "show_header_total", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -116,6 +117,7 @@ class BrandingProfileOut(BaseModel):
             "header_text": obj.get("header_text"),
             "footer_text": obj.get("footer_text"),
             "hide_invoicepdfs_branding": obj.get("hide_invoicepdfs_branding"),
+            "show_header_total": obj.get("show_header_total") if obj.get("show_header_total") is not None else True,
             "created_at": obj.get("created_at"),
             "updated_at": obj.get("updated_at")
         })
