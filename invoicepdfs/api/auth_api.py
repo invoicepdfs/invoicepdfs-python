@@ -1375,7 +1375,7 @@ class AuthApi:
     ) -> AuthMessageResponse:
         """Request Password Reset
 
-        Send a password reset email via Firebase.
+        Email a password reset link to the address, if it has an account.  The answer is the same `200` whether or not an account exists, so this cannot be used to find out which addresses are registered. Each client may ask 5 times per 10 minutes (`429` after that), and an address is sent at most one link a minute and 3 an hour; a request over that cap still gets the same `200` and sends nothing.
 
         :param auth_forgot_password_request: (required)
         :type auth_forgot_password_request: AuthForgotPasswordRequest
@@ -1412,6 +1412,7 @@ class AuthApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AuthMessageResponse",
             '422': "ApiErrorResponse",
+            '429': "ApiErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1443,7 +1444,7 @@ class AuthApi:
     ) -> ApiResponse[AuthMessageResponse]:
         """Request Password Reset
 
-        Send a password reset email via Firebase.
+        Email a password reset link to the address, if it has an account.  The answer is the same `200` whether or not an account exists, so this cannot be used to find out which addresses are registered. Each client may ask 5 times per 10 minutes (`429` after that), and an address is sent at most one link a minute and 3 an hour; a request over that cap still gets the same `200` and sends nothing.
 
         :param auth_forgot_password_request: (required)
         :type auth_forgot_password_request: AuthForgotPasswordRequest
@@ -1480,6 +1481,7 @@ class AuthApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AuthMessageResponse",
             '422': "ApiErrorResponse",
+            '429': "ApiErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1511,7 +1513,7 @@ class AuthApi:
     ) -> RESTResponseType:
         """Request Password Reset
 
-        Send a password reset email via Firebase.
+        Email a password reset link to the address, if it has an account.  The answer is the same `200` whether or not an account exists, so this cannot be used to find out which addresses are registered. Each client may ask 5 times per 10 minutes (`429` after that), and an address is sent at most one link a minute and 3 an hour; a request over that cap still gets the same `200` and sends nothing.
 
         :param auth_forgot_password_request: (required)
         :type auth_forgot_password_request: AuthForgotPasswordRequest
@@ -1548,6 +1550,7 @@ class AuthApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AuthMessageResponse",
             '422': "ApiErrorResponse",
+            '429': "ApiErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
