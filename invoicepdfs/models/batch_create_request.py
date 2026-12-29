@@ -31,7 +31,7 @@ class BatchCreateRequest(BaseModel):
     """ # noqa: E501
     operation: Optional[StrictStr] = Field(default='render', description="What to do with each item: `render`, the only value, makes one PDF per item.")
     items: Annotated[List[BatchItemInput], Field(min_length=1, max_length=500)] = Field(description="The documents to render, 1 to 500. Each one that renders becomes one PDF in the batch's ZIP, named after its `external_id`, or its item id when it has none.")
-    template_id: Optional[StrictStr] = Field(default='tpl_modern', description="The template every item renders with: a built-in id such as `tpl_modern` (the default) or one of your `ctpl_` templates. An unknown id refuses the whole batch.")
+    template_id: Optional[StrictStr] = Field(default='tpl_graphite', description="The template every item renders with: a built-in id such as `tpl_graphite` (the default) or one of your `ctpl_` templates. One that does not exist prints with `tpl_graphite`, and `template_id` in the answer says so.")
     template_version: Optional[Annotated[int, Field(strict=True, ge=1)]] = None
     output: Optional[BatchOutputOptions] = None
     __properties: ClassVar[List[str]] = ["operation", "items", "template_id", "template_version", "output"]
@@ -114,7 +114,7 @@ class BatchCreateRequest(BaseModel):
         _obj = cls.model_validate({
             "operation": obj.get("operation") if obj.get("operation") is not None else 'render',
             "items": [BatchItemInput.from_dict(_item) for _item in obj["items"]] if obj.get("items") is not None else None,
-            "template_id": obj.get("template_id") if obj.get("template_id") is not None else 'tpl_modern',
+            "template_id": obj.get("template_id") if obj.get("template_id") is not None else 'tpl_graphite',
             "template_version": obj.get("template_version"),
             "output": BatchOutputOptions.from_dict(obj["output"]) if obj.get("output") is not None else None
         })

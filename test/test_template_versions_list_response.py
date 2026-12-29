@@ -47,7 +47,28 @@ class TestTemplateVersionsListResponse(unittest.TestCase):
                             accent_color = '#2ECB02', 
                             font_family = '', 
                             header_text = '', 
-                            footer_text = '', ), 
+                            footer_text = '', 
+                            style = invoicepdfs.models.template_style.TemplateStyle(
+                                heading_font = '1', 
+                                palette = 'grey-9', 
+                                page_color = '#2ECB02', 
+                                panel_color = '#2ECB02', 
+                                header_color = '#2ECB02', 
+                                footer_color = '#2ECB02', 
+                                stripe_colors = [
+                                    '#2ECB02'
+                                    ], 
+                                header = 'plain', 
+                                footer = 'plain', 
+                                parties = 'plain', 
+                                title = 'standard', 
+                                title_side = 'left', 
+                                table = 'plain', 
+                                total = 'line', 
+                                corners = 'square', 
+                                density = 'compact', 
+                                date_format = 'iso', 
+                                group_thousands = True, ), ), 
                         created_at = '', )
                     ]
             )
@@ -65,7 +86,28 @@ class TestTemplateVersionsListResponse(unittest.TestCase):
                             accent_color = '#2ECB02', 
                             font_family = '', 
                             header_text = '', 
-                            footer_text = '', ), 
+                            footer_text = '', 
+                            style = invoicepdfs.models.template_style.TemplateStyle(
+                                heading_font = '1', 
+                                palette = 'grey-9', 
+                                page_color = '#2ECB02', 
+                                panel_color = '#2ECB02', 
+                                header_color = '#2ECB02', 
+                                footer_color = '#2ECB02', 
+                                stripe_colors = [
+                                    '#2ECB02'
+                                    ], 
+                                header = 'plain', 
+                                footer = 'plain', 
+                                parties = 'plain', 
+                                title = 'standard', 
+                                title_side = 'left', 
+                                table = 'plain', 
+                                total = 'line', 
+                                corners = 'square', 
+                                density = 'compact', 
+                                date_format = 'iso', 
+                                group_thousands = True, ), ), 
                         created_at = '', )
                     ],
         )

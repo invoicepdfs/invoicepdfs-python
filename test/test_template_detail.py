@@ -37,14 +37,87 @@ class TestTemplateDetail(unittest.TestCase):
             return TemplateDetail(
                 template_id = '',
                 name = '',
+                description = '',
+                category = 'basic',
+                colors = [
+                    'black'
+                    ],
+                tags = [
+                    ''
+                    ],
+                preview_url = '',
+                thumbnail_url = '',
                 document_type = 'invoice',
-                engine = ''
+                engine = 'html-css',
+                config = invoicepdfs.models.template_config.TemplateConfig(
+                    primary_color = '#2ECB02', 
+                    accent_color = '#2ECB02', 
+                    font_family = '', 
+                    header_text = '', 
+                    footer_text = '', 
+                    style = invoicepdfs.models.template_style.TemplateStyle(
+                        heading_font = '1', 
+                        palette = 'grey-9', 
+                        page_color = '#2ECB02', 
+                        panel_color = '#2ECB02', 
+                        header_color = '#2ECB02', 
+                        footer_color = '#2ECB02', 
+                        stripe_colors = [
+                            '#2ECB02'
+                            ], 
+                        header = 'plain', 
+                        footer = 'plain', 
+                        parties = 'plain', 
+                        title = 'standard', 
+                        title_side = 'left', 
+                        table = 'plain', 
+                        total = 'line', 
+                        corners = 'square', 
+                        density = 'compact', 
+                        date_format = 'iso', 
+                        group_thousands = True, ), )
             )
         else:
             return TemplateDetail(
                 template_id = '',
                 name = '',
-                engine = '',
+                description = '',
+                category = 'basic',
+                colors = [
+                    'black'
+                    ],
+                tags = [
+                    ''
+                    ],
+                preview_url = '',
+                thumbnail_url = '',
+                config = invoicepdfs.models.template_config.TemplateConfig(
+                    primary_color = '#2ECB02', 
+                    accent_color = '#2ECB02', 
+                    font_family = '', 
+                    header_text = '', 
+                    footer_text = '', 
+                    style = invoicepdfs.models.template_style.TemplateStyle(
+                        heading_font = '1', 
+                        palette = 'grey-9', 
+                        page_color = '#2ECB02', 
+                        panel_color = '#2ECB02', 
+                        header_color = '#2ECB02', 
+                        footer_color = '#2ECB02', 
+                        stripe_colors = [
+                            '#2ECB02'
+                            ], 
+                        header = 'plain', 
+                        footer = 'plain', 
+                        parties = 'plain', 
+                        title = 'standard', 
+                        title_side = 'left', 
+                        table = 'plain', 
+                        total = 'line', 
+                        corners = 'square', 
+                        density = 'compact', 
+                        date_format = 'iso', 
+                        group_thousands = True, ), ),
         )
         """
 

@@ -39,6 +39,16 @@ class TestTemplatesListResponse(unittest.TestCase):
                     invoicepdfs.models.template_summary.TemplateSummary(
                         template_id = '', 
                         name = '', 
+                        description = '', 
+                        category = 'basic', 
+                        colors = [
+                            'black'
+                            ], 
+                        tags = [
+                            ''
+                            ], 
+                        preview_url = '', 
+                        thumbnail_url = '', 
                         document_type = 'invoice', )
                     ],
                 pagination = invoicepdfs.models.cursor_pagination.CursorPagination(
@@ -51,6 +61,16 @@ class TestTemplatesListResponse(unittest.TestCase):
                     invoicepdfs.models.template_summary.TemplateSummary(
                         template_id = '', 
                         name = '', 
+                        description = '', 
+                        category = 'basic', 
+                        colors = [
+                            'black'
+                            ], 
+                        tags = [
+                            ''
+                            ], 
+                        preview_url = '', 
+                        thumbnail_url = '', 
                         document_type = 'invoice', )
                     ],
         )

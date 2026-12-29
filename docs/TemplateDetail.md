@@ -7,8 +7,15 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **template_id** | **str** |  | 
 **name** | **str** |  | 
+**description** | **str** | What the design looks like, in one line. | 
+**category** | **str** | &#x60;basic&#x60; is plain on white paper; &#x60;colorful&#x60; has tinted paper or filled areas. | 
+**colors** | **List[str]** | The colours it shows, the main one first. | 
+**tags** | **List[str]** | Its typeface and layout, such as &#x60;serif&#x60;, &#x60;striped rows&#x60; or &#x60;side column&#x60;. | 
+**preview_url** | **str** | A picture of a sample invoice in this design (WebP, 1000 pixels wide). Public. | 
+**thumbnail_url** | **str** | The same picture, 400 pixels wide. Public. | 
 **document_type** | **str** |  | [optional] [default to 'invoice']
-**engine** | **str** |  | 
+**engine** | **str** |  | [optional] [default to 'html-css']
+**config** | [**TemplateConfig**](TemplateConfig.md) |  | 
 
 ## Example
 

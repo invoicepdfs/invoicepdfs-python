@@ -42,7 +42,7 @@ class TestDocumentIssueRequest(unittest.TestCase):
                     subject = '', 
                     message = '', ),
                 render = invoicepdfs.models.document_render_options.DocumentRenderOptions(
-                    template_id = 'tpl_modern', 
+                    template_id = 'tpl_graphite', 
                     template_version = 1, 
                     page_size = 'LETTER', 
                     expires_in = 60, 

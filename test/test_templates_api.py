@@ -68,6 +68,13 @@ class TestTemplatesApi(unittest.TestCase):
         """
         pass
 
+    def test_get_template_preview(self) -> None:
+        """Test case for get_template_preview
+
+        Get Template Preview
+        """
+        pass
+
     def test_list_custom_templates(self) -> None:
         """Test case for list_custom_templates
 

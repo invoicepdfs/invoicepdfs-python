@@ -35,12 +35,12 @@ class TestDocumentTemplateRef(unittest.TestCase):
         model = DocumentTemplateRef()
         if include_optional:
             return DocumentTemplateRef(
-                id = 'tpl_modern',
+                id = 'tpl_graphite',
                 version = 1
             )
         else:
             return DocumentTemplateRef(
-                id = 'tpl_modern',
+                id = 'tpl_graphite',
         )
         """
 

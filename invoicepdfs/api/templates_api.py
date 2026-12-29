@@ -16,8 +16,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictStr
-from typing import Optional
+from pydantic import Field, StrictBytes, StrictStr, field_validator
+from typing import Optional, Union
 from typing_extensions import Annotated
 from invoicepdfs.models.custom_template_response import CustomTemplateResponse
 from invoicepdfs.models.custom_templates_list_response import CustomTemplatesListResponse
@@ -324,7 +324,7 @@ class TemplatesApi:
     @validate_call
     def delete_template(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -342,7 +342,7 @@ class TemplatesApi:
 
         Remove a custom template.  `409` if a document or a recurring schedule still names it.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -392,7 +392,7 @@ class TemplatesApi:
     @validate_call
     def delete_template_with_http_info(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -410,7 +410,7 @@ class TemplatesApi:
 
         Remove a custom template.  `409` if a document or a recurring schedule still names it.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -460,7 +460,7 @@ class TemplatesApi:
     @validate_call
     def delete_template_without_preload_content(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -478,7 +478,7 @@ class TemplatesApi:
 
         Remove a custom template.  `409` if a document or a recurring schedule still names it.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -586,7 +586,7 @@ class TemplatesApi:
     @validate_call
     def duplicate_template(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -604,7 +604,7 @@ class TemplatesApi:
 
         Copy a custom template into a new `draft`, to change without affecting the original.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -654,7 +654,7 @@ class TemplatesApi:
     @validate_call
     def duplicate_template_with_http_info(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -672,7 +672,7 @@ class TemplatesApi:
 
         Copy a custom template into a new `draft`, to change without affecting the original.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -722,7 +722,7 @@ class TemplatesApi:
     @validate_call
     def duplicate_template_without_preload_content(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -740,7 +740,7 @@ class TemplatesApi:
 
         Copy a custom template into a new `draft`, to change without affecting the original.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -848,7 +848,7 @@ class TemplatesApi:
     @validate_call
     def get_builtin_template(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -864,9 +864,9 @@ class TemplatesApi:
     ) -> TemplateDetailResponse:
         """Get Builtin Template
 
-        One built-in template: its id, name and the options it accepts.
+        One built-in template: what it looks like and every setting it uses.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -916,7 +916,7 @@ class TemplatesApi:
     @validate_call
     def get_builtin_template_with_http_info(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -932,9 +932,9 @@ class TemplatesApi:
     ) -> ApiResponse[TemplateDetailResponse]:
         """Get Builtin Template
 
-        One built-in template: its id, name and the options it accepts.
+        One built-in template: what it looks like and every setting it uses.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -984,7 +984,7 @@ class TemplatesApi:
     @validate_call
     def get_builtin_template_without_preload_content(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1000,9 +1000,9 @@ class TemplatesApi:
     ) -> RESTResponseType:
         """Get Builtin Template
 
-        One built-in template: its id, name and the options it accepts.
+        One built-in template: what it looks like and every setting it uses.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1110,7 +1110,7 @@ class TemplatesApi:
     @validate_call
     def get_custom_template(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1128,7 +1128,7 @@ class TemplatesApi:
 
         One of this account's templates.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1178,7 +1178,7 @@ class TemplatesApi:
     @validate_call
     def get_custom_template_with_http_info(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1196,7 +1196,7 @@ class TemplatesApi:
 
         One of this account's templates.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1246,7 +1246,7 @@ class TemplatesApi:
     @validate_call
     def get_custom_template_without_preload_content(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1264,7 +1264,7 @@ class TemplatesApi:
 
         One of this account's templates.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1372,7 +1372,7 @@ class TemplatesApi:
     @validate_call
     def get_template(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1388,9 +1388,9 @@ class TemplatesApi:
     ) -> TemplateDetailResponse:
         """Get Template
 
-        One built-in template: its id, name and the options it accepts.
+        One built-in template: what it looks like and every setting it uses.  `data.config` holds the settings. To make a design of your own from it, call `create_template` with this `template_id` as `base_template_id` and only the settings to change in `config`.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1440,7 +1440,7 @@ class TemplatesApi:
     @validate_call
     def get_template_with_http_info(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1456,9 +1456,9 @@ class TemplatesApi:
     ) -> ApiResponse[TemplateDetailResponse]:
         """Get Template
 
-        One built-in template: its id, name and the options it accepts.
+        One built-in template: what it looks like and every setting it uses.  `data.config` holds the settings. To make a design of your own from it, call `create_template` with this `template_id` as `base_template_id` and only the settings to change in `config`.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1508,7 +1508,7 @@ class TemplatesApi:
     @validate_call
     def get_template_without_preload_content(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1524,9 +1524,9 @@ class TemplatesApi:
     ) -> RESTResponseType:
         """Get Template
 
-        One built-in template: its id, name and the options it accepts.
+        One built-in template: what it looks like and every setting it uses.  `data.config` holds the settings. To make a design of your own from it, call `create_template` with this `template_id` as `base_template_id` and only the settings to change in `config`.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1616,6 +1616,269 @@ class TemplatesApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/api/v1/templates/{template_id}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_template_preview(
+        self,
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> bytearray:
+        """Get Template Preview
+
+        See a built-in template: a picture of a sample invoice printed in it.  The picture is already made, so this is free: it uses no render. To see the design with your own data, use `preview_template`, which does.
+
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
+        :type template_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_template_preview_serialize(
+            template_id=template_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "bytearray",
+            '422': "ApiErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_template_preview_with_http_info(
+        self,
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[bytearray]:
+        """Get Template Preview
+
+        See a built-in template: a picture of a sample invoice printed in it.  The picture is already made, so this is free: it uses no render. To see the design with your own data, use `preview_template`, which does.
+
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
+        :type template_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_template_preview_serialize(
+            template_id=template_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "bytearray",
+            '422': "ApiErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_template_preview_without_preload_content(
+        self,
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get Template Preview
+
+        See a built-in template: a picture of a sample invoice printed in it.  The picture is already made, so this is free: it uses no render. To see the design with your own data, use `preview_template`, which does.
+
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
+        :type template_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_template_preview_serialize(
+            template_id=template_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "bytearray",
+            '422': "ApiErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_template_preview_serialize(
+        self,
+        template_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes]] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if template_id is not None:
+            _path_params['template_id'] = template_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'image/webp', 
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'HTTPBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/api/v1/templates/{template_id}/preview',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -1915,6 +2178,10 @@ class TemplatesApi:
     @validate_call
     def list_templates(
         self,
+        search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="Words the design must match, all of them, in its name, description, colours or tags, such as `navy serif` or `striped rows`.")] = None,
+        category: Annotated[Optional[StrictStr], Field(description="`basic` (plain, on white paper) or `colorful`.")] = None,
+        color: Annotated[Optional[StrictStr], Field(description="A colour the design shows.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="The most to return. All of them by default.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1930,8 +2197,16 @@ class TemplatesApi:
     ) -> TemplatesListResponse:
         """List Templates
 
-        List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the `template_id` of `create_document_render` or `template.id` of `render_document`. Your own designs are listed separately by `list_custom_templates`.  Returns `data`, every built-in template with its `template_id` (such as `tpl_modern`) and `name`. There is no paging; the list is short.
+        List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the `template_id` of `create_document_render` or `template.id` of `render_document`. There are almost 200, so narrow them with `search`, `category` or `color`, and offer the user a few. `get_template_preview` shows what one looks like. Your own designs are listed separately by `list_custom_templates`.  Returns `data`, each design with its `template_id` (such as `tpl_graphite`), `name`, a one-line `description`, `colors`, `tags` and a public `preview_url` to show the user. `pagination.has_more` says whether `limit` left some out.
 
+        :param search: Words the design must match, all of them, in its name, description, colours or tags, such as `navy serif` or `striped rows`.
+        :type search: str
+        :param category: `basic` (plain, on white paper) or `colorful`.
+        :type category: str
+        :param color: A colour the design shows.
+        :type color: str
+        :param limit: The most to return. All of them by default.
+        :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1955,6 +2230,10 @@ class TemplatesApi:
         """ # noqa: E501
 
         _param = self._list_templates_serialize(
+            search=search,
+            category=category,
+            color=color,
+            limit=limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1963,6 +2242,7 @@ class TemplatesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TemplatesListResponse",
+            '422': "ApiErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1978,6 +2258,10 @@ class TemplatesApi:
     @validate_call
     def list_templates_with_http_info(
         self,
+        search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="Words the design must match, all of them, in its name, description, colours or tags, such as `navy serif` or `striped rows`.")] = None,
+        category: Annotated[Optional[StrictStr], Field(description="`basic` (plain, on white paper) or `colorful`.")] = None,
+        color: Annotated[Optional[StrictStr], Field(description="A colour the design shows.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="The most to return. All of them by default.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1993,8 +2277,16 @@ class TemplatesApi:
     ) -> ApiResponse[TemplatesListResponse]:
         """List Templates
 
-        List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the `template_id` of `create_document_render` or `template.id` of `render_document`. Your own designs are listed separately by `list_custom_templates`.  Returns `data`, every built-in template with its `template_id` (such as `tpl_modern`) and `name`. There is no paging; the list is short.
+        List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the `template_id` of `create_document_render` or `template.id` of `render_document`. There are almost 200, so narrow them with `search`, `category` or `color`, and offer the user a few. `get_template_preview` shows what one looks like. Your own designs are listed separately by `list_custom_templates`.  Returns `data`, each design with its `template_id` (such as `tpl_graphite`), `name`, a one-line `description`, `colors`, `tags` and a public `preview_url` to show the user. `pagination.has_more` says whether `limit` left some out.
 
+        :param search: Words the design must match, all of them, in its name, description, colours or tags, such as `navy serif` or `striped rows`.
+        :type search: str
+        :param category: `basic` (plain, on white paper) or `colorful`.
+        :type category: str
+        :param color: A colour the design shows.
+        :type color: str
+        :param limit: The most to return. All of them by default.
+        :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2018,6 +2310,10 @@ class TemplatesApi:
         """ # noqa: E501
 
         _param = self._list_templates_serialize(
+            search=search,
+            category=category,
+            color=color,
+            limit=limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2026,6 +2322,7 @@ class TemplatesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TemplatesListResponse",
+            '422': "ApiErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2041,6 +2338,10 @@ class TemplatesApi:
     @validate_call
     def list_templates_without_preload_content(
         self,
+        search: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="Words the design must match, all of them, in its name, description, colours or tags, such as `navy serif` or `striped rows`.")] = None,
+        category: Annotated[Optional[StrictStr], Field(description="`basic` (plain, on white paper) or `colorful`.")] = None,
+        color: Annotated[Optional[StrictStr], Field(description="A colour the design shows.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="The most to return. All of them by default.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2056,8 +2357,16 @@ class TemplatesApi:
     ) -> RESTResponseType:
         """List Templates
 
-        List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the `template_id` of `create_document_render` or `template.id` of `render_document`. Your own designs are listed separately by `list_custom_templates`.  Returns `data`, every built-in template with its `template_id` (such as `tpl_modern`) and `name`. There is no paging; the list is short.
+        List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the `template_id` of `create_document_render` or `template.id` of `render_document`. There are almost 200, so narrow them with `search`, `category` or `color`, and offer the user a few. `get_template_preview` shows what one looks like. Your own designs are listed separately by `list_custom_templates`.  Returns `data`, each design with its `template_id` (such as `tpl_graphite`), `name`, a one-line `description`, `colors`, `tags` and a public `preview_url` to show the user. `pagination.has_more` says whether `limit` left some out.
 
+        :param search: Words the design must match, all of them, in its name, description, colours or tags, such as `navy serif` or `striped rows`.
+        :type search: str
+        :param category: `basic` (plain, on white paper) or `colorful`.
+        :type category: str
+        :param color: A colour the design shows.
+        :type color: str
+        :param limit: The most to return. All of them by default.
+        :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2081,6 +2390,10 @@ class TemplatesApi:
         """ # noqa: E501
 
         _param = self._list_templates_serialize(
+            search=search,
+            category=category,
+            color=color,
+            limit=limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2089,6 +2402,7 @@ class TemplatesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TemplatesListResponse",
+            '422': "ApiErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2099,6 +2413,10 @@ class TemplatesApi:
 
     def _list_templates_serialize(
         self,
+        search,
+        category,
+        color,
+        limit,
         _request_auth,
         _content_type,
         _headers,
@@ -2119,6 +2437,22 @@ class TemplatesApi:
 
         # process the path parameters
         # process the query parameters
+        if search is not None:
+            
+            _query_params.append(('search', search))
+            
+        if category is not None:
+            
+            _query_params.append(('category', category))
+            
+        if color is not None:
+            
+            _query_params.append(('color', color))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -2159,7 +2493,7 @@ class TemplatesApi:
     @validate_call
     def preview_template(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         document_render_request: DocumentRenderRequest,
         version: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Preview the config this version recorded rather than the template's current config. Only a custom (`ctpl_`) template has versions.")] = None,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
@@ -2180,7 +2514,7 @@ class TemplatesApi:
 
         Render a template against sample data to see how it looks.  **This is a real render**: it counts against the monthly quota and is metered like any other, because it does the same work. Use it to check a design, not as a way to render documents.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param document_render_request: (required)
         :type document_render_request: DocumentRenderRequest
@@ -2239,7 +2573,7 @@ class TemplatesApi:
     @validate_call
     def preview_template_with_http_info(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         document_render_request: DocumentRenderRequest,
         version: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Preview the config this version recorded rather than the template's current config. Only a custom (`ctpl_`) template has versions.")] = None,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
@@ -2260,7 +2594,7 @@ class TemplatesApi:
 
         Render a template against sample data to see how it looks.  **This is a real render**: it counts against the monthly quota and is metered like any other, because it does the same work. Use it to check a design, not as a way to render documents.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param document_render_request: (required)
         :type document_render_request: DocumentRenderRequest
@@ -2319,7 +2653,7 @@ class TemplatesApi:
     @validate_call
     def preview_template_without_preload_content(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         document_render_request: DocumentRenderRequest,
         version: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Preview the config this version recorded rather than the template's current config. Only a custom (`ctpl_`) template has versions.")] = None,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.")] = None,
@@ -2340,7 +2674,7 @@ class TemplatesApi:
 
         Render a template against sample data to see how it looks.  **This is a real render**: it counts against the monthly quota and is metered like any other, because it does the same work. Use it to check a design, not as a way to render documents.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param document_render_request: (required)
         :type document_render_request: DocumentRenderRequest
@@ -2482,7 +2816,7 @@ class TemplatesApi:
     @validate_call
     def publish_template(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2500,7 +2834,7 @@ class TemplatesApi:
 
         Mark a custom template `published`.  `409` if it is published already. Publishing is what makes a version pinnable, so a document rendered months from now can still be reproduced.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2550,7 +2884,7 @@ class TemplatesApi:
     @validate_call
     def publish_template_with_http_info(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2568,7 +2902,7 @@ class TemplatesApi:
 
         Mark a custom template `published`.  `409` if it is published already. Publishing is what makes a version pinnable, so a document rendered months from now can still be reproduced.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2618,7 +2952,7 @@ class TemplatesApi:
     @validate_call
     def publish_template_without_preload_content(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2636,7 +2970,7 @@ class TemplatesApi:
 
         Mark a custom template `published`.  `409` if it is published already. Publishing is what makes a version pinnable, so a document rendered months from now can still be reproduced.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2744,7 +3078,7 @@ class TemplatesApi:
     @validate_call
     def update_template(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         template_patch_request: TemplatePatchRequest,
         _request_timeout: Union[
             None,
@@ -2763,7 +3097,7 @@ class TemplatesApi:
 
         Change a custom template. Only the fields you send are changed.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param template_patch_request: (required)
         :type template_patch_request: TemplatePatchRequest
@@ -2816,7 +3150,7 @@ class TemplatesApi:
     @validate_call
     def update_template_with_http_info(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         template_patch_request: TemplatePatchRequest,
         _request_timeout: Union[
             None,
@@ -2835,7 +3169,7 @@ class TemplatesApi:
 
         Change a custom template. Only the fields you send are changed.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param template_patch_request: (required)
         :type template_patch_request: TemplatePatchRequest
@@ -2888,7 +3222,7 @@ class TemplatesApi:
     @validate_call
     def update_template_without_preload_content(
         self,
-        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.")],
+        template_id: Annotated[StrictStr, Field(description="The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.")],
         template_patch_request: TemplatePatchRequest,
         _request_timeout: Union[
             None,
@@ -2907,7 +3241,7 @@ class TemplatesApi:
 
         Change a custom template. Only the fields you send are changed.
 
-        :param template_id: The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created. (required)
+        :param template_id: The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created. (required)
         :type template_id: str
         :param template_patch_request: (required)
         :type template_patch_request: TemplatePatchRequest

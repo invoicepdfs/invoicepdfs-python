@@ -42,7 +42,7 @@ class TestBatchCreateRequest(unittest.TestCase):
                         document_type = 'invoice', 
                         data = { }, )
                     ],
-                template_id = 'tpl_modern',
+                template_id = 'tpl_graphite',
                 template_version = 1,
                 output = invoicepdfs.models.batch_output_options.BatchOutputOptions(
                     format = 'pdf', 

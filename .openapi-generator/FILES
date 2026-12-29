@@ -221,6 +221,7 @@ docs/TemplateCreateRequest.md
 docs/TemplateDetail.md
 docs/TemplateDetailResponse.md
 docs/TemplatePatchRequest.md
+docs/TemplateStyle.md
 docs/TemplateSummary.md
 docs/TemplateVersionCreateRequest.md
 docs/TemplateVersionOut.md
@@ -490,6 +491,7 @@ invoicepdfs/models/template_create_request.py
 invoicepdfs/models/template_detail.py
 invoicepdfs/models/template_detail_response.py
 invoicepdfs/models/template_patch_request.py
+invoicepdfs/models/template_style.py
 invoicepdfs/models/template_summary.py
 invoicepdfs/models/template_version_create_request.py
 invoicepdfs/models/template_version_out.py
@@ -751,6 +753,7 @@ test/test_template_create_request.py
 test/test_template_detail.py
 test/test_template_detail_response.py
 test/test_template_patch_request.py
+test/test_template_style.py
 test/test_template_summary.py
 test/test_template_version_create_request.py
 test/test_template_version_out.py

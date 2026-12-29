@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,8 +28,29 @@ class TemplateSummary(BaseModel):
     """ # noqa: E501
     template_id: StrictStr
     name: StrictStr
+    description: StrictStr = Field(description="What the design looks like, in one line.")
+    category: StrictStr = Field(description="`basic` is plain on white paper; `colorful` has tinted paper or filled areas.")
+    colors: List[StrictStr] = Field(description="The colours it shows, the main one first.")
+    tags: List[StrictStr] = Field(description="Its typeface and layout, such as `serif`, `striped rows` or `side column`.")
+    preview_url: StrictStr = Field(description="A picture of a sample invoice in this design (WebP, 1000 pixels wide). Public.")
+    thumbnail_url: StrictStr = Field(description="The same picture, 400 pixels wide. Public.")
     document_type: Optional[StrictStr] = 'invoice'
-    __properties: ClassVar[List[str]] = ["template_id", "name", "document_type"]
+    __properties: ClassVar[List[str]] = ["template_id", "name", "description", "category", "colors", "tags", "preview_url", "thumbnail_url", "document_type"]
+
+    @field_validator('category')
+    def category_validate_enum(cls, value):
+        """Validates the enum"""
+        if value not in set(['basic', 'colorful']):
+            raise ValueError("must be one of enum values ('basic', 'colorful')")
+        return value
+
+    @field_validator('colors')
+    def colors_validate_enum(cls, value):
+        """Validates the enum"""
+        for i in value:
+            if i not in set(['black', 'grey', 'brown', 'blue', 'teal', 'green', 'red', 'orange', 'purple', 'yellow', 'pink']):
+                raise ValueError("each list item must be one of ('black', 'grey', 'brown', 'blue', 'teal', 'green', 'red', 'orange', 'purple', 'yellow', 'pink')")
+        return value
 
     @field_validator('document_type')
     def document_type_validate_enum(cls, value):
@@ -94,6 +115,12 @@ class TemplateSummary(BaseModel):
         _obj = cls.model_validate({
             "template_id": obj.get("template_id"),
             "name": obj.get("name"),
+            "description": obj.get("description"),
+            "category": obj.get("category"),
+            "colors": obj.get("colors"),
+            "tags": obj.get("tags"),
+            "preview_url": obj.get("preview_url"),
+            "thumbnail_url": obj.get("thumbnail_url"),
             "document_type": obj.get("document_type") if obj.get("document_type") is not None else 'invoice'
         })
         return _obj

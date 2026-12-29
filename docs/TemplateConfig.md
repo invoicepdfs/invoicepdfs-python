@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **font_family** | **str** |  | [optional] 
 **header_text** | **str** |  | [optional] 
 **footer_text** | **str** |  | [optional] 
+**style** | [**TemplateStyle**](TemplateStyle.md) |  | [optional] 
 
 ## Example
 

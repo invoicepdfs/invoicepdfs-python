@@ -37,12 +37,32 @@ class TestTemplateSummary(unittest.TestCase):
             return TemplateSummary(
                 template_id = '',
                 name = '',
+                description = '',
+                category = 'basic',
+                colors = [
+                    'black'
+                    ],
+                tags = [
+                    ''
+                    ],
+                preview_url = '',
+                thumbnail_url = '',
                 document_type = 'invoice'
             )
         else:
             return TemplateSummary(
                 template_id = '',
                 name = '',
+                description = '',
+                category = 'basic',
+                colors = [
+                    'black'
+                    ],
+                tags = [
+                    ''
+                    ],
+                preview_url = '',
+                thumbnail_url = '',
         )
         """
 

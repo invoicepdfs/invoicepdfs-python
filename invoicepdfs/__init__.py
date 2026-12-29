@@ -254,6 +254,7 @@ from invoicepdfs.models.template_create_request import TemplateCreateRequest
 from invoicepdfs.models.template_detail import TemplateDetail
 from invoicepdfs.models.template_detail_response import TemplateDetailResponse
 from invoicepdfs.models.template_patch_request import TemplatePatchRequest
+from invoicepdfs.models.template_style import TemplateStyle
 from invoicepdfs.models.template_summary import TemplateSummary
 from invoicepdfs.models.template_version_create_request import TemplateVersionCreateRequest
 from invoicepdfs.models.template_version_out import TemplateVersionOut

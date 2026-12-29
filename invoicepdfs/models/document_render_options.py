@@ -27,7 +27,7 @@ class DocumentRenderOptions(BaseModel):
     """
     Render options for a document that is already stored.  For ``POST /documents/{id}/renders``. The stateless ``POST /documents/render`` takes the whole document inline instead.
     """ # noqa: E501
-    template_id: Optional[StrictStr] = Field(default='tpl_modern', description="Which design to print with: a built-in template such as `tpl_modern` or `tpl_classic`, or the `id` of a custom template.")
+    template_id: Optional[StrictStr] = Field(default='tpl_graphite', description="Which design to print with: a built-in template such as `tpl_graphite` or `tpl_orbit`, or the `id` of a custom template. One that does not exist prints with `tpl_graphite`, and `template_id` in the answer says so.")
     template_version: Optional[Annotated[int, Field(strict=True, ge=1)]] = None
     page_size: Optional[StrictStr] = Field(default='LETTER', description="`LETTER` or `A4`.")
     expires_in: Optional[Annotated[int, Field(le=604800, strict=True, ge=60)]] = Field(default=3600, description="How long the render stays downloadable, in seconds (1 minute to 7 days). It is also the lifetime of the signature in `download_url`, which is why it is bounded: an unbounded value meant an unbounded grant. A value below the floor used to be accepted and produced a render that had already expired.")
@@ -100,7 +100,7 @@ class DocumentRenderOptions(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "template_id": obj.get("template_id") if obj.get("template_id") is not None else 'tpl_modern',
+            "template_id": obj.get("template_id") if obj.get("template_id") is not None else 'tpl_graphite',
             "template_version": obj.get("template_version"),
             "page_size": obj.get("page_size") if obj.get("page_size") is not None else 'LETTER',
             "expires_in": obj.get("expires_in") if obj.get("expires_in") is not None else 3600,

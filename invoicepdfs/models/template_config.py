@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from invoicepdfs.models.template_style import TemplateStyle
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -32,7 +33,8 @@ class TemplateConfig(BaseModel):
     font_family: Optional[StrictStr] = None
     header_text: Optional[StrictStr] = None
     footer_text: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["primary_color", "accent_color", "font_family", "header_text", "footer_text"]
+    style: Optional[TemplateStyle] = None
+    __properties: ClassVar[List[str]] = ["primary_color", "accent_color", "font_family", "header_text", "footer_text", "style"]
 
     @field_validator('primary_color')
     def primary_color_validate_regular_expression(cls, value):
@@ -93,6 +95,9 @@ class TemplateConfig(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of style
+        if self.style:
+            _dict['style'] = self.style.to_dict()
         # set to None if primary_color (nullable) is None
         # and model_fields_set contains the field
         if self.primary_color is None and "primary_color" in self.model_fields_set:
@@ -118,6 +123,11 @@ class TemplateConfig(BaseModel):
         if self.footer_text is None and "footer_text" in self.model_fields_set:
             _dict['footer_text'] = None
 
+        # set to None if style (nullable) is None
+        # and model_fields_set contains the field
+        if self.style is None and "style" in self.model_fields_set:
+            _dict['style'] = None
+
         return _dict
 
     @classmethod
@@ -134,7 +144,8 @@ class TemplateConfig(BaseModel):
             "accent_color": obj.get("accent_color"),
             "font_family": obj.get("font_family"),
             "header_text": obj.get("header_text"),
-            "footer_text": obj.get("footer_text")
+            "footer_text": obj.get("footer_text"),
+            "style": TemplateStyle.from_dict(obj["style"]) if obj.get("style") is not None else None
         })
         return _obj
 

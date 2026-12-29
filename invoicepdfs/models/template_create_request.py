@@ -30,7 +30,7 @@ class TemplateCreateRequest(BaseModel):
     """ # noqa: E501
     name: Annotated[str, Field(min_length=1, strict=True, max_length=256)] = Field(description="A name for the template, shown when templates are listed; it is not printed on documents.")
     description: Optional[StrictStr] = None
-    base_template_id: Optional[StrictStr] = Field(default='tpl_modern', description="The built-in design this template adjusts: `tpl_modern` (the default), `tpl_classic`, `tpl_minimal`, `tpl_bold`, `tpl_compact` or `tpl_refined`. Any other id is refused, and it cannot be changed later.")
+    base_template_id: Optional[StrictStr] = Field(default='tpl_graphite', description="The built-in design this template adjusts, `tpl_graphite` by default. `GET /templates` lists them all. One that does not exist is saved as the default. It cannot be changed later.")
     config: Optional[TemplateConfig] = None
     __properties: ClassVar[List[str]] = ["name", "description", "base_template_id", "config"]
 
@@ -95,7 +95,7 @@ class TemplateCreateRequest(BaseModel):
         _obj = cls.model_validate({
             "name": obj.get("name"),
             "description": obj.get("description"),
-            "base_template_id": obj.get("base_template_id") if obj.get("base_template_id") is not None else 'tpl_modern',
+            "base_template_id": obj.get("base_template_id") if obj.get("base_template_id") is not None else 'tpl_graphite',
             "config": TemplateConfig.from_dict(obj["config"]) if obj.get("config") is not None else None
         })
         return _obj
