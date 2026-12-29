@@ -146,7 +146,8 @@ class TestDocumentCreateRequest(unittest.TestCase):
                         density = 'compact', 
                         date_format = 'iso', 
                         group_thousands = True, ), ),
-                branding_profile_id = ''
+                branding_profile_id = '',
+                template_id = ''
             )
         else:
             return DocumentCreateRequest(

@@ -49,6 +49,8 @@ class TestDocumentsListResponse(unittest.TestCase):
                         customer_id = '', 
                         source_document_id = '', 
                         reason = '', 
+                        template_id = '', 
+                        template_version = 56, 
                         data = { }, 
                         totals = invoicepdfs.models.invoice_totals_out.InvoiceTotalsOut(
                             gross_subtotal = invoicepdfs.models.money_out.MoneyOut(
@@ -91,6 +93,8 @@ class TestDocumentsListResponse(unittest.TestCase):
                         customer_id = '', 
                         source_document_id = '', 
                         reason = '', 
+                        template_id = '', 
+                        template_version = 56, 
                         data = { }, 
                         totals = invoicepdfs.models.invoice_totals_out.InvoiceTotalsOut(
                             gross_subtotal = invoicepdfs.models.money_out.MoneyOut(

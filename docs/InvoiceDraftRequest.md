@@ -26,6 +26,7 @@ Name | Type | Description | Notes
 **custom_fields** | [**List[InvoiceCustomFieldInput]**](InvoiceCustomFieldInput.md) |  | [optional] 
 **payment** | [**InvoicePaymentInput**](InvoicePaymentInput.md) |  | [optional] 
 **branding** | [**InvoiceBrandingInput**](InvoiceBrandingInput.md) |  | [optional] 
+**template_id** | **str** |  | [optional] 
 
 ## Example
 

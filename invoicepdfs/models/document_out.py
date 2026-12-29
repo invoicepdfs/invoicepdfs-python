@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import date
-from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from invoicepdfs.models.document_status import DocumentStatus
 from invoicepdfs.models.invoice_totals_out import InvoiceTotalsOut
@@ -41,12 +41,14 @@ class DocumentOut(BaseModel):
     customer_id: StrictStr
     source_document_id: Optional[StrictStr] = None
     reason: Optional[StrictStr] = None
+    template_id: StrictStr = Field(description="The design it prints with.")
+    template_version: Optional[StrictInt] = None
     data: Dict[str, Any]
     totals: InvoiceTotalsOut
     created_at: StrictStr
     updated_at: StrictStr
     finalized_at: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["id", "document_type", "number", "status", "issue_date", "due_date", "currency", "locale", "business_profile_id", "customer_id", "source_document_id", "reason", "data", "totals", "created_at", "updated_at", "finalized_at"]
+    __properties: ClassVar[List[str]] = ["id", "document_type", "number", "status", "issue_date", "due_date", "currency", "locale", "business_profile_id", "customer_id", "source_document_id", "reason", "template_id", "template_version", "data", "totals", "created_at", "updated_at", "finalized_at"]
 
     @field_validator('document_type')
     def document_type_validate_enum(cls, value):
@@ -117,6 +119,11 @@ class DocumentOut(BaseModel):
         if self.reason is None and "reason" in self.model_fields_set:
             _dict['reason'] = None
 
+        # set to None if template_version (nullable) is None
+        # and model_fields_set contains the field
+        if self.template_version is None and "template_version" in self.model_fields_set:
+            _dict['template_version'] = None
+
         # set to None if finalized_at (nullable) is None
         # and model_fields_set contains the field
         if self.finalized_at is None and "finalized_at" in self.model_fields_set:
@@ -146,6 +153,8 @@ class DocumentOut(BaseModel):
             "customer_id": obj.get("customer_id"),
             "source_document_id": obj.get("source_document_id"),
             "reason": obj.get("reason"),
+            "template_id": obj.get("template_id"),
+            "template_version": obj.get("template_version"),
             "data": obj.get("data"),
             "totals": InvoiceTotalsOut.from_dict(obj["totals"]) if obj.get("totals") is not None else None,
             "created_at": obj.get("created_at"),

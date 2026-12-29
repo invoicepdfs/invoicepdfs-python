@@ -60,7 +60,8 @@ class DocumentCreateRequest(BaseModel):
     payment: Optional[InvoicePaymentInput] = None
     branding: Optional[InvoiceBrandingInput] = None
     branding_profile_id: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["document_type", "number", "issue_date", "due_date", "currency", "locale", "business_profile_id", "customer_id", "source_document_id", "reason", "ship_to", "buyer_reference", "tax_scheme", "delivery_date", "line_items", "discounts", "shipping", "notes", "terms", "custom_fields", "payment", "branding", "branding_profile_id"]
+    template_id: Optional[Annotated[str, Field(strict=True, max_length=64)]] = None
+    __properties: ClassVar[List[str]] = ["document_type", "number", "issue_date", "due_date", "currency", "locale", "business_profile_id", "customer_id", "source_document_id", "reason", "ship_to", "buyer_reference", "tax_scheme", "delivery_date", "line_items", "discounts", "shipping", "notes", "terms", "custom_fields", "payment", "branding", "branding_profile_id", "template_id"]
 
     @field_validator('document_type')
     def document_type_validate_enum(cls, value):
@@ -223,6 +224,11 @@ class DocumentCreateRequest(BaseModel):
         if self.branding_profile_id is None and "branding_profile_id" in self.model_fields_set:
             _dict['branding_profile_id'] = None
 
+        # set to None if template_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.template_id is None and "template_id" in self.model_fields_set:
+            _dict['template_id'] = None
+
         return _dict
 
     @classmethod
@@ -257,7 +263,8 @@ class DocumentCreateRequest(BaseModel):
             "custom_fields": [InvoiceCustomFieldInput.from_dict(_item) for _item in obj["custom_fields"]] if obj.get("custom_fields") is not None else None,
             "payment": InvoicePaymentInput.from_dict(obj["payment"]) if obj.get("payment") is not None else None,
             "branding": InvoiceBrandingInput.from_dict(obj["branding"]) if obj.get("branding") is not None else None,
-            "branding_profile_id": obj.get("branding_profile_id")
+            "branding_profile_id": obj.get("branding_profile_id"),
+            "template_id": obj.get("template_id")
         })
         return _obj
 

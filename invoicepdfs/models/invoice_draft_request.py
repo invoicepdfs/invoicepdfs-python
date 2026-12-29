@@ -18,8 +18,9 @@ import re  # noqa: F401
 import json
 
 from datetime import date
-from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from invoicepdfs.models.invoice_branding_input import InvoiceBrandingInput
 from invoicepdfs.models.invoice_custom_field_input import InvoiceCustomFieldInput
 from invoicepdfs.models.invoice_discount_input import InvoiceDiscountInput
@@ -57,7 +58,8 @@ class InvoiceDraftRequest(BaseModel):
     custom_fields: Optional[List[InvoiceCustomFieldInput]] = None
     payment: Optional[InvoicePaymentInput] = None
     branding: Optional[InvoiceBrandingInput] = None
-    __properties: ClassVar[List[str]] = ["invoice_number", "document_type", "issue_date", "due_date", "currency", "locale", "business_profile_id", "customer_id", "ship_to", "buyer_reference", "tax_scheme", "delivery_date", "preceding_invoice_number", "line_items", "discounts", "shipping", "notes", "terms", "custom_fields", "payment", "branding"]
+    template_id: Optional[Annotated[str, Field(strict=True, max_length=64)]] = None
+    __properties: ClassVar[List[str]] = ["invoice_number", "document_type", "issue_date", "due_date", "currency", "locale", "business_profile_id", "customer_id", "ship_to", "buyer_reference", "tax_scheme", "delivery_date", "preceding_invoice_number", "line_items", "discounts", "shipping", "notes", "terms", "custom_fields", "payment", "branding", "template_id"]
 
     @field_validator('document_type')
     def document_type_validate_enum(cls, value):
@@ -205,6 +207,11 @@ class InvoiceDraftRequest(BaseModel):
         if self.branding is None and "branding" in self.model_fields_set:
             _dict['branding'] = None
 
+        # set to None if template_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.template_id is None and "template_id" in self.model_fields_set:
+            _dict['template_id'] = None
+
         return _dict
 
     @classmethod
@@ -237,7 +244,8 @@ class InvoiceDraftRequest(BaseModel):
             "terms": [InvoiceTermInput.from_dict(_item) for _item in obj["terms"]] if obj.get("terms") is not None else None,
             "custom_fields": [InvoiceCustomFieldInput.from_dict(_item) for _item in obj["custom_fields"]] if obj.get("custom_fields") is not None else None,
             "payment": InvoicePaymentInput.from_dict(obj["payment"]) if obj.get("payment") is not None else None,
-            "branding": InvoiceBrandingInput.from_dict(obj["branding"]) if obj.get("branding") is not None else None
+            "branding": InvoiceBrandingInput.from_dict(obj["branding"]) if obj.get("branding") is not None else None,
+            "template_id": obj.get("template_id")
         })
         return _obj
 

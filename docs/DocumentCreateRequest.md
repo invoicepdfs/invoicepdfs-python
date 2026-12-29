@@ -28,6 +28,7 @@ Name | Type | Description | Notes
 **payment** | [**InvoicePaymentInput**](InvoicePaymentInput.md) |  | [optional] 
 **branding** | [**InvoiceBrandingInput**](InvoiceBrandingInput.md) |  | [optional] 
 **branding_profile_id** | **str** |  | [optional] 
+**template_id** | **str** |  | [optional] 
 
 ## Example
 

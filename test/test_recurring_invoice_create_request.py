@@ -154,7 +154,8 @@ class TestRecurringInvoiceCreateRequest(unittest.TestCase):
                             corners = 'square', 
                             density = 'compact', 
                             date_format = 'iso', 
-                            group_thousands = True, ), ), )
+                            group_thousands = True, ), ), 
+                    template_id = '', )
             )
         else:
             return RecurringInvoiceCreateRequest(
@@ -272,7 +273,8 @@ class TestRecurringInvoiceCreateRequest(unittest.TestCase):
                             corners = 'square', 
                             density = 'compact', 
                             date_format = 'iso', 
-                            group_thousands = True, ), ), ),
+                            group_thousands = True, ), ), 
+                    template_id = '', ),
         )
         """
 

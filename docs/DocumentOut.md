@@ -17,6 +17,8 @@ Name | Type | Description | Notes
 **customer_id** | **str** |  | 
 **source_document_id** | **str** |  | [optional] 
 **reason** | **str** |  | [optional] 
+**template_id** | **str** | The design it prints with. | 
+**template_version** | **int** |  | [optional] 
 **data** | **Dict[str, object]** |  | 
 **totals** | [**InvoiceTotalsOut**](InvoiceTotalsOut.md) |  | 
 **created_at** | **str** |  | 
