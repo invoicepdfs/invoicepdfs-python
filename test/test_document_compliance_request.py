@@ -36,6 +36,7 @@ class TestDocumentComplianceRequest(unittest.TestCase):
         if include_optional:
             return DocumentComplianceRequest(
                 document_type = 'invoice',
+                schema_version = '1.0',
                 data = invoicepdfs.models.document_invoice_data_input.DocumentInvoiceDataInput(
                     invoice_number = 'INV-2026-001', 
                     issue_date = 'Mon Jul 20 00:00:00 UTC 2026', 

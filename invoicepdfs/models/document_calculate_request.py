@@ -28,8 +28,9 @@ class DocumentCalculateRequest(BaseModel):
     DocumentCalculateRequest
     """ # noqa: E501
     document_type: Optional[StrictStr] = Field(default='invoice', description="Which kind of document: `invoice`, `credit_note`, `debit_note`, `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`. Types differ in title and labels, not in the shape of `data`.")
+    schema_version: Optional[StrictStr] = Field(default='1.0', description="Accepted for compatibility and changes nothing: `1.0` is the only version.")
     data: DocumentInvoiceDataInput
-    __properties: ClassVar[List[str]] = ["document_type", "data"]
+    __properties: ClassVar[List[str]] = ["document_type", "schema_version", "data"]
 
     @field_validator('document_type')
     def document_type_validate_enum(cls, value):
@@ -39,6 +40,16 @@ class DocumentCalculateRequest(BaseModel):
 
         if value not in set(['invoice', 'credit_note', 'debit_note', 'quote', 'receipt', 'proforma', 'purchase_order', 'delivery_note']):
             raise ValueError("must be one of enum values ('invoice', 'credit_note', 'debit_note', 'quote', 'receipt', 'proforma', 'purchase_order', 'delivery_note')")
+        return value
+
+    @field_validator('schema_version')
+    def schema_version_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['1.0']):
+            raise ValueError("must be one of enum values ('1.0')")
         return value
 
     model_config = ConfigDict(
@@ -96,6 +107,7 @@ class DocumentCalculateRequest(BaseModel):
 
         _obj = cls.model_validate({
             "document_type": obj.get("document_type") if obj.get("document_type") is not None else 'invoice',
+            "schema_version": obj.get("schema_version") if obj.get("schema_version") is not None else '1.0',
             "data": DocumentInvoiceDataInput.from_dict(obj["data"]) if obj.get("data") is not None else None
         })
         return _obj

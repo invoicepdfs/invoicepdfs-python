@@ -28,9 +28,10 @@ class DocumentComplianceRequest(BaseModel):
     DocumentComplianceRequest
     """ # noqa: E501
     document_type: Optional[StrictStr] = Field(default='invoice', description="Which kind of document: `invoice`, `credit_note`, `debit_note`, `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`. Types differ in title and labels, not in the shape of `data`.")
+    schema_version: Optional[StrictStr] = Field(default='1.0', description="Accepted for compatibility and changes nothing: `1.0` is the only version.")
     data: DocumentInvoiceDataInput
     profile: StrictStr = Field(description="Which ruleset to hold the document to, one of: `factur_x_en16931` (Factur-X / ZUGFeRD (EN 16931 profile)); `peppol_bis_billing_3` (Peppol BIS Billing 3.0); `xrechnung_ubl` (XRechnung 3.0 (UBL)); `xrechnung_cii` (XRechnung 3.0 (CII)). Rulesets differ: a document valid under one can be rejected by another, so there is no default. The XML syntax follows from it.")
-    __properties: ClassVar[List[str]] = ["document_type", "data", "profile"]
+    __properties: ClassVar[List[str]] = ["document_type", "schema_version", "data", "profile"]
 
     @field_validator('document_type')
     def document_type_validate_enum(cls, value):
@@ -40,6 +41,16 @@ class DocumentComplianceRequest(BaseModel):
 
         if value not in set(['invoice', 'credit_note', 'debit_note', 'quote', 'receipt', 'proforma', 'purchase_order', 'delivery_note']):
             raise ValueError("must be one of enum values ('invoice', 'credit_note', 'debit_note', 'quote', 'receipt', 'proforma', 'purchase_order', 'delivery_note')")
+        return value
+
+    @field_validator('schema_version')
+    def schema_version_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['1.0']):
+            raise ValueError("must be one of enum values ('1.0')")
         return value
 
     model_config = ConfigDict(
@@ -97,6 +108,7 @@ class DocumentComplianceRequest(BaseModel):
 
         _obj = cls.model_validate({
             "document_type": obj.get("document_type") if obj.get("document_type") is not None else 'invoice',
+            "schema_version": obj.get("schema_version") if obj.get("schema_version") is not None else '1.0',
             "data": DocumentInvoiceDataInput.from_dict(obj["data"]) if obj.get("data") is not None else None,
             "profile": obj.get("profile")
         })
