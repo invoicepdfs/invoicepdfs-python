@@ -20,6 +20,8 @@ Name | Type | Description | Notes
 **discounts** | [**List[DocumentDiscountInput]**](DocumentDiscountInput.md) |  | [optional] 
 **shipping** | [**DocumentShippingInput**](DocumentShippingInput.md) |  | [optional] 
 **custom_fields** | [**List[DocumentCustomFieldInput]**](DocumentCustomFieldInput.md) |  | [optional] 
+**notes** | [**List[InvoiceNoteInput]**](InvoiceNoteInput.md) | Printed under Notes. | [optional] 
+**terms** | [**List[InvoiceTermInput]**](InvoiceTermInput.md) | Printed under Terms. | [optional] 
 **payment** | [**DocumentPaymentInput**](DocumentPaymentInput.md) |  | [optional] 
 **branding** | [**DocumentBrandingInput**](DocumentBrandingInput.md) |  | [optional] 
 

@@ -43,7 +43,7 @@ class DocumentOut(BaseModel):
     reason: Optional[StrictStr] = None
     template_id: StrictStr = Field(description="The design it prints with.")
     template_version: Optional[StrictInt] = None
-    data: Dict[str, Any]
+    data: Dict[str, Any] = Field(description="The document's content, in the shape `data` takes on the stateless endpoints such as `POST /documents/calculate` and `POST /documents/validate-compliance`, so it can be sent to them as is. Its state is on the document itself: `status`, `locale`, `source_document_id`.")
     totals: InvoiceTotalsOut
     created_at: StrictStr
     updated_at: StrictStr

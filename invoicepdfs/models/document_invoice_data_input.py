@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import date
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from invoicepdfs.models.document_branding_input import DocumentBrandingInput
 from invoicepdfs.models.document_custom_field_input import DocumentCustomFieldInput
@@ -27,6 +27,8 @@ from invoicepdfs.models.document_line_item_input import DocumentLineItemInput
 from invoicepdfs.models.document_party_input import DocumentPartyInput
 from invoicepdfs.models.document_payment_input import DocumentPaymentInput
 from invoicepdfs.models.document_shipping_input import DocumentShippingInput
+from invoicepdfs.models.invoice_note_input import InvoiceNoteInput
+from invoicepdfs.models.invoice_term_input import InvoiceTermInput
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -49,9 +51,11 @@ class DocumentInvoiceDataInput(BaseModel):
     discounts: Optional[List[DocumentDiscountInput]] = None
     shipping: Optional[DocumentShippingInput] = None
     custom_fields: Optional[List[DocumentCustomFieldInput]] = None
+    notes: Optional[List[InvoiceNoteInput]] = Field(default=None, description="Printed under Notes.")
+    terms: Optional[List[InvoiceTermInput]] = Field(default=None, description="Printed under Terms.")
     payment: Optional[DocumentPaymentInput] = None
     branding: Optional[DocumentBrandingInput] = None
-    __properties: ClassVar[List[str]] = ["invoice_number", "issue_date", "due_date", "currency", "seller", "buyer", "ship_to", "tax_scheme", "delivery_date", "buyer_reference", "preceding_invoice_number", "line_items", "discounts", "shipping", "custom_fields", "payment", "branding"]
+    __properties: ClassVar[List[str]] = ["invoice_number", "issue_date", "due_date", "currency", "seller", "buyer", "ship_to", "tax_scheme", "delivery_date", "buyer_reference", "preceding_invoice_number", "line_items", "discounts", "shipping", "custom_fields", "notes", "terms", "payment", "branding"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -125,6 +129,20 @@ class DocumentInvoiceDataInput(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['custom_fields'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in notes (list)
+        _items = []
+        if self.notes:
+            for _item in self.notes:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['notes'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in terms (list)
+        _items = []
+        if self.terms:
+            for _item in self.terms:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict['terms'] = _items
         # override the default output from pydantic by calling `to_dict()` of payment
         if self.payment:
             _dict['payment'] = self.payment.to_dict()
@@ -203,6 +221,8 @@ class DocumentInvoiceDataInput(BaseModel):
             "discounts": [DocumentDiscountInput.from_dict(_item) for _item in obj["discounts"]] if obj.get("discounts") is not None else None,
             "shipping": DocumentShippingInput.from_dict(obj["shipping"]) if obj.get("shipping") is not None else None,
             "custom_fields": [DocumentCustomFieldInput.from_dict(_item) for _item in obj["custom_fields"]] if obj.get("custom_fields") is not None else None,
+            "notes": [InvoiceNoteInput.from_dict(_item) for _item in obj["notes"]] if obj.get("notes") is not None else None,
+            "terms": [InvoiceTermInput.from_dict(_item) for _item in obj["terms"]] if obj.get("terms") is not None else None,
             "payment": DocumentPaymentInput.from_dict(obj["payment"]) if obj.get("payment") is not None else None,
             "branding": DocumentBrandingInput.from_dict(obj["branding"]) if obj.get("branding") is not None else None
         })
